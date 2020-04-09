@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Auth;
+use Lang;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Http\Resources\Auth\RegisterResource;
 
 class RegisterController extends Controller
 {
@@ -17,12 +20,11 @@ class RegisterController extends Controller
     public function __invoke(RegisterRequest $request)
     {
         $user = User::create($request->validated());
-        $token = auth()->login($user);
+        $token = Auth::guard('api')->login($user);
 
         return response()->json([
-            'access_token' => $token,
-            'token_type'   => 'bearer',
-            'expires_in'   => auth()->factory()->getTTL() * 60
+            'data'    => RegisterResource::make($token),
+            'message' => Lang::get('messages.auth.login'),
         ]);
     }
 }
