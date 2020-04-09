@@ -28,7 +28,7 @@ class ChangePasswordRequest extends FormRequest
     public function rules()
     {
         return [
-            'password'     => 'required|min:6|confirmed',
+            'password'     => 'required|min:6',
             'old_password' => ['required', 'min:6', new CheckPassword]
         ];
     }
