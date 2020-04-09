@@ -3,6 +3,10 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Auth\RegisterResource;
+use App\Models\User;
+use Auth;
+use Lang;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
 
@@ -12,10 +16,22 @@ class OAuthController extends Controller
      * Handle the incoming request.
      *
      * @param OAuthRequest $request
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(OAuthRequest $request)
     {
-        return Socialite::driver($request->driver)->userFromToken($request->token);
+        $response = Socialite::driver($request->driver)->userFromToken($request->token);
+        $user = User::create([
+            'first_name'        => $response->user["given_name"],
+            'last_name'         => $response->user["family_name"],
+            'email'             => $response->user["email"],
+            'email_verified_at' => now()
+        ]);
+        $token = Auth::guard('api')->login($user);
+
+        return response()->json([
+            'data'    => RegisterResource::make($token),
+            'message' => Lang::get('messages.auth.login'),
+        ]);
     }
 }
