@@ -13,7 +13,7 @@ class OAuthRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,8 @@ class OAuthRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'token'  => 'required',
+            'driver' => 'required|in:google,facebook,twitter'
         ];
     }
 }

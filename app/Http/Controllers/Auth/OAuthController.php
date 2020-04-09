@@ -3,18 +3,19 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Laravel\Socialite\Facades\Socialite;
+use App\Http\Requests\Auth\OAuthRequest;
 
 class OAuthController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param OAuthRequest $request
      * @return \Illuminate\Http\Response
      */
-    public function __invoke(Request $request)
+    public function __invoke(OAuthRequest $request)
     {
-        //
+        return Socialite::driver($request->driver)->userFromToken($request->token);
     }
 }
