@@ -20,7 +20,7 @@ class CategoryIndexController extends Controller
     {
         $categories = QueryBuilder::for(Category::class)
             ->allowedIncludes('tags')
-            ->get();
+            ->paginate();
 
         return CategoryIndexResource::collection($categories);
     }
