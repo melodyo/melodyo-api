@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserIndexRequest;
-use App\Http\Resources\Auth\UserIndexResource;
+use App\Http\Resources\User\UserIndexResource;
 
 class UserIndexController extends Controller
 {
