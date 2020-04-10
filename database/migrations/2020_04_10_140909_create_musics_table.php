@@ -29,7 +29,7 @@ class CreateMusicsTable extends Migration
             $table->timestamps();
         });
 
-        Schema::create('tag_music', function (Blueprint $table) {
+        Schema::create('music_tag', function (Blueprint $table) {
             $table->unsignedInteger('tag_id');
             $table->unsignedBigInteger('music_id');
             $table->foreign('tag_id')->references('id')->on('tags')
