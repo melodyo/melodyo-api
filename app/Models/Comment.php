@@ -2,10 +2,85 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Class Comment
+ *
+ * @package App\Models\Common
+ *
+ * @property integer $id
+ * @property integer $user_id
+ * @property integer $album_id
+ * @property integer $commentable_id
+ * @property string $commentable_type
+ * @property string $body
+ * @property boolean $like
+ * @property boolean $dislike
+ * @property boolean $status
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ *
+ * @property User $user
+ * @property Album $album
+ *
+ * @method static Builder Active()
+ * @method static Builder NotActive()
+ * @method static Builder IsLike()
+ * @method static Builder IsNotLike()
+ * @method static Builder IsDislike()
+ * @method static Builder IsNotDislike()
+ */
 class Comment extends Model
 {
     use SoftDeletes;
+
+    protected $guarded = ['id', 'user_id'];
+
+    #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function album()
+    {
+        return $this->belongsTo(Album::class);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('comments.status', true);
+    }
+
+    public function scopeNotActive(Builder $query)
+    {
+        return $query->where('comments.status', false);
+    }
+
+    public function scopeIsLike(Builder $query)
+    {
+        return $query->where('comments.like', true);
+    }
+
+    public function scopeIsNotLike(Builder $query)
+    {
+        return $query->where('comments.like', false);
+    }
+
+    public function scopeIsDislike(Builder $query)
+    {
+        return $query->where('comments.dislike', true);
+    }
+
+    public function scopeIsNotDislike(Builder $query)
+    {
+        return $query->where('comments.dislike', false);
+    }
+    # </editor-fold>
 }
