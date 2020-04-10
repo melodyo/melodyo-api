@@ -22,6 +22,7 @@ class CreateTagsTable extends Migration
             $table->boolean('status')->default(true);
             $table->string('cover')->nullable();
             $table->text('description')->nullable();
+            $table->softDeletes();
             $table->timestamps();
 
             $table->unique(['category_id', 'slug']);
