@@ -39,7 +39,7 @@ class CreateAlbumsTable extends Migration
             $table->primary(['album_id', 'artist_id']);
         });
 
-        Schema::create('tag_album', function (Blueprint $table) {
+        Schema::create('album_tag', function (Blueprint $table) {
             $table->unsignedInteger('tag_id');
             $table->unsignedInteger('album_id');
             $table->foreign('tag_id')->references('id')->on('tags')
