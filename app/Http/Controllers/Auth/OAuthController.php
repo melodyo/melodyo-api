@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
-use App\Http\Resources\Auth\RegisterResource;
-use App\Models\User;
 use Auth;
-use Illuminate\Validation\ValidationException;
 use Lang;
+use App\Models\User;
+use App\Http\Controllers\Controller;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
+use App\Jobs\User\UserSaveOAuthAvatarJob;
+use App\Http\Resources\Auth\RegisterResource;
+use Illuminate\Validation\ValidationException;
 
 class OAuthController extends Controller
 {
@@ -23,7 +24,7 @@ class OAuthController extends Controller
     public function __invoke(OAuthRequest $request)
     {
         $response = Socialite::driver($request->driver)->userFromToken($request->token);
-        $this->ValidateEmail($response->user['email']);
+        $this->validateEmail($response->user['email']);
 
         $user = User::create([
             'first_name'        => $response->user['given_name'],
@@ -32,6 +33,7 @@ class OAuthController extends Controller
             'email_verified_at' => now()
         ]);
 
+        UserSaveOAuthAvatarJob::dispatch($user, $response->avatar);
         $token = Auth::guard('api')->login($user);
 
         return response()->json([
@@ -44,7 +46,7 @@ class OAuthController extends Controller
      * @param $email
      * @throws ValidationException
      */
-    private function ValidateEmail($email): void
+    private function validateEmail($email): void
     {
         if (User::query()->where('email', $email)->exists())
             throw ValidationException::withMessages(['email' => Lang::get('validation.unique', ['attribute' => Lang::get('validation.attributes.email')])]);
