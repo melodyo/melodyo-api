@@ -10,6 +10,16 @@ class Album extends Model
 {
     use HasImageUploads, SoftDeletes;
 
+    protected $guarded = ['id', 'slug'];
+
+    protected $dates = [
+        'released_at',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $withCount = ['musics'];
+
     protected $imagesUploadPath = 'albums';
     protected static $imageFields = ['cover'];
 }
