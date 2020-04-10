@@ -3,13 +3,18 @@
 Route::namespace('Auth')
     ->prefix('auth')
     ->as('auth.')
-    ->group(base_path('routes/api/routes/auth.php'));
+    ->group(v1_route_path('auth'));
 
 Route::group(['middleware' => ['auth:api']], function () {
 
     Route::namespace('User')
         ->prefix('user')
         ->as('user.')
-        ->group(base_path('routes/api/routes/user.php'));
+        ->group(v1_route_path('user'));
+
+    Route::namespace('Category')
+        ->prefix('categories')
+        ->as('categories.')
+        ->group(v1_route_path('category'));
 
 });
