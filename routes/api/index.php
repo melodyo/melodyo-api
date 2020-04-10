@@ -12,4 +12,9 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('user.')
         ->group(base_path('routes/api/routes/user.php'));
 
+    Route::namespace('Category')
+        ->prefix('categories')
+        ->as('categories.')
+        ->group(base_path('routes/api/routes/category.php'));
+
 });
