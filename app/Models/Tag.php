@@ -44,4 +44,16 @@ class Tag extends Model
         return $this->belongsToMany(Album::class);
     }
     # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('tags.status', true);
+    }
+
+    public function scopeNotActive(Builder $query)
+    {
+        return $query->where('tags.status', false);
+    }
+    # </editor-fold>
 }
