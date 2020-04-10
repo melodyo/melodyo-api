@@ -25,6 +25,7 @@ class CreateCommentsTable extends Migration
             $table->integer('like')->default(0);
             $table->integer('dislike')->default(0);
             $table->enum('status', [])->default(false);
+            $table->softDeletes();
             $table->timestamps();
         });
     }
