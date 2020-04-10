@@ -53,7 +53,7 @@ class Album extends Model
     protected $imagesUploadPath = 'albums';
     protected static $imageFields = ['cover'];
 
-    // Relations
+    #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
 
     public function artists()
     {
@@ -85,7 +85,9 @@ class Album extends Model
         return $this->belongsToMany(Tag::class);
     }
 
-    // Methods
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
 
     /**
      * @return bool
@@ -99,7 +101,9 @@ class Album extends Model
         ])->first() ? true : false;
     }
 
-    // Scopes
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Scoping">   ##----------------------------------------------------#
 
     public function scopeActive(Builder $query)
     {
@@ -125,6 +129,10 @@ class Album extends Model
         });
     }
 
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
+
     /**
      * @param $value
      * @return float|int
@@ -141,4 +149,6 @@ class Album extends Model
     {
         $this->attributes['star'] = $value * 10;
     }
+
+    # </editor-fold>
 }
