@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+use QCod\ImageUp\HasImageUploads;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable implements JWTSubject
 {
-    use Notifiable;
+    use Notifiable, HasImageUploads;
 
     /**
      * The attributes that are mass assignable.
@@ -36,6 +37,9 @@ class User extends Authenticatable implements JWTSubject
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    protected $imagesUploadPath = 'avatars';
+    protected static $imageFields = ['avatar'];
 
     /**
      * Get the identifier that will be stored in the subject claim of the JWT.
