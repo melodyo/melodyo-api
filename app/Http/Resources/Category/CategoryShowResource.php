@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Category;
 
+use App\Http\Resources\Tag\TagIndexResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class CategoryShowResource extends JsonResource
@@ -14,6 +15,12 @@ class CategoryShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            'id'      => $this->id,
+            'slug'    => $this->slug,
+            'name_fa' => $this->name_fa,
+            'name_en' => $this->name_en,
+            'tags'    => TagIndexResource::collection($this->whenLoaded('tags'))
+        ];
     }
 }
