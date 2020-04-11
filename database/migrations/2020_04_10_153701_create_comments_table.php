@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use App\Enums\Post\CommentStatusEnum;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateCommentsTable extends Migration
 {
@@ -22,7 +23,7 @@ class CreateCommentsTable extends Migration
             $table->string('body', 512);
             $table->integer('like')->default(0);
             $table->integer('dislike')->default(0);
-            $table->enum('status', ['asda'])->default('asda');
+            $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::New);
             $table->softDeletes();
             $table->timestamps();
 

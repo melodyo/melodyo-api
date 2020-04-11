@@ -22,7 +22,7 @@ class CreateMusicsTable extends Migration
             $table->string('size');
             $table->string('path', 256);
             $table->string('disk')->nullable();
-            $table->boolean('status')->default(true);
+            $table->boolean('active')->default(true);
             $table->softDeletes();
             $table->timestamps();
 
