@@ -102,7 +102,7 @@ class Album extends Model
     #-------------------------------------##   <editor-fold desc="The Scoping">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('albums.status', true);
+        return $query->where('albums.active', true);
     }
 
     /**

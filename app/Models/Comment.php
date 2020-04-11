@@ -55,12 +55,12 @@ class Comment extends Model
     #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('comments.status', true);
+        return $query->where('comments.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('comments.status', false);
+        return $query->where('comments.active', false);
     }
 
     public function scopeIsLike(Builder $query)

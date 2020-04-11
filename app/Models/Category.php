@@ -32,7 +32,7 @@ class Category extends Model
      */
     public function scopeActive(Builder $query)
     {
-        return $query->where('categories.status', true);
+        return $query->where('categories.active', true);
     }
     # </editor-fold>
 }

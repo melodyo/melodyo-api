@@ -49,12 +49,12 @@ class Music extends Model
     #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('musics.status', true);
+        return $query->where('musics.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('musics.status', false);
+        return $query->where('musics.active', false);
     }
 
     /**

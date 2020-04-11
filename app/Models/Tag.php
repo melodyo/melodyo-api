@@ -48,12 +48,12 @@ class Tag extends Model
     #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('tags.status', true);
+        return $query->where('tags.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('tags.status', false);
+        return $query->where('tags.active', false);
     }
     # </editor-fold>
 }

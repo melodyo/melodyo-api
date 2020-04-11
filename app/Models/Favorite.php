@@ -46,12 +46,12 @@ class Favorite extends Model
     #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('favorites.status', true);
+        return $query->where('favorites.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('favorites.status', false);
+        return $query->where('favorites.active', false);
     }
     # </editor-fold>
 }
