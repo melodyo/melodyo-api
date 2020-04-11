@@ -32,4 +32,9 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('musics.')
         ->group(v1_route_path('music'));
 
+    Route::namespace('Tag')
+        ->prefix('tags')
+        ->as('tags.')
+        ->group(v1_route_path('tag'));
+
 });
