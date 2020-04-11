@@ -22,4 +22,9 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('albums.')
         ->group(v1_route_path('album'));
 
+    Route::namespace('Artist')
+        ->prefix('artists')
+        ->as('artists.')
+        ->group(v1_route_path('artist'));
+
 });
