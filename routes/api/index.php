@@ -17,4 +17,24 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('categories.')
         ->group(v1_route_path('category'));
 
+    Route::namespace('Album')
+        ->prefix('albums')
+        ->as('albums.')
+        ->group(v1_route_path('album'));
+
+    Route::namespace('Artist')
+        ->prefix('artists')
+        ->as('artists.')
+        ->group(v1_route_path('artist'));
+
+    Route::namespace('Music')
+        ->prefix('musics')
+        ->as('musics.')
+        ->group(v1_route_path('music'));
+
+    Route::namespace('Tag')
+        ->prefix('tags')
+        ->as('tags.')
+        ->group(v1_route_path('tag'));
+
 });

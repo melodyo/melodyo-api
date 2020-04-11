@@ -2,13 +2,58 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Class Tag
+ *
+ * @package App\Models\Category
+ *
+ * @property integer $id
+ * @property integer $category_id
+ * @property string $name
+ * @property string $display_name
+ * @property boolean $status
+ * @property Carbon $created_at
+ *
+ * @property Music[] $musics
+ * @property Album[] $albums
+ *
+ * @method static Builder Active()
+ * @method static Builder NotActive()
+ */
 class Tag extends Model
 {
-    use HasImageUploads;
+    use HasImageUploads, SoftDeletes;
 
     protected $imagesUploadPath = 'tags';
     protected static $imageFields = ['cover'];
+
+    #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
+    public function musics()
+    {
+        return $this->belongsToMany(Music::class);
+    }
+
+    public function albums()
+    {
+        return $this->belongsToMany(Album::class);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('tags.active', true);
+    }
+
+    public function scopeNotActive(Builder $query)
+    {
+        return $query->where('tags.active', false);
+    }
+    # </editor-fold>
 }

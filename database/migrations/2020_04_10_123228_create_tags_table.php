@@ -14,14 +14,15 @@ class CreateTagsTable extends Migration
     public function up()
     {
         Schema::create('tags', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedInteger('category_id');
+            $table->id();
+            $table->unsignedBigInteger('category_id');
             $table->string('slug')->index();
             $table->string('name_fa')->nullable();
             $table->string('name_en')->nullable();
-            $table->boolean('status')->default(true);
+            $table->boolean('active')->default(true);
             $table->string('cover')->nullable();
             $table->text('description')->nullable();
+            $table->softDeletes();
             $table->timestamps();
 
             $table->unique(['category_id', 'slug']);
