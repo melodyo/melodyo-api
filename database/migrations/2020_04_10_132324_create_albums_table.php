@@ -32,10 +32,19 @@ class CreateAlbumsTable extends Migration
         Schema::create('album_artist', function (Blueprint $table) {
             $table->integer('album_id')->unsigned();
             $table->integer('artist_id')->unsigned();
-            $table->foreign('album_id')->references('id')->on('albums')
-                ->onUpdate('cascade')->onDelete('cascade');
-            $table->foreign('artist_id')->references('id')->on('artists')
-                ->onUpdate('cascade')->onDelete('cascade');
+
+            $table->foreign('album_id')
+                ->references('id')
+                ->on('albums')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
+            $table->foreign('artist_id')
+                ->references('id')
+                ->on('artists')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
             $table->primary(['album_id', 'artist_id']);
         });
 

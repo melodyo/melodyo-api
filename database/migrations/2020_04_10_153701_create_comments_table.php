@@ -16,17 +16,21 @@ class CreateCommentsTable extends Migration
         Schema::create('comments', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('user_id');
-            $table->foreign('user_id')->references('id')
-                ->on('users')->onUpdate('cascade')->onDelete('cascade');
             $table->unsignedBigInteger('parent_id')->nullable();
             $table->integer('commentable_id');
             $table->string('commentable_type');
             $table->string('body', 512);
             $table->integer('like')->default(0);
             $table->integer('dislike')->default(0);
-            $table->enum('status', [])->default(false);
+            $table->enum('status', ['asda'])->default('asda');
             $table->softDeletes();
             $table->timestamps();
+
+            $table->foreign('user_id')
+                ->references('id')
+                ->on('users')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
         });
     }
 
