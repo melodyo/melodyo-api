@@ -47,12 +47,13 @@ class MusicIndexController extends Controller
             return MusicIndexResource::collection(collect());
 
         $this->handleQueryParam($request);
+
         $musics = QueryBuilder::for($this->query)
             ->allowedIncludes('album.artists')
             ->allowedFilters([
                 AllowedFilter::exact('id'),
             ])
-            ->get();
+            ->paginate();
 
         return MusicIndexResource::collection($musics);
     }
