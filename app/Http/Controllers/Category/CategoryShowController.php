@@ -21,7 +21,7 @@ class CategoryShowController extends Controller
     {
         $category = QueryBuilder::for(Category::class)
             ->allowedIncludes('tags')
-            ->find($category);
+            ->findOrFail($category);
 
         return new CategoryShowResource($category);
     }
