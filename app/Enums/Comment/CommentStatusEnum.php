@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Enums\Post;
+namespace App\Enums\Comment;
 
 use App\Enums\Enum;
 
