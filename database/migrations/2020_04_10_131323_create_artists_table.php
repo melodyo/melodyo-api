@@ -14,7 +14,7 @@ class CreateArtistsTable extends Migration
     public function up()
     {
         Schema::create('artists', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('slug')->unique();
             $table->string('name_en');
             $table->string('name_fa')->nullable();

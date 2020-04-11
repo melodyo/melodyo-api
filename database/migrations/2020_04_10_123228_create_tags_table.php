@@ -14,8 +14,8 @@ class CreateTagsTable extends Migration
     public function up()
     {
         Schema::create('tags', function (Blueprint $table) {
-            $table->increments('id');
-            $table->unsignedInteger('category_id');
+            $table->id();
+            $table->unsignedBigInteger('category_id');
             $table->string('slug')->index();
             $table->string('name_fa')->nullable();
             $table->string('name_en')->nullable();

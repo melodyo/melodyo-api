@@ -14,7 +14,7 @@ class CreateAlbumsTable extends Migration
     public function up()
     {
         Schema::create('albums', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('slug')->nullable();
             $table->string('name_en');
             $table->string('name_fa')->nullable();
@@ -30,8 +30,8 @@ class CreateAlbumsTable extends Migration
         });
 
         Schema::create('album_artist', function (Blueprint $table) {
-            $table->integer('album_id')->unsigned();
-            $table->integer('artist_id')->unsigned();
+            $table->unsignedBigInteger('album_id');
+            $table->unsignedBigInteger('artist_id');
 
             $table->foreign('album_id')
                 ->references('id')
@@ -49,12 +49,21 @@ class CreateAlbumsTable extends Migration
         });
 
         Schema::create('album_tag', function (Blueprint $table) {
-            $table->unsignedInteger('tag_id');
-            $table->unsignedInteger('album_id');
-            $table->foreign('tag_id')->references('id')->on('tags')
-                ->onUpdate('cascade')->onDelete('cascade');
-            $table->foreign('album_id')->references('id')->on('albums')
-                ->onUpdate('cascade')->onDelete('cascade');
+            $table->unsignedBigInteger('tag_id');
+            $table->unsignedBigInteger('album_id');
+
+            $table->foreign('tag_id')
+                ->references('id')
+                ->on('tags')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
+            $table->foreign('album_id')
+                ->references('id')
+                ->on('albums')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
+
             $table->primary(['tag_id', 'album_id']);
         });
     }
