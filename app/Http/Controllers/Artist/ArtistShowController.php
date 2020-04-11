@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Artist;
 
+use App\Models\Artist;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use App\Http\Requests\Artist\ArtistShowRequest;
-use App\Http\Resources\Category\CategoryShowResource;
+use App\Http\Resources\Artist\ArtistShowResource;
 
 class ArtistShowController extends Controller
 {
@@ -13,15 +14,15 @@ class ArtistShowController extends Controller
      * Handle the incoming request.
      *
      * @param ArtistShowRequest $request
-     * @param $category
-     * @return CategoryShowResource
+     * @param $artist
+     * @return ArtistShowResource
      */
-    public function __invoke(ArtistShowRequest $request, $category)
+    public function __invoke(ArtistShowRequest $request, $artist)
     {
-        $category = QueryBuilder::for(Category::class)
+        $artist = QueryBuilder::for(Artist::class)
             ->allowedIncludes('tags')
-            ->find($category);
+            ->findOrFail($artist);
 
-        return CategoryShowResource::make($category);
+        return ArtistShowResource::make($artist);
     }
 }
