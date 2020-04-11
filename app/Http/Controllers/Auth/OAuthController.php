@@ -23,13 +23,14 @@ class OAuthController extends Controller
      */
     public function __invoke(OAuthRequest $request)
     {
-        $response = Socialite::driver($request->driver)->userFromToken($request->token);
+        $response = Socialite::driver($request->provider)->userFromToken($request->token);
         $this->validateEmail($response->user['email']);
 
         $user = User::create([
             'first_name'        => $response->user['given_name'],
             'last_name'         => $response->user['family_name'],
             'email'             => $response->user['email'],
+            'provider'          => $request->provider,
             'email_verified_at' => now()
         ]);
 

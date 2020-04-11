@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Enums\OAuth\OAuthProviderEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class OAuthRequest extends FormRequest
@@ -24,8 +25,8 @@ class OAuthRequest extends FormRequest
     public function rules()
     {
         return [
-            'token'  => 'required',
-            'driver' => 'required|in:google,facebook,twitter'
+            'token'    => 'required',
+            'provider' => 'required|in:' . OAuthProviderEnum::implode()
         ];
     }
 }
