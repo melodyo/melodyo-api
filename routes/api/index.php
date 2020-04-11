@@ -17,4 +17,9 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('categories.')
         ->group(v1_route_path('category'));
 
+    Route::namespace('Album')
+        ->prefix('albums')
+        ->as('albums.')
+        ->group(v1_route_path('album'));
+
 });
