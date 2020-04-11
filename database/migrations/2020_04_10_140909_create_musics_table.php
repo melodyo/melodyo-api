@@ -17,11 +17,10 @@ class CreateMusicsTable extends Migration
             $table->id();
             $table->unsignedBigInteger('album_id');
             $table->string('title');
-            $table->integer('track_number');
-            $table->string('length');
-            $table->string('size');
+            $table->tinyInteger('track_number');
+            $table->integer('length');
+            $table->integer('size');
             $table->string('path', 256);
-            $table->string('disk')->nullable();
             $table->boolean('active')->default(true);
             $table->softDeletes();
             $table->timestamps();
