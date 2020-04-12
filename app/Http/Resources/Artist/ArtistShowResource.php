@@ -28,7 +28,7 @@ class ArtistShowResource extends JsonResource
             'name_fa'     => $this->name_fa,
             'name_en'     => $this->name_en,
             'bio'         => $this->bio,
-            'is_favorite' => $this->checkExistsFavorite(),
+            'is_favorite' => $this->checkExistsLike(),
             'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))
         ];
     }

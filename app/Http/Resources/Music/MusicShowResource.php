@@ -28,7 +28,7 @@ class MusicShowResource extends JsonResource
             'track_number' => $this->track_number,
             'length'       => $this->length,
             'size'         => $this->size,
-            'is_favorite'  => $this->checkExistsFavorite(),
+            'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumShowResource::make($this->whenLoaded('album')),
         ];
     }

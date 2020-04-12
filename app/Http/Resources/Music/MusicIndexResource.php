@@ -28,7 +28,7 @@ class MusicIndexResource extends JsonResource
             'title'        => $this->title,
             'track_number' => $this->track_number,
             'length'       => $this->length,
-            'is_favorite'  => $this->checkExistsFavorite(),
+            'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumIndexResource::make($this->whenLoaded('album')),
         ];
     }

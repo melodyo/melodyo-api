@@ -15,7 +15,6 @@ class Category extends Model
     use SoftDeletes;
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
-
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */

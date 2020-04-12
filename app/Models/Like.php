@@ -7,26 +7,27 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Class Favorite
+ * Class Like
  *
  * @package App\Models\User
  *
  * @property integer $id
  * @property integer $user_id
- * @property integer $favoriteable_id
- * @property string $favoriteable_type
+ * @property integer $likeable_id
+ * @property string $likeable_type
  * @property boolean $status
  * @property Carbon $created_at
  *
  * @property User $user
- * @property Artist|Album $favoriteable
+ * @property Artist|Album $likeable
  *
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Favorite extends Model
+class Like extends Model
 {
     public const UPDATED_AT = null;
+    protected $fillable = ['user_id'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
@@ -37,7 +38,7 @@ class Favorite extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
-    public function favoriteable()
+    public function likeable()
     {
         return $this->morphTo();
     }
@@ -46,12 +47,12 @@ class Favorite extends Model
     #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('favorites.active', true);
+        return $query->where('likes.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('favorites.active', false);
+        return $query->where('likes.active', false);
     }
     # </editor-fold>
 }

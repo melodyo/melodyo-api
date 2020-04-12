@@ -36,13 +36,13 @@ class ArtistIndexController extends Controller
             $this->query->where('name_en', 'like', '%' . $request->get('name') . '%')
                 ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
 
-        if ($request->has('favorite'))
-            $this->query->whereHas('favorites', function ($search) {
+        if ($request->has('like'))
+            $this->query->whereHas('likes', function ($search) {
                 return $search->where('user_id', auth()->id());
             });
 
         if ($request->has('popular'))
-            $this->query->withCount('favorites')->orderBy('favorites_count', 'desc');
+            $this->query->withCount('likes')->orderBy('likes_count', 'desc');
 
         if ($request->has('random'))
             $this->query->inRandomOrder();

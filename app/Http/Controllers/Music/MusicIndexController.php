@@ -29,8 +29,8 @@ class MusicIndexController extends Controller
      */
     protected function handleQueryParam($request)
     {
-        if ($request->has('favorite'))
-            $this->query->whereHas('favorites', function ($search) {
+        if ($request->has('like'))
+            $this->query->whereHas('likes', function ($search) {
                 return $search->where('user_id', auth()->id());
             });
     }
@@ -43,7 +43,7 @@ class MusicIndexController extends Controller
      */
     public function __invoke(MusicIndexRequest $request)
     {
-        if (!$request->has('favorite') && !$request->has('filter'))
+        if (!$request->has('like') && !$request->has('filter'))
             return MusicIndexResource::collection(collect());
 
         $this->handleQueryParam($request);

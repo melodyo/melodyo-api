@@ -20,7 +20,6 @@ class CreateAlbumsTable extends Migration
             $table->string('name_fa')->nullable();
             $table->string('subtitle')->nullable();
             $table->unsignedSmallInteger('star')->default(0);
-            $table->time('length')->nullable();
             $table->text('description')->nullable();
             $table->string('cover')->nullable();
             $table->boolean('active')->default(false);
