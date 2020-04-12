@@ -4,6 +4,9 @@ namespace App\Http\Requests\Album;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @property boolean like
+ */
 class AlbumLikeRequest extends FormRequest
 {
     /**

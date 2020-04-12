@@ -14,10 +14,12 @@ class AlbumLikeController extends Controller
      *
      * @param AlbumLikeRequest $request
      * @param Album $album
-     * @return void
+     * @return \Illuminate\Database\Eloquent\Model
      */
     public function __invoke(AlbumLikeRequest $request, Album $album)
     {
-        return $album->likes()->create(['user_id' => Auth::id()]);
+        return $request->like
+            ? $album->likes()->firstOrCreate(['user_id' => Auth::id()])
+            : $album->likes()->where('user_id', Auth::id())->delete();
     }
 }
