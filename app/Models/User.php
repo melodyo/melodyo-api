@@ -48,7 +48,7 @@ class User extends Authenticatable implements JWTSubject
     protected static $imageFields = ['avatar'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
-    public function favorites()
+    public function likes()
     {
         return $this->hasMany(Like::class);
     }
