@@ -13,13 +13,13 @@ use Illuminate\Database\Eloquent\Builder;
  *
  * @property integer $id
  * @property integer $user_id
- * @property integer $favoriteable_id
- * @property string $favoriteable_type
+ * @property integer $likeable_id
+ * @property string $likeable_type
  * @property boolean $status
  * @property Carbon $created_at
  *
  * @property User $user
- * @property Artist|Album $favoriteable
+ * @property Artist|Album $likeable
  *
  * @method static Builder Active()
  * @method static Builder NotActive()
@@ -38,7 +38,7 @@ class Like extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\MorphTo
      */
-    public function favoriteable()
+    public function likeable()
     {
         return $this->morphTo();
     }

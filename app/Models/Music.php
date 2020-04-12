@@ -48,7 +48,7 @@ class Music extends Model
 
     public function likes()
     {
-        return $this->morphMany(Like::class, 'favoriteable');
+        return $this->morphMany(Like::class, 'likeable');
     }
 
 //    public function playLists()
@@ -65,8 +65,8 @@ class Music extends Model
     {
         return Like::where([
             'user_id'           => auth()->id(),
-            'favoriteable_id'   => $this->id,
-            'favoriteable_type' => Music::class,
+            'likeable_id'   => $this->id,
+            'likeable_type' => Music::class,
         ])->first() ? true : false;
     }
     # </editor-fold>

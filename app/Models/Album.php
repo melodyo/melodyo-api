@@ -76,7 +76,7 @@ class Album extends Model
 
     public function likes()
     {
-        return $this->morphMany(Like::class, 'favoriteable');
+        return $this->morphMany(Like::class, 'likeable');
     }
 
     public function tags()
@@ -93,8 +93,8 @@ class Album extends Model
     {
         return Like::where([
             'user_id'           => auth()->id(),
-            'favoriteable_id'   => $this->id,
-            'favoriteable_type' => Album::class,
+            'likeable_id'   => $this->id,
+            'likeable_type' => Album::class,
         ])->first() ? true : false;
     }
     # </editor-fold>

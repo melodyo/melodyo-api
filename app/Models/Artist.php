@@ -45,7 +45,7 @@ class Artist extends Model
 
     public function likes()
     {
-        return $this->morphMany(Like::class, 'favoriteable');
+        return $this->morphMany(Like::class, 'likeable');
     }
     # </editor-fold>
 
@@ -57,8 +57,8 @@ class Artist extends Model
     {
         return Like::where([
             'user_id'           => auth()->id(),
-            'favoriteable_id'   => $this->id,
-            'favoriteable_type' => Artist::class,
+            'likeable_id'   => $this->id,
+            'likeable_type' => Artist::class,
         ])->first() ? true : false;
     }
     # </editor-fold>
