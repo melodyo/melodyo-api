@@ -4,6 +4,9 @@ namespace App\Http\Requests\Music;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @property boolean like
+ */
 class MusicLikeRequest extends FormRequest
 {
     /**
