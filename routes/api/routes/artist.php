@@ -15,8 +15,8 @@ Route::get('/{artist}', [
 //    'as'   => 'albums',
 //]);
 //
-//Route::post('/{artist}/favorite', [
-//    'uses' => 'ArtistFavoriteController',
-//    'as'   => 'favorite',
+//Route::post('/{artist}/like', [
+//    'uses' => 'ArtistLikeController',
+//    'as'   => 'like',
 //]);
 

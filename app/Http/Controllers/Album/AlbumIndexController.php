@@ -32,7 +32,7 @@ class AlbumIndexController extends Controller
             $this->query->where('name_en', 'like', '%' . $request->get('name') . '%')
                 ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
 
-        if ($request->has('favorite'))
+        if ($request->has('like'))
             $this->query->whereHas('favorites', function ($search) {
                 return $search->where('user_id', auth()->id());
             });

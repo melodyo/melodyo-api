@@ -37,7 +37,7 @@ class AlbumShowResource extends JsonResource
             'length'      => $this->length,
             'description' => $this->description,
             'released_at' => $this->released_at ? $this->released_at->format('Y-m-d') : null,
-            'is_favorite' => $this->checkExistsFavorite(),
+            'is_favorite' => $this->checkExistsLike(),
             "artists"     => ArtistIndexResource::collection($this->whenLoaded('artists')),
             "musics"      => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];

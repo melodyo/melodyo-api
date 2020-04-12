@@ -61,7 +61,7 @@ class Music extends Model
     /**
      * @return bool
      */
-    public function checkExistsFavorite()
+    public function checkExistsLike()
     {
         return Like::where([
             'user_id'           => auth()->id(),

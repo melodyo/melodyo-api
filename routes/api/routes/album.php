@@ -15,7 +15,7 @@ Route::get('/{album}', [
 //    'as'   => 'report',
 //]);
 
-Route::post('/{album}/favorite', [
-    'uses' => 'AlbumFavoriteController',
-    'as'   => 'favorite',
+Route::post('/{album}/like', [
+    'uses' => 'AlbumLikeController',
+    'as'   => 'like',
 ]);
