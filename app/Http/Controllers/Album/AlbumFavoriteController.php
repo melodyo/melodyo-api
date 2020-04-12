@@ -2,19 +2,22 @@
 
 namespace App\Http\Controllers\Album;
 
+use Auth;
+use App\Models\Album;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Album\AlbumFavoriteRequest;
 
 class AlbumFavoriteController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param AlbumFavoriteRequest $request
+     * @param Album $album
+     * @return void
      */
-    public function __invoke(Request $request)
+    public function __invoke(AlbumFavoriteRequest $request, Album $album)
     {
-        //
+        return $album->favorites()->create(['user_id' => Auth::id()]);
     }
 }
