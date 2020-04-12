@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Class Favorite
+ * Class Like
  *
  * @package App\Models\User
  *
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Builder;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Favorite extends Model
+class Like extends Model
 {
     public const UPDATED_AT = null;
     protected $fillable = ['user_id'];

@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property Album $album
  * @property Tag[] $tags
- * @property Favorite[] $favorites
+ * @property Like[] $favorites
  *
  * @method static Builder Active()
  * @method static Builder NotActive()
@@ -48,7 +48,7 @@ class Music extends Model
 
     public function favorites()
     {
-        return $this->morphMany(Favorite::class, 'favoriteable');
+        return $this->morphMany(Like::class, 'favoriteable');
     }
 
 //    public function playLists()
@@ -63,7 +63,7 @@ class Music extends Model
      */
     public function checkExistsFavorite()
     {
-        return Favorite::where([
+        return Like::where([
             'user_id'           => auth()->id(),
             'favoriteable_id'   => $this->id,
             'favoriteable_type' => Music::class,

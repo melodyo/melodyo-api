@@ -50,7 +50,7 @@ class User extends Authenticatable implements JWTSubject
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function favorites()
     {
-        return $this->hasMany(Favorite::class);
+        return $this->hasMany(Like::class);
     }
     # </editor-fold>
 
