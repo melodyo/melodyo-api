@@ -20,6 +20,8 @@ class CreateLikesTable extends Migration
             $table->string('likeable_type')->index();
             $table->timestamp('created_at');
 
+            $table->unique(['user_id', 'likeable_id', 'likeable_type']);
+
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
