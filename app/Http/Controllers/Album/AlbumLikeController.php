@@ -18,6 +18,6 @@ class AlbumLikeController extends Controller
      */
     public function __invoke(AlbumLikeRequest $request, Album $album)
     {
-        return $album->favorites()->create(['user_id' => Auth::id()]);
+        return $album->likes()->create(['user_id' => Auth::id()]);
     }
 }

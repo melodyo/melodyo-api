@@ -47,12 +47,12 @@ class Like extends Model
     #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
     public function scopeActive(Builder $query)
     {
-        return $query->where('favorites.active', true);
+        return $query->where('likes.active', true);
     }
 
     public function scopeNotActive(Builder $query)
     {
-        return $query->where('favorites.active', false);
+        return $query->where('likes.active', false);
     }
     # </editor-fold>
 }

@@ -30,7 +30,7 @@ class MusicIndexController extends Controller
     protected function handleQueryParam($request)
     {
         if ($request->has('like'))
-            $this->query->whereHas('favorites', function ($search) {
+            $this->query->whereHas('likes', function ($search) {
                 return $search->where('user_id', auth()->id());
             });
     }

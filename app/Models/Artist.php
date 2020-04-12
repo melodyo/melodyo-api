@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property User $user
  * @property Album[] $albums
- * @property Like[] $favorites
+ * @property Like[] $likes
  *
  * @method static Builder Active()
  */
@@ -43,7 +43,7 @@ class Artist extends Model
         return $this->belongsToMany(Album::class);
     }
 
-    public function favorites()
+    public function likes()
     {
         return $this->morphMany(Like::class, 'favoriteable');
     }
