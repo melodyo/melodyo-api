@@ -10,7 +10,7 @@ Route::get('/{music}', [
     'as'   => 'show',
 ]);
 
-//Route::post('/{music}/like', [
-//    'uses' => 'MusicLikeController',
-//    'as'   => 'like',
-//]);
+Route::post('/{music}/like', [
+    'uses' => 'MusicLikeController',
+    'as'   => 'like',
+]);
