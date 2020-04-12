@@ -29,18 +29,14 @@ class User extends Authenticatable implements JWTSubject
      *
      * @var array
      */
-    protected $hidden = [
-        'password', 'remember_token',
-    ];
+    protected $hidden = ['password'];
 
     /**
      * The attributes that should be cast to native types.
      *
      * @var array
      */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+    protected $casts = ['email_verified_at' => 'datetime'];
 
     /**
      * @var string
@@ -51,6 +47,14 @@ class User extends Authenticatable implements JWTSubject
      */
     protected static $imageFields = ['avatar'];
 
+    #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
+    public function favorites()
+    {
+        return $this->hasMany(Favorite::class);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="Then Accessors & Mutators">   ##----------------------------------------------------#
     /**
      * Get the identifier that will be stored in the subject claim of the JWT.
      *
@@ -80,4 +84,6 @@ class User extends Authenticatable implements JWTSubject
     {
         $this->attributes['password'] = bcrypt($value);
     }
+    # </editor-fold>
+
 }

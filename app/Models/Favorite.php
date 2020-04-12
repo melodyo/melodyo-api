@@ -27,6 +27,7 @@ use Illuminate\Database\Eloquent\Builder;
 class Favorite extends Model
 {
     public const UPDATED_AT = null;
+    protected $fillable = ['user_id'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
