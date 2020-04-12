@@ -7,6 +7,10 @@ use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
+/**
+ * Class User
+ * @package App\Models
+ */
 class User extends Authenticatable implements JWTSubject
 {
     use Notifiable, HasImageUploads;
@@ -38,7 +42,13 @@ class User extends Authenticatable implements JWTSubject
         'email_verified_at' => 'datetime',
     ];
 
+    /**
+     * @var string
+     */
     protected $imagesUploadPath = 'avatars';
+    /**
+     * @var array
+     */
     protected static $imageFields = ['avatar'];
 
     /**

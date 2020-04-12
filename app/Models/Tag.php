@@ -15,8 +15,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property integer $id
  * @property integer $category_id
- * @property string $name
- * @property string $display_name
+ * @property string $name_fa
+ * @property string $name_en
+ * @property string $slug
+ * @property string $description
  * @property boolean $status
  * @property Carbon $created_at
  *

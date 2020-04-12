@@ -2,10 +2,35 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Class Music
+ *
+ * @package App\Models\Artist
+ *
+ * @property integer $id
+ * @property integer $album_id
+ * @property string $title
+ * @property string $path
+ * @property integer $track_number
+ * @property integer $length
+ * @property integer $size
+ * @property boolean $status
+ * @property Carbon $deleted_at
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ *
+ * @property Album $album
+ * @property Tag[] $tags
+ * @property Favorite[] $favorites
+ *
+ * @method static Builder Active()
+ * @method static Builder NotActive()
+ */
 class Music extends Model
 {
     use SoftDeletes;

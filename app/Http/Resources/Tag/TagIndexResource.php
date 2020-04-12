@@ -2,8 +2,15 @@
 
 namespace App\Http\Resources\Tag;
 
+use App\Models\Tag;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class TagIndexResource
+ * @package App\Http\Resources\Tag
+ *
+ * @mixin Tag
+ */
 class TagIndexResource extends JsonResource
 {
     /**
@@ -11,6 +18,7 @@ class TagIndexResource extends JsonResource
      *
      * @param \Illuminate\Http\Request $request
      * @return array
+     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
      */
     public function toArray($request)
     {

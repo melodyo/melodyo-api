@@ -21,10 +21,10 @@ class CreateAlbumsTable extends Migration
             $table->string('subtitle')->nullable();
             $table->unsignedSmallInteger('star')->default(0);
             $table->time('length')->nullable();
-            $table->boolean('active')->default(false);
             $table->text('description')->nullable();
-            $table->date('released_at')->nullable();
             $table->string('cover')->nullable();
+            $table->boolean('active')->default(false);
+            $table->date('released_at')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });
