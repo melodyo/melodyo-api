@@ -47,6 +47,11 @@ class Artist extends Model
     {
         return $this->morphMany(Like::class, 'likeable');
     }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#

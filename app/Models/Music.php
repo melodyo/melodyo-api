@@ -51,6 +51,11 @@ class Music extends Model
         return $this->morphMany(Like::class, 'likeable');
     }
 
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
+
 //    public function playLists()
 //    {
 //        return $this->belongsToMany(PlayList::class);

@@ -23,7 +23,7 @@ class CreateCommentsTable extends Migration
             $table->string('body', 512);
             $table->integer('like')->default(0);
             $table->integer('dislike')->default(0);
-            $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::New);
+            $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::NEW);
             $table->softDeletes();
             $table->timestamps();
 

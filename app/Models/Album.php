@@ -69,10 +69,10 @@ class Album extends Model
         return $this->hasMany(Music::class);
     }
 
-//    public function reports()
-//    {
-//        return $this->hasMany(AlbumReport::class);
-//    }
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
 
     public function likes()
     {
