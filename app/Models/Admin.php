@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
@@ -36,19 +37,47 @@ class Admin extends Authenticatable implements JWTSubject
         'password',
     ];
 
+    #-------------------------------------##   <editor-fold desc="JWT Methods">   ##----------------------------------------------------#
     /**
-     * @inheritDoc
+     * Get the identifier that will be stored in the subject claim of the JWT.
+     *
+     * @return mixed
      */
     public function getJWTIdentifier()
     {
-        // TODO: Implement getJWTIdentifier() method.
+        return $this->getKey();
     }
 
     /**
-     * @inheritDoc
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     *
+     * @return array
      */
     public function getJWTCustomClaims()
     {
-        // TODO: Implement getJWTCustomClaims() method.
+        return [];
     }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="Scopes">   ##----------------------------------------------------#
+    /**
+     * @param Builder $builder
+     *
+     * @return Builder
+     */
+    public function scopeActive(Builder $builder)
+    {
+        return $builder->where('admins.active', true);
+    }
+
+    /**
+     * @param Builder $builder
+     *
+     * @return Builder
+     */
+    public function scopeInActive(Builder $builder)
+    {
+        return $builder->where('admins.active', false);
+    }
+    # </editor-fold>
 }
