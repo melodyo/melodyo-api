@@ -10,10 +10,10 @@ Route::get('/{artist}', [
     'as'   => 'show',
 ]);
 
-//Route::get('/{artist}/albums', [
-//    'uses' => 'ArtistAlbumsController',
-//    'as'   => 'albums',
-//]);
+Route::get('/{artist}/albums', [
+    'uses' => 'ArtistAlbumsController',
+    'as'   => 'albums',
+]);
 
 Route::post('/{artist}/like', [
     'uses' => 'ArtistLikeController',
