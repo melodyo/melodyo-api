@@ -2,20 +2,33 @@
 
 namespace App\Http\Controllers\Album;
 
-use App\Http\Controllers\Controller;
 use App\Models\Album;
-use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Album\AlbumReportRequest;
 
 class AlbumReportController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param AlbumReportRequest $request
+     * @param Album $album
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(Request $request, Album $album)
+    public function __invoke(AlbumReportRequest $request, Album $album)
     {
-        //
+        $album->reports()->updateOrCreate(
+            [
+                'user_id' => Auth::id(),
+                'type'    => $request->type
+            ],
+            [
+                'description' => $request->description
+            ]
+        );
+
+        return response()->json([
+            'message' => Lang::get('messages.album.report')
+        ]);
     }
 }

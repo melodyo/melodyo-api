@@ -5,6 +5,10 @@ namespace App\Http\Requests\Album;
 use App\Enums\Report\ReportTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @property string type
+ * @property string description
+ */
 class AlbumReportRequest extends FormRequest
 {
     /**
