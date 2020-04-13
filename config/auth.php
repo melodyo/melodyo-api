@@ -36,14 +36,17 @@ return [
     */
 
     'guards' => [
-        'web' => [
+        'web'   => [
             'driver'   => 'session',
             'provider' => 'users',
         ],
-
-        'api' => [
+        'api'   => [
             'driver'   => 'jwt',
             'provider' => 'users',
+        ],
+        'admin' => [
+            'driver'   => 'jwt',
+            'provider' => 'admins',
         ],
     ],
 
@@ -70,10 +73,10 @@ return [
             'model'  => App\Models\User::class,
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        'admins' => [
+            'driver' => 'eloquent',
+            'model'  => App\Models\Admin::class,
+        ],
     ],
 
     /*
