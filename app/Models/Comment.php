@@ -46,9 +46,12 @@ class Comment extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function album()
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     */
+    public function commentable()
     {
-        return $this->belongsTo(Album::class);
+        return $this->morphTo();
     }
     # </editor-fold>
 
