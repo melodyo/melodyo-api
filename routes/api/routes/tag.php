@@ -10,7 +10,7 @@ Route::get('{tag}', [
     'as'   => 'show',
 ]);
 
-//Route::get('{tag}/albums', [
-//    'uses' => 'TagAlbumIndexController',
-//    'as'   => 'albums.index',
-//]);
+Route::get('{tag}/albums', [
+    'uses' => 'TagAlbumsIndexController',
+    'as'   => 'albums.index',
+]);
