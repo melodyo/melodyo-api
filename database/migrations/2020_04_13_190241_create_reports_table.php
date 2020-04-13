@@ -22,9 +22,10 @@ class CreateReportsTable extends Migration
             $table->string('reportable_type')->index();
             $table->enum('type', ReportTypeEnum::values());
             $table->enum('status', ReportStatusEnum::values())->default(ReportStatusEnum::NEW);
+            $table->string('description');
             $table->timestamps();
 
-            $table->unique(['user_id', 'likeable_id', 'likeable_type']);
+            $table->unique(['user_id', 'reportable_id', 'reportable_type', 'type']);
 
             $table->foreign('user_id')
                 ->references('id')
