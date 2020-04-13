@@ -2,19 +2,28 @@
 
 namespace App\Http\Controllers\Category;
 
+use App\Models\Category;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Spatie\QueryBuilder\QueryBuilder;
+use App\Http\Resources\Tag\TagIndexResource;
+use App\Http\Requests\Category\CategoryTagsIndexRequest;
 
 class CategoryTagsIndexController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param CategoryTagsIndexRequest $request
+     * @param Category $category
+     * @return \Illuminate\Http\Resources\Json\AnonymousResourceCollection
      */
-    public function __invoke(Request $request)
+    public function __invoke(CategoryTagsIndexRequest $request, Category $category)
     {
-        //
+        $tags = QueryBuilder::for($category->tags()->getQuery())
+            ->allowedSorts('name_en', 'name_fa')
+            ->defaultSort('name_en')
+            ->paginate();
+
+        return TagIndexResource::collection($tags);
     }
 }
