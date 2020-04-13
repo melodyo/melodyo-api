@@ -4,6 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
+
+/**
+ * Class Report
+ * @package App\Models
+ *
+ * @property string type
+ * @property string description
+ */
 class Report extends Model
 {
     protected $fillable = ['user_id', 'description', 'type'];

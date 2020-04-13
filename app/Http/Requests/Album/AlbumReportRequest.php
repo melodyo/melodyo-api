@@ -29,7 +29,7 @@ class AlbumReportRequest extends FormRequest
     public function rules()
     {
         return [
-            'type'        => 'required|in:'. ReportTypeEnum::implode(),
+            'type'        => 'required|in:' . ReportTypeEnum::implode(),
             'description' => 'required|min:6|max:191'
         ];
     }
