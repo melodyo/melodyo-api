@@ -10,10 +10,10 @@ Route::get('/{album}', [
     'as'   => 'show',
 ]);
 
-//Route::post('/{album}/report', [
-//    'uses' => 'AlbumReportController',
-//    'as'   => 'report',
-//]);
+Route::post('/{album}/report', [
+    'uses' => 'AlbumReportController',
+    'as'   => 'report',
+]);
 
 Route::post('/{album}/like', [
     'uses' => 'AlbumLikeController',
