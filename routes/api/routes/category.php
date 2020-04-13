@@ -10,7 +10,7 @@ Route::get('/{category}', [
     'as'   => 'show',
 ]);
 
-//Route::get('/{category}/tags', [
-//    'uses' => 'CategoryTagIndexController',
-//    'as'   => 'tags.index',
-//]);
+Route::get('/{category}/tags', [
+    'uses' => 'CategoryTagsIndexController',
+    'as'   => 'tags.index',
+]);
