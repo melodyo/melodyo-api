@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Album;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Album\AlbumReportRequest;
+use Auth;
+use Lang;
 
 class AlbumReportController extends Controller
 {

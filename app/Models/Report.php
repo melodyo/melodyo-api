@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Report extends Model
 {
+    protected $fillable = ['user_id', 'description', 'type'];
+
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
     {
