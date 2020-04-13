@@ -45,6 +45,11 @@ class Tag extends Model
     {
         return $this->belongsToMany(Album::class);
     }
+
+    public function reports()
+    {
+        return $this->morphMany(Report::class, 'reportable');
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
