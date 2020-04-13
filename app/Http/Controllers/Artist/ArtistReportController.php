@@ -2,19 +2,33 @@
 
 namespace App\Http\Controllers\Artist;
 
+use App\Models\Artist;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Http\Requests\Artist\ArtistReportRequest;
 
 class ArtistReportController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
+     * @param ArtistReportRequest $request
+     * @param Artist $artist
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(Request $request)
+    public function __invoke(ArtistReportRequest $request, Artist $artist)
     {
-        //
+        $artist->reports()->updateOrCreate(
+            [
+                'user_id' => Auth::id(),
+                'type'    => $request->type
+            ],
+            [
+                'description' => $request->description
+            ]
+        );
+
+        return response()->json([
+            'message' => Lang::get('messages.artist.report')
+        ]);
     }
 }
