@@ -20,3 +20,7 @@ Route::post('/{artist}/like', [
     'as'   => 'like',
 ]);
 
+Route::post('/{artist}/report', [
+    'uses' => 'ArtistReportController',
+    'as'   => 'report',
+]);
