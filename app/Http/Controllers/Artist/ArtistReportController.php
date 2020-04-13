@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Artist;
 use App\Models\Artist;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Artist\ArtistReportRequest;
+use Auth;
+use Lang;
 
 class ArtistReportController extends Controller
 {
