@@ -28,7 +28,7 @@ class AlbumUpdateRequest extends FormRequest
             'name_fa'      => 'nullable|string|max:191',
             'subtitle'     => 'required|max:191',
             'star'         => 'required|numeric|min:1|max:5',
-            'status'       => 'boolean',
+            'active'       => 'boolean',
             'description'  => 'nullable|string',
             'released_at'  => 'nullable|date',
             'tags_id'      => 'array',

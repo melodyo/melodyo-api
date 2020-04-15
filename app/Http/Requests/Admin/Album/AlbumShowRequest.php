@@ -2,15 +2,9 @@
 
 namespace App\Http\Requests\Admin\Album;
 
-use App\Http\Requests\SetRequest;
+use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * Class AlbumShowRequest
- *
- * @package App\Http\Requests\v1\Artist
- *
- */
-class AlbumShowRequest extends SetRequest {
+class AlbumShowRequest extends FormRequest {
 
     /**
      * Determine if the user is authorized to make this request.
