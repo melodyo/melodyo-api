@@ -7,5 +7,5 @@ function v1_route_path(string $file)
 
 function admin_route_path(string $file)
 {
-    return base_path("routes/api/admin/routes/{$file}.php");
+    return base_path("routes/admin/routes/{$file}.php");
 }

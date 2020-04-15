@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Resources\Admin\Artist;
+
+use App\Models\Artist;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Class ArtistIndexResource
+ *
+ * @package App\Http\Resources\v1\Artist
+ *
+ * @mixin Artist
+ */
+class ArtistIndexResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return array
+     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
+     */
+    public function toArray($request)
+    {
+        return [
+            "id"      => $this->id,
+            "avatar"  => $this->imageUrl('avatar'),
+            'name_fa' => $this->name_fa,
+            'name_en' => $this->name_en,
+        ];
+    }
+}

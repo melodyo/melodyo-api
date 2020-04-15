@@ -37,6 +37,14 @@ class Artist extends Model
     protected $imagesUploadPath = 'artists';
     protected static $imageFields = ['avatar'];
 
+    protected $fillable = [
+        'avatar',
+        'name_fa',
+        'name_en',
+        'bio',
+        'active'
+    ];
+
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function albums()
     {
