@@ -28,7 +28,7 @@ class AlbumUpdateController extends Controller
 
         return response()->json([
             'data' => new AlbumShowResource($album),
-            'message' => Lang::trans('messages.album.updated')
+            'message' => Lang::get('messages.album.updated')
         ], 200);
     }
 }

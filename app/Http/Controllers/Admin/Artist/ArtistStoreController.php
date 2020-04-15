@@ -21,7 +21,7 @@ class ArtistStoreController extends Controller
         $artist = Artist::create($request->validated());
         return response()->json([
             'data'    => ArtistShowResource::make($artist),
-            'message' => Lang::trans('messages.artist.created')
+            'message' => Lang::get('messages.artist.created')
         ], 201);
     }
 }
