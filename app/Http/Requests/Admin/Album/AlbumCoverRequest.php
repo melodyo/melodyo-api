@@ -24,7 +24,7 @@ class AlbumCoverRequest extends FormRequest
     public function rules()
     {
         return [
-            'cover' => 'required|file'
+            'cover' => 'required|image|max:1024'
         ];
     }
 }
