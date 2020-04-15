@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin\Album;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
-use Illuminate\Support\Facades\Config;
 use Illuminate\Database\Eloquent\Builder;
 use App\Http\Requests\Admin\Album\AlbumIndexRequest;
 use App\Http\Resources\Admin\Album\AlbumIndexResource;
@@ -15,9 +14,6 @@ class AlbumIndexController extends Controller
     /** @var Builder $query */
     protected $query;
 
-    /** @var int $paginate */
-    protected $paginate;
-
     /**
      * AlbumIndexController constructor.
      *
@@ -25,7 +21,6 @@ class AlbumIndexController extends Controller
     public function __construct()
     {
         $this->query = Album::query();
-        $this->paginate = Config::get('paginate.album');
     }
 
     /**
@@ -33,9 +28,6 @@ class AlbumIndexController extends Controller
      */
     protected function handleQueryParam($request)
     {
-        if ($request->has('paginate'))
-            $this->paginate = $request->get('paginate');
-
         if ($request->has('name'))
             $this->query->where('name_en', 'like', '%' . $request->get('name') . '%')
                 ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
@@ -51,7 +43,7 @@ class AlbumIndexController extends Controller
         $this->handleQueryParam($request);
         $albums = QueryBuilder::for($this->query)
             ->allowedSorts('id', 'name_en', 'name_fa', 'star', 'released_at')
-            ->paginate($this->paginate);
+            ->paginate();
 
         return AlbumIndexResource::collection($albums);
     }
