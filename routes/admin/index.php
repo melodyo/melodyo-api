@@ -1,5 +1,10 @@
 <?php
 
+Route::namespace('Auth')
+    ->prefix('auth')
+    ->as('admin.auth.')
+    ->group(admin_route_path('auth'));
+
 Route::group(['middleware' => ['auth:admin'], 'as' => 'admin.'], function () {
 
     Route::namespace('Album')
