@@ -2,11 +2,11 @@
 
 Route::group(['middleware' => ['auth:admin']], function () {
 
-//    Route::namespace('Album')
-//        ->prefix('albums')
-//        ->as('albums.')
-//        ->group(admin_route_path('album'));
-//
+    Route::namespace('Album')
+        ->prefix('albums')
+        ->as('albums.')
+        ->group(admin_route_path('album'));
+
 //    Route::namespace('Artist')
 //        ->prefix('artists')
 //        ->as('artists.')
