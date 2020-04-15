@@ -6,7 +6,7 @@ use App\Models\Artist;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
-use App\Http\Requests\Admin\Album\AlbumShowRequest;
+use App\Http\Requests\Admin\Artist\ArtistShowRequest;
 use App\Http\Resources\Admin\Artist\ArtistShowResource;
 
 class ArtistShowController extends Controller
@@ -24,12 +24,12 @@ class ArtistShowController extends Controller
     }
 
     /**
-     * @param AlbumShowRequest $request
+     * @param ArtistShowRequest $request
      * @param int $album
      *
      * @return ArtistShowResource
      */
-    public function __invoke(AlbumShowRequest $request, int $album)
+    public function __invoke(ArtistShowRequest $request, int $album)
     {
         $album = QueryBuilder::for($this->query)
             ->findOrFail($album);
