@@ -15,14 +15,15 @@ class ArtistAvatarController extends Controller
      * @param ArtistAvatarRequest $request
      * @param Artist $artist
      * @return \Illuminate\Http\JsonResponse
+     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
      */
     public function __invoke(ArtistAvatarRequest $request, Artist $artist)
     {
         $artist->update($request->validated());
 
         return response()->json([
-            'data'    => $this->imageUrl('avatar'),
-            'message' => Lang::trans('messages.artist.photo')
+            'data'    => $artist->imageUrl('avatar'),
+            'message' => Lang::get('messages.artist.photo')
         ], 200);
     }
 }
