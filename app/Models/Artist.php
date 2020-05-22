@@ -15,11 +15,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @package App\Models\Artist
  *
  * @property integer $id
- * @property integer $photo_id
  * @property integer $user_id
  * @property string $name_fa
  * @property string $name_en
  * @property string $bio
+ * @property string $avatar
  * @property boolean $status
  * @property Carbon $deleted_at
  * @property Carbon $created_at
