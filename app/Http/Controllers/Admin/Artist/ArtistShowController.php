@@ -20,7 +20,7 @@ class ArtistShowController extends Controller
      */
     public function __construct()
     {
-        $this->query = Artist::query()->active();
+        $this->query = Artist::query();
     }
 
     /**
