@@ -41,6 +41,7 @@ class Album extends Model
     use HasImageUploads, SoftDeletes;
 
     protected $guarded = ['id', 'slug'];
+    protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];
 
     protected $dates = [
         'released_at',
@@ -92,7 +93,7 @@ class Album extends Model
     public function checkExistsLike()
     {
         return Like::where([
-            'user_id'           => auth()->id(),
+            'user_id'       => auth()->id(),
             'likeable_id'   => $this->id,
             'likeable_type' => Album::class,
         ])->first() ? true : false;
