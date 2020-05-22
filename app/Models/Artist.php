@@ -45,6 +45,15 @@ class Artist extends Model
         'active'
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($product) {
+            $product->slug = $product->label;
+        });
+    }
+
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function albums()
     {
@@ -69,7 +78,7 @@ class Artist extends Model
     public function checkExistsLike()
     {
         return Like::where([
-            'user_id'           => auth()->id(),
+            'user_id'       => auth()->id(),
             'likeable_id'   => $this->id,
             'likeable_type' => Artist::class,
         ])->first() ? true : false;
