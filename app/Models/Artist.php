@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -45,6 +46,15 @@ class Artist extends Model
         'active'
     ];
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($product) {
+            $product->slug = $product->name_en;
+        });
+    }
+
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function albums()
     {
@@ -69,7 +79,7 @@ class Artist extends Model
     public function checkExistsLike()
     {
         return Like::where([
-            'user_id'           => auth()->id(),
+            'user_id'       => auth()->id(),
             'likeable_id'   => $this->id,
             'likeable_type' => Artist::class,
         ])->first() ? true : false;
@@ -80,6 +90,18 @@ class Artist extends Model
     public function scopeActive(Builder $query)
     {
         return $query->where('artists.active', true);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
+    /**
+     * create slug from the title of product
+     *
+     * @param $value
+     */
+    public function setSlugAttribute($value)
+    {
+        $this->attributes['slug'] = Str::slug($value);
     }
     # </editor-fold>
 }
