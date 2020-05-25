@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @package App\Models\Artist
  *
  * @property integer $id
+ * @property string $name
  * @property string $name_en
  * @property string $name_fa
  * @property string $subtitle
@@ -134,6 +136,15 @@ class Album extends Model
     public function getStarAttribute($value)
     {
         return $value / 10;
+    }
+
+    /**
+     * @param $value
+     * @return float|int
+     */
+    public function getNameAttribute()
+    {
+        return App::isLocale('fa') ? $this->name_fa : $this->name_en;
     }
 
     /**
