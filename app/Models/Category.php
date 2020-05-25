@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,6 +10,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 /**
  * Class Category
  * @package App\Models
+ *
+ * @property integer $id
+ * @property string $name
+ * @property string $slug
  */
 class Category extends Model
 {
@@ -32,6 +37,16 @@ class Category extends Model
     public function scopeActive(Builder $query)
     {
         return $query->where('categories.active', true);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
+    /**
+     * @return float|int
+     */
+    public function getNameAttribute()
+    {
+        return App::isLocale('fa') ? ($this->name_fa ?? $this->name_en) : $this->name_en;
     }
     # </editor-fold>
 }

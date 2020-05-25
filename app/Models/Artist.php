@@ -97,7 +97,6 @@ class Artist extends Model
 
     #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
     /**
-     * @param $value
      * @return float|int
      */
     public function getNameAttribute()
