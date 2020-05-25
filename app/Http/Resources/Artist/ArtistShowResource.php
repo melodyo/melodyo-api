@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Artist;
 
 use App\Models\Artist;
+use App\Http\Resources\Album\AlbumIndexResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -25,8 +26,7 @@ class ArtistShowResource extends JsonResource
         return [
             "id"          => $this->id,
             "avatar"      => $this->imageUrl('avatar'),
-            'name_fa'     => $this->name_fa,
-            'name_en'     => $this->name_en,
+            'name'        => $this->name,
             'bio'         => $this->bio,
             'is_favorite' => $this->checkExistsLike(),
             'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))

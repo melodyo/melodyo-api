@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use QCod\ImageUp\HasImageUploads;
@@ -16,6 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property integer $id
  * @property integer $user_id
+ * @property string $name
  * @property string $name_fa
  * @property string $name_en
  * @property string $bio
@@ -94,6 +96,15 @@ class Artist extends Model
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
+    /**
+     * @param $value
+     * @return float|int
+     */
+    public function getNameAttribute()
+    {
+        return App::isLocale('fa') ? ($this->name_fa ?? $this->name_en) : $this->name_en;
+    }
+
     /**
      * create slug from the title of product
      *
