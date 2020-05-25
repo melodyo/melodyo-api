@@ -139,8 +139,7 @@ class Album extends Model
     }
 
     /**
-     * @param $value
-     * @return float|int
+     * @return string
      */
     public function getNameAttribute()
     {
