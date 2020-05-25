@@ -144,7 +144,7 @@ class Album extends Model
      */
     public function getNameAttribute()
     {
-        return App::isLocale('fa') ? $this->name_fa : $this->name_en;
+        return App::isLocale('fa') ? ($this->name_fa ?? $this->name_en) : $this->name_en;
     }
 
     /**
