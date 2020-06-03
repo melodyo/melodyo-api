@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
@@ -15,6 +16,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @property integer $id
  * @property integer $category_id
+ * @property string $name
  * @property string $name_fa
  * @property string $name_en
  * @property string $slug
@@ -61,6 +63,16 @@ class Tag extends Model
     public function scopeNotActive(Builder $query)
     {
         return $query->where('tags.active', false);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
+    /**
+     * @return string
+     */
+    public function getNameAttribute()
+    {
+        return App::isLocale('fa') ? ($this->name_fa ?? $this->name_en) : $this->name_en;
     }
     # </editor-fold>
 }
