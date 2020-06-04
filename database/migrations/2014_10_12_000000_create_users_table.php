@@ -18,12 +18,15 @@ class CreateUsersTable extends Migration
             $table->id();
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
-            $table->string('email')->unique();
+            $table->string('email');
             $table->string('avatar')->nullable();
             $table->string('password')->nullable();
-            $table->enum('provider', OAuthProviderEnum::values())->nullable();
+            $table->enum('provider', OAuthProviderEnum::values())->default(OAuthProviderEnum::EMAIL);
+            $table->bigInteger('provider_id')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamps();
+
+            $table->unique(['email', 'provider']);
         });
     }
 
