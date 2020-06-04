@@ -26,9 +26,6 @@ class OAuthController extends Controller
         $response = Socialite::driver($request->provider)->userFromToken($request->token);
         $user = $this->findOrCreateUser($response->user, $request->provider);
 
-        logger("OAuth id => {$user['id']}");
-        logger("OAuth id => {$request->id_token}");
-
         UserSaveOAuthAvatarJob::dispatch($user, $response->avatar);
         $token = Auth::guard('api')->login($user);
 
@@ -47,15 +44,15 @@ class OAuthController extends Controller
      */
     private function findOrCreateUser($user, string $provider): User
     {
-        if ($authUser = User::where('id_token', $user['id'])->where('provider', $provider)->first())
+        if ($authUser = User::where('provider_id', $user['id'])->where('provider', $provider)->first())
             return $authUser;
 
         return User::create([
-            'id_token'          => $user['id'],
             'first_name'        => $user['given_name'],
             'last_name'         => $user['family_name'],
             'email'             => $user['email'],
             'provider'          => $provider,
+            'provider_id'       => $user['id'],
             'email_verified_at' => now()
         ]);
     }

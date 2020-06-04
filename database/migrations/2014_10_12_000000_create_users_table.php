@@ -16,13 +16,13 @@ class CreateUsersTable extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('id_token')->nullable()->unique();
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->string('email');
             $table->string('avatar')->nullable();
             $table->string('password')->nullable();
             $table->enum('provider', OAuthProviderEnum::values())->default(OAuthProviderEnum::EMAIL);
+            $table->bigInteger('provider_id')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamps();
 
