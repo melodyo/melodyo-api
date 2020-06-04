@@ -26,6 +26,7 @@ class OAuthRequest extends FormRequest
     {
         return [
             'token'    => 'required',
+            'id_token' => 'required',
             'provider' => 'required|in:' . OAuthProviderEnum::implode()
         ];
     }

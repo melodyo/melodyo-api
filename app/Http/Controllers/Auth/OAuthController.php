@@ -24,15 +24,10 @@ class OAuthController extends Controller
     public function __invoke(OAuthRequest $request)
     {
         $response = Socialite::driver($request->provider)->userFromToken($request->token);
-        $this->validateEmail($response->user['email']);
+        $user = $this->findOrCreateUser($response->user, $request->provider);
 
-        $user = User::create([
-            'first_name'        => $response->user['given_name'],
-            'last_name'         => $response->user['family_name'],
-            'email'             => $response->user['email'],
-            'provider'          => $request->provider,
-            'email_verified_at' => now()
-        ]);
+        logger("OAuth id => {$user['id']}");
+        logger("OAuth id => {$request->id_token}");
 
         UserSaveOAuthAvatarJob::dispatch($user, $response->avatar);
         $token = Auth::guard('api')->login($user);
@@ -44,12 +39,24 @@ class OAuthController extends Controller
     }
 
     /**
-     * @param $email
-     * @throws ValidationException
+     * Return user if exists; create and return if doesn't
+     *
+     * @param $user
+     * @param $provider
+     * @return User
      */
-    private function validateEmail($email): void
+    private function findOrCreateUser($user, string $provider): User
     {
-        if (User::query()->where('email', $email)->exists())
-            throw ValidationException::withMessages(['email' => Lang::get('validation.unique', ['attribute' => Lang::get('validation.attributes.email')])]);
+        if ($authUser = User::where('id_token', $user['id'])->where('provider', $provider)->first())
+            return $authUser;
+
+        return User::create([
+            'id_token'          => $user['id'],
+            'first_name'        => $user['given_name'],
+            'last_name'         => $user['family_name'],
+            'email'             => $user['email'],
+            'provider'          => $provider,
+            'email_verified_at' => now()
+        ]);
     }
 }
