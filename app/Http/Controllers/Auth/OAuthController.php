@@ -39,7 +39,7 @@ class OAuthController extends Controller
      * Return user if exists; create and return if doesn't
      *
      * @param $user
-     * @param $provider
+     * @param string $provider
      * @return User
      */
     private function findOrCreateUser($user, string $provider): User
