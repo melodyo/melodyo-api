@@ -11,6 +11,9 @@ services:
     container_name: melodyo-api
     restart: unless-stopped
     working_dir: /var/www/
+    command:
+      - composer install
+      - php artisan key:generate
     volumes:
       - ./:/var/www
     networks:
