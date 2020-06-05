@@ -11,11 +11,9 @@ after_script:
 deploy:
   stage: deploy
   script:
-    - docker build -t melodyo/web-vue -f Dockerfile .
     - docker-compose up --build -d
     - docker-compose exec app composer install
     - docker-compose exec app php artisan key:generate
-  environment: development
   only:
     - develop
   tags:
