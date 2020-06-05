@@ -22,7 +22,7 @@ class CreateUsersTable extends Migration
             $table->string('avatar')->nullable();
             $table->string('password')->nullable();
             $table->enum('provider', OAuthProviderEnum::values())->default(OAuthProviderEnum::EMAIL);
-            $table->bigInteger('provider_id')->nullable();
+            $table->unsignedDecimal('provider_id', 31, 0)->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->timestamps();
 
