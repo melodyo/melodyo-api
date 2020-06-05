@@ -16,7 +16,7 @@ services:
     networks:
       - melodyo-api
   db:
-    image: mariadb
+    image: mariadb:10.5
     container_name: melodyo-db
     restart: unless-stopped
     environment:
@@ -27,7 +27,7 @@ services:
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
     volumes:
-      - ./docker-compose/mysql:/docker-entrypoint-initdb.d
+      - melodyo-db
     networks:
       - melodyo-api
   nginx:
@@ -41,6 +41,10 @@ services:
       - ./docker-compose/nginx:/etc/nginx/conf.d
     networks:
       - melodyo-api
+  redis:
+    image: redis:6
+    volumes:
+      - melodyo-redis
 
 networks:
   melodyo-api:
