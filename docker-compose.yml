@@ -53,3 +53,7 @@ services:
 networks:
   melodyo-api:
     driver: bridge
+
+volumes:
+  melodyo-db:
+  melodyo-redis:
