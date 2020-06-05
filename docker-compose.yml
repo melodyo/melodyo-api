@@ -1,0 +1,58 @@
+version: "3.7"
+services:
+  app:
+    build:
+      args:
+        user: melodyo
+        uid: 1000
+      context: ./
+      dockerfile: Dockerfile
+    image: melodyo-api
+    container_name: melodyo-api
+    restart: unless-stopped
+    working_dir: /var/www/
+    volumes:
+      - ./:/var/www
+    networks:
+      - melodyo-backend
+  db:
+    image: mariadb:10.5
+    container_name: melodyo-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - melodyo-db
+    networks:
+      - melodyo-backend
+  nginx:
+    image: nginx:1.17-alpine
+    container_name: melodyo-nginx
+    restart: unless-stopped
+    ports:
+      - 8000:80
+    volumes:
+      - ./:/var/www
+      - ./nginx:/etc/nginx/conf.d
+    networks:
+      - melodyo-backend
+  redis:
+    image: redis:6
+    container_name: melodyo-redis
+    volumes:
+      - melodyo-redis
+    networks:
+      - melodyo-backend
+
+networks:
+  melodyo-backend:
+    driver: bridge
+
+volumes:
+  melodyo-db:
+  melodyo-redis:
