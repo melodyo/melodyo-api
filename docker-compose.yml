@@ -46,6 +46,7 @@ services:
       - melodyo-api
   redis:
     image: redis:6
+    container_name: melodyo-redis
     volumes:
       - melodyo-redis
 
