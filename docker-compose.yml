@@ -27,7 +27,7 @@ services:
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
     volumes:
-      - melodyo-db
+      - melodyo-db:/var/lib/mysql
     networks:
       - melodyo-backend
   nginx:
@@ -45,7 +45,7 @@ services:
     image: redis:6
     container_name: melodyo-redis
     volumes:
-      - melodyo-redis
+      - melodyo-redis:/data
     networks:
       - melodyo-backend
 
