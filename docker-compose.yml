@@ -14,7 +14,7 @@ services:
     volumes:
       - ./:/var/www
     networks:
-      - melodyo-api
+      - melodyo-backend
   db:
     image: mariadb:10.5
     container_name: melodyo-db
@@ -29,7 +29,7 @@ services:
     volumes:
       - melodyo-db
     networks:
-      - melodyo-api
+      - melodyo-backend
   nginx:
     image: nginx:1.17-alpine
     container_name: melodyo-nginx
@@ -38,17 +38,19 @@ services:
       - 8000:80
     volumes:
       - ./:/var/www
-      - ./docker-compose/nginx:/etc/nginx/conf.d
+      - ./nginx:/etc/nginx/conf.d
     networks:
-      - melodyo-api
+      - melodyo-backend
   redis:
     image: redis:6
     container_name: melodyo-redis
     volumes:
       - melodyo-redis
+    networks:
+      - melodyo-backend
 
 networks:
-  melodyo-api:
+  melodyo-backend:
     driver: bridge
 
 volumes:
