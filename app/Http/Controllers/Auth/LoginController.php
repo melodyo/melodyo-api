@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Lang;
+use Auth;
+use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Resources\Auth\LoginResource;
-use Auth;
-use Illuminate\Http\JsonResponse;
-use Lang;
+use Illuminate\Validation\ValidationException;
 
 class LoginController extends Controller
 {
@@ -27,13 +28,14 @@ class LoginController extends Controller
      *
      * @param LoginRequest $request
      * @return LoginResource|JsonResponse
+     * @throws ValidationException
      */
     public function __invoke(LoginRequest $request)
     {
         if (!$token = Auth::guard('api')->attempt($request->validated()))
             return response()->json([
-                'message' => Lang::get('exceptions.validation')
-            ], 401);
+                'message' => Lang::get('messages.auth.invalid_email_or_pass')
+            ], 422);
 
         return response()->json([
             'data'    => LoginResource::make($token),
