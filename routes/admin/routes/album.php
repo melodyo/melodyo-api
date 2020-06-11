@@ -24,3 +24,7 @@ Route::post('/{album}/cover', [
     'uses' => 'AlbumCoverController',
     'as'   => 'cover',
 ]);
+
+Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {
+    Route::get('', 'MusicIndexController');
+});
