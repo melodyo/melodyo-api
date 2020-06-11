@@ -24,7 +24,9 @@ class MusicStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'title'        => 'required|string',
+            'track_number' => 'required|integer|min:1',
+            'path'         => 'required|file|mimes:mpga|max:51200'
         ];
     }
 }
