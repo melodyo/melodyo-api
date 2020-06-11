@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
+use QCod\ImageUp\HasImageUploads;
 
 /**
  * Class Music
@@ -33,7 +35,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Music extends Model
 {
-    use SoftDeletes;
+    use SoftDeletes, HasImageUploads;
+
+    protected $fillable = ['title', 'track_number', 'size', 'path'];
+
+    protected static $fileFields = [
+        'path' => [
+            'disk' => 'public',
+            'path' => 'musics',
+        ],
+    ];
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function album()
@@ -69,10 +80,19 @@ class Music extends Model
     public function checkExistsLike()
     {
         return Like::where([
-            'user_id'           => auth()->id(),
+            'user_id'       => auth()->id(),
             'likeable_id'   => $this->id,
             'likeable_type' => Music::class,
         ])->first() ? true : false;
+    }
+
+    /**
+     * @param $file
+     * @return string
+     */
+    protected function pathUploadFilePath($file)
+    {
+        return request()->album->id . '/' . str_replace("mp3", "", Str::slug($file->getClientOriginalName())) . '.mp3';
     }
     # </editor-fold>
 

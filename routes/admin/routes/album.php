@@ -26,5 +26,6 @@ Route::post('/{album}/cover', [
 ]);
 
 Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {
-    Route::get('', 'MusicIndexController');
+    Route::get('', 'MusicIndexController')->name('index');
+    Route::post('', 'MusicStoreController')->name('store');
 });
