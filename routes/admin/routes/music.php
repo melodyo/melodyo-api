@@ -5,17 +5,17 @@ Route::get('/', [
     'as'   => 'index',
 ]);
 
-Route::get('/{album}', [
+Route::get('/{music}', [
     'uses' => 'MusicShowController',
     'as'   => 'show',
 ]);
 
-Route::put('/{album}', [
+Route::put('/{music}', [
     'uses' => 'MusicUpdateController',
     'as'   => 'update',
 ]);
 
-Route::delete('/{album}', [
+Route::delete('/{music}', [
     'uses' => 'MusicDeleteController',
     'as'   => 'delete',
 ]);
