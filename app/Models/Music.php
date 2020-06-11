@@ -41,10 +41,8 @@ class Music extends Model
 
     protected static $fileFields = [
         'path' => [
-            'disk'        => 'public',
-            'path'        => 'musics',
-            'rules'       => 'file:mp3|max:51200',
-            'auto_upload' => true,
+            'disk' => 'public',
+            'path' => 'musics',
         ],
     ];
 
@@ -88,9 +86,13 @@ class Music extends Model
         ])->first() ? true : false;
     }
 
+    /**
+     * @param $file
+     * @return string
+     */
     protected function pathUploadFilePath($file)
     {
-        return request()->album->slug . '/' . str_replace("mp3", "", Str::slug($file->getClientOriginalName())) . '.mp3';
+        return request()->album->id . '/' . str_replace("mp3", "", Str::slug($file->getClientOriginalName())) . '.mp3';
     }
     # </editor-fold>
 
