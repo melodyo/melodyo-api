@@ -20,7 +20,7 @@ class MusicIndexResource extends JsonResource
             'track_number' => $this->musics_number,
             'length'       => $this->length,
             'size'         => $this->size,
-            'path'         => $this->path,
+            'path'         => $this->fileUrl('path'),
             'active'       => $this->active,
         ];
     }
