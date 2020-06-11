@@ -9,11 +9,19 @@ class MusicIndexResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return array
      */
     public function toArray($request)
     {
-        return parent::toArray($request);
+        return [
+            "id"           => $this->id,
+            "title"        => $this->title,
+            'track_number' => $this->musics_number,
+            'length'       => $this->length,
+            'size'         => $this->size,
+            'path'         => $this->path,
+            'active'       => $this->active,
+        ];
     }
 }
