@@ -13,6 +13,7 @@ class DatabaseSeeder extends DBSeeder
     public function run()
     {
         $dumps = [
+            'admins',
             'albums',
         ];
 
