@@ -24,9 +24,9 @@ class MusicUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'        => 'required|string',
-            'track_number' => 'required|integer|min:1',
-            'path'         => 'required|file|mimes:mpga|max:51200'
+            'title'        => 'sometimes|string',
+            'track_number' => 'sometimes|integer|min:1',
+            'path'         => 'sometimes|file|mimes:mpga|max:51200'
         ];
     }
 }
