@@ -17,6 +17,11 @@ Route::group(['middleware' => ['auth:admin'], 'as' => 'admin.'], function () {
         ->as('artists.')
         ->group(admin_route_path('artist'));
 
+    Route::namespace('Music')
+        ->prefix('musics')
+        ->as('musics.')
+        ->group(admin_route_path('music'));
+
     Route::namespace('Monitoring')
         ->prefix('monitoring')
         ->as('monitoring.')

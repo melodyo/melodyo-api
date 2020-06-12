@@ -18,7 +18,8 @@ class MakeCompleteModel extends Command
                                 {--m|model : Create a new model}
                                 {--c|controllers : Create all new controllers for the model}
                                 {--s|resources : Create all new resources for the model}
-                                {--r|requests : Create all new requests for the model}';
+                                {--r|requests : Create all new requests for the model}
+                                {--p|prefix= : prefix path}';
 
     /**
      * The console command description.
@@ -43,32 +44,38 @@ class MakeCompleteModel extends Command
      */
     public function handle()
     {
+        $this->info($this->option('prefix'));
         $model = Str::ucfirst(Str::camel($this->argument('model')));
+        $prefix = $this->option('prefix') ? $this->option('prefix') . '/' : '';
 
-        Artisan::call("make:model Models/{$model}");
-        $this->info('Model created successfully.');
+
+
+        if ($this->option('prefix') || $this->option('all')) {
+            Artisan::call("make:model Models/{$model}");
+            $this->info('Model created successfully.');
+        }
 
         if ($this->option('controllers') || $this->option('all')) {
-            Artisan::call("make:controller {$model}/{$model}IndexController -i");
-            Artisan::call("make:controller {$model}/{$model}ShowController -i");
-            Artisan::call("make:controller {$model}/{$model}StoreController -i");
-            Artisan::call("make:controller {$model}/{$model}UpdateController -i");
-            Artisan::call("make:controller {$model}/{$model}DeleteController -i");
+            Artisan::call("make:controller {$prefix}{$model}/{$model}IndexController -i");
+            Artisan::call("make:controller {$prefix}{$model}/{$model}ShowController -i");
+            Artisan::call("make:controller {$prefix}{$model}/{$model}StoreController -i");
+            Artisan::call("make:controller {$prefix}{$model}/{$model}UpdateController -i");
+            Artisan::call("make:controller {$prefix}{$model}/{$model}DeleteController -i");
             $this->info('Controllers created successfully.');
         }
 
         if ($this->option('resources') || $this->option('all')) {
-            Artisan::call("make:resource {$model}/{$model}IndexResource");
-            Artisan::call("make:resource {$model}/{$model}ShowResource");
+            Artisan::call("make:resource {$prefix}{$model}/{$model}IndexResource");
+            Artisan::call("make:resource {$prefix}{$model}/{$model}ShowResource");
             $this->info('Resources created successfully.');
         }
 
         if ($this->option('requests') || $this->option('all')) {
-            Artisan::call("make:request {$model}/{$model}IndexRequest");
-            Artisan::call("make:request {$model}/{$model}ShowRequest");
-            Artisan::call("make:request {$model}/{$model}StoreRequest");
-            Artisan::call("make:request {$model}/{$model}UpdateRequest");
-            Artisan::call("make:request {$model}/{$model}DeleteRequest");
+            Artisan::call("make:request {$prefix}{$model}/{$model}IndexRequest");
+            Artisan::call("make:request {$prefix}{$model}/{$model}ShowRequest");
+            Artisan::call("make:request {$prefix}{$model}/{$model}StoreRequest");
+            Artisan::call("make:request {$prefix}{$model}/{$model}UpdateRequest");
+            Artisan::call("make:request {$prefix}{$model}/{$model}DeleteRequest");
             $this->info('Requests created successfully.');
         }
     }

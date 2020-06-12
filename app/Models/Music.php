@@ -3,11 +3,10 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Str;
-use QCod\ImageUp\HasImageUploads;
 
 /**
  * Class Music
@@ -92,7 +91,9 @@ class Music extends Model
      */
     protected function pathUploadFilePath($file)
     {
-        return request()->album->id . '/' . str_replace("mp3", "", Str::slug($file->getClientOriginalName())) . '.mp3';
+        $albumId = request()->album->id ?? request()->music->album_id;
+        $fileName = md5_file($file->getRealPath());
+        return "{$albumId}/{$fileName}";
     }
     # </editor-fold>
 
