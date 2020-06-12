@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin\Album\Music;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class MusicStoreRequest extends FormRequest
 {
@@ -24,8 +25,23 @@ class MusicStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'        => 'required|string',
-            'track_number' => 'required|integer|min:1',
+            'title'        => [
+                'required',
+                'string',
+                Rule::unique('musics')->where(function ($query) {
+                    return $query->where('album_id', request()->album->id)
+                        ->where('title', request()->title);
+                })
+            ],
+            'track_number' => [
+                'required',
+                'integer',
+                'min:1',
+                Rule::unique('musics')->where(function ($query) {
+                    return $query->where('album_id', request()->album->id)
+                        ->where('track_number', request()->track_number);
+                })
+            ],
             'path'         => 'required|file|mimes:mpga|max:51200'
         ];
     }

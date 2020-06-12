@@ -10,7 +10,7 @@ Route::get('/{music}', [
     'as'   => 'show',
 ]);
 
-Route::put('/{music}', [
+Route::patch('/{music}', [
     'uses' => 'MusicUpdateController',
     'as'   => 'update',
 ]);
