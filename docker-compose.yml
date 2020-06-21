@@ -3,8 +3,8 @@ services:
   app:
     build:
       args:
-        user: gitlab-runner
-        uid: 1000
+        user: ${APP_USER}
+        uid: ${APP_USER_ID}
       context: ./
       dockerfile: Dockerfile
     image: melodyo-api
