@@ -49,6 +49,7 @@ services:
 
 networks:
   melodyo-backend:
+    name: melodyo-backend
     driver: bridge
 
 volumes:
