@@ -5,9 +5,8 @@ services:
       args:
         user: ${APP_USER}
         uid: ${APP_USER_ID}
-      context: ./
-      dockerfile: Dockerfile
-    image: melodyo-api
+      context: .
+    image: melodyo/melodyo-api
     container_name: melodyo-api
     restart: unless-stopped
     working_dir: /var/www/
@@ -31,7 +30,7 @@ services:
     networks:
       - melodyo-backend
   nginx:
-    image: nginx:1.17-alpine
+    image: nginx:1.18-alpine
     container_name: melodyo-api-nginx
     restart: unless-stopped
     volumes:
