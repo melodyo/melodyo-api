@@ -4,14 +4,13 @@ services:
     build:
       args:
         user: ${APP_USER}
-        uid: ${APP_USER_ID}
       context: .
     image: melodyo/melodyo-api
     container_name: melodyo-api
     restart: unless-stopped
-    working_dir: ~/www/
+    working_dir: /var/www
     volumes:
-      - ./:~/www
+      - ./:/var/www
     networks:
       - melodyo-backend
   db:
@@ -34,7 +33,7 @@ services:
     container_name: melodyo-api-nginx
     restart: unless-stopped
     volumes:
-      - ./:~/www
+      - ./:/var/www
       - ./nginx:/etc/nginx/conf.d
     networks:
       - melodyo-backend
