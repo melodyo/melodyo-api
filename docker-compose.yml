@@ -9,9 +9,9 @@ services:
     image: melodyo/melodyo-api
     container_name: melodyo-api
     restart: unless-stopped
-    working_dir: /var/www/
+    working_dir: ~/www/
     volumes:
-      - ./:/var/www
+      - ./:~/www
     networks:
       - melodyo-backend
   db:
@@ -34,7 +34,7 @@ services:
     container_name: melodyo-api-nginx
     restart: unless-stopped
     volumes:
-      - ./:/var/www
+      - ./:~/www
       - ./nginx:/etc/nginx/conf.d
     networks:
       - melodyo-backend
