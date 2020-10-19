@@ -1,4 +1,5 @@
 version: "3.7"
+
 services:
   app:
     build:
@@ -30,7 +31,7 @@ services:
     networks:
       - melodyo-backend
   nginx:
-    image: nginx:1.18-alpine
+    image: nginx:stable-alpine
     container_name: melodyo-api-nginx
     restart: unless-stopped
     volumes:
@@ -39,8 +40,9 @@ services:
     networks:
       - melodyo-backend
   redis:
-    image: redis:6
+    image: redis:alpine
     container_name: melodyo-redis
+    restart: unless-stopped
     volumes:
       - melodyo-redis:/data
     networks:
