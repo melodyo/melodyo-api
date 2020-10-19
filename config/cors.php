@@ -21,7 +21,7 @@ return [
 
     'allowed_origins' => ['*'],
 
-    'allowed_origins_patterns' => ['/(^|^[^:]+:\/\/|[^\.]+\.)melodyo\.org/'],
+    'allowed_origins_patterns' => [],
 
     'allowed_headers' => ['*'],
 
