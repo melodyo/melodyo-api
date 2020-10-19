@@ -5,6 +5,11 @@ Route::namespace('Auth')
     ->as('auth.')
     ->group(v1_route_path('auth'));
 
+Route::namespace('Version')
+    ->prefix('version')
+    ->as('version.')
+    ->group(v1_route_path('version'));
+
 Route::group(['middleware' => ['auth:api']], function () {
 
     Route::namespace('User')
