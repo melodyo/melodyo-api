@@ -6,7 +6,7 @@ use App\Enums\Enum;
 
 final class VersionTypeEnum extends Enum
 {
-    const NORMAL = 'NORMAL';
-    const ACCEPTED = 'RECOMMENDED';
-    const mandatory = 'MANDATORY';
+    const NORMAL = 'normal';
+    const RECOMMENDED = 'recommended';
+    const MANDATORY = 'mandatory';
 }
