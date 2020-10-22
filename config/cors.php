@@ -19,7 +19,7 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*.melodyo.org'],
+    'allowed_origins' => ['https://admin.melodyo.org', 'http://localhost:3000'],
 
     'allowed_origins_patterns' => [],
 
