@@ -16,8 +16,8 @@ class CreateVersionsTable extends Migration
     {
         Schema::create('versions', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->integer('code');
+            $table->string('name', 16);
+            $table->unsignedMediumInteger('code');
             $table->enum('type', VersionTypeEnum::values());
             $table->timestamps();
         });
