@@ -47,6 +47,19 @@ services:
       - melodyo-redis:/data
     networks:
       - melodyo-backend
+  phpmyadmin:
+    build: ./docker/phpmyadmin
+    container_name: melodyo-phpmyadmin
+    environment:
+      - PMA_HOST=db
+      - PMA_ARBITRARY=1
+      - MYSQL_USER=${DB_USERNAME}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+    depends_on:
+      - db
+    networks:
+      - melodyo-backend
 
 networks:
   melodyo-backend:
