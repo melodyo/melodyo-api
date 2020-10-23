@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Auth;
 
 use Auth;
+use Illuminate\Validation\ValidationException;
 use Lang;
 use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
@@ -27,13 +28,15 @@ class LoginController extends Controller
      *
      * @param LoginRequest $request
      * @return LoginResource|JsonResponse
+     * @throws ValidationException
      */
     public function __invoke(LoginRequest $request)
     {
+        \App::setLocale('en');
         if (!$token = Auth::guard('admin')->attempt($request->validated()))
-            return response()->json([
-                'message' => Lang::get('exceptions.validation')
-            ], 401);
+            throw ValidationException::withMessages([
+                'password' => Lang::get('messages.auth.invalid_email_or_pass')
+            ]);
 
         return response()->json([
             'data'    => LoginResource::make($token),
