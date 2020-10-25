@@ -13,7 +13,7 @@ class UserInfoStoreRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,8 @@ class UserInfoStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'key'   => 'required|string|max:64',
+            'value' => 'required|string|max:512',
         ];
     }
 }
