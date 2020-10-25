@@ -52,6 +52,11 @@ class User extends Authenticatable implements JWTSubject
     {
         return $this->hasMany(Like::class);
     }
+
+    public function info()
+    {
+        return $this->hasMany(UserInfo::class);
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="Then Accessors & Mutators">   ##----------------------------------------------------#
