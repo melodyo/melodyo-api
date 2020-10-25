@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\User\Info;
 
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Controller;
 use App\Http\Requests\User\Info\UserInfoShowRequest;
 use App\Http\Resources\User\Info\UserInfoShowResource;
 

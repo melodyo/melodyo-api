@@ -13,7 +13,7 @@ class UserInfoUpdateRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,7 @@ class UserInfoUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'value' => 'required|string|max:512',
         ];
     }
 }
