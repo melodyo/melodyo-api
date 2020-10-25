@@ -24,7 +24,7 @@ class UserInfoStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'key'   => 'required|string|max:64',
+            'key'   => 'required|string|max:64|unique:user_info,key',
             'value' => 'required|string|max:512',
         ];
     }

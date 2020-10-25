@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\User\Info;
 
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\Info\UserInfoStoreRequest;
 use App\Http\Resources\User\Info\UserInfoShowResource;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class UserInfoStoreController extends Controller
 {

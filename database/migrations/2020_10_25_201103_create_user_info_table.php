@@ -20,6 +20,8 @@ class CreateUserInfoTable extends Migration
             $table->string('value', 512);
             $table->timestamps();
 
+            $table->unique(['user_id', 'key']);
+
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
