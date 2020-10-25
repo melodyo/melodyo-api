@@ -53,7 +53,7 @@ class User extends Authenticatable implements JWTSubject
         return $this->hasMany(Like::class);
     }
 
-    public function infos()
+    public function info()
     {
         return $this->hasMany(UserInfo::class);
     }
