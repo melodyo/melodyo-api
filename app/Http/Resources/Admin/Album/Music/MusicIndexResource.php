@@ -17,7 +17,7 @@ class MusicIndexResource extends JsonResource
         return [
             "id"           => $this->id,
             "title"        => $this->title,
-            'track_number' => $this->musics_number,
+            'track_number' => $this->track_number,
             'length'       => $this->length,
             'size'         => $this->size,
             'path'         => $this->fileUrl('path'),
