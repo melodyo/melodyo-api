@@ -29,7 +29,7 @@ RUN pecl install imagick && docker-php-ext-enable imagick
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy Supervisord configs
-#COPY docker/supervisord.conf /etc/supervisord.conf
+COPY docker/supervisord.conf /etc/supervisord.conf
 
 # Create system user to run Composer and Artisan Commands
 RUN useradd -G www-data,root -u $uid -d /home/$user $user
