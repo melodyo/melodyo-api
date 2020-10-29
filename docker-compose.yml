@@ -14,7 +14,6 @@ services:
     volumes:
       - ./:/var/www
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
-    command: "/usr/bin/supervisord -n -c /etc/supervisord.conf"
     networks:
       - melodyo-backend
   db:
