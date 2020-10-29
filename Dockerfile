@@ -23,7 +23,19 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
 
-RUN pecl install imagick && docker-php-ext-enable imagick
+# Install FFMPEG:
+ARG INSTALL_FFMPEG=true
+RUN if [ ${INSTALL_FFMPEG} = true ]; then \
+    apt-get install -y ffmpeg \
+;fi
+
+#Install ImageMagick:
+ARG INSTALL_IMAGEMAGICK=true
+RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
+  apt-get install -y imagemagick-dev imagemagick; \
+  pecl install imagick; \
+  docker-php-ext-enable imagick \
+;fi
 
 # Get latest Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
