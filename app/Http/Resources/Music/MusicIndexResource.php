@@ -17,7 +17,7 @@ class MusicIndexResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return array
      */
     public function toArray($request)
@@ -27,7 +27,7 @@ class MusicIndexResource extends JsonResource
             'path'         => env('FTP_URL') . $this->path,
             'title'        => $this->title,
             'track_number' => $this->track_number,
-            'length'       => $this->length,
+            'duration'     => $this->duration,
             'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumIndexResource::make($this->whenLoaded('album')),
         ];

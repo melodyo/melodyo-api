@@ -9,7 +9,7 @@ class MusicIndexResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return array
      */
     public function toArray($request)
@@ -19,7 +19,7 @@ class MusicIndexResource extends JsonResource
             'path'         => $this->imageUrl('path'),
             'title'        => $this->title,
             'track_number' => $this->track_number,
-            'length'       => $this->length,
+            'duration'     => $this->duration,
             'size'         => $this->size,
         ];
     }
