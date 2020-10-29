@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Album\Music;
 
+use App\Jobs\Music\PrepareMusicJob;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Lang;
@@ -20,6 +21,8 @@ class MusicStoreController extends Controller
     public function __invoke(MusicStoreRequest $request, Album $album)
     {
         $music = $album->musics()->create($request->validated());
+
+        PrepareMusicJob::dispatch($music);
 
         return response()->json([
             'data'    => MusicShowResource::make($music),
