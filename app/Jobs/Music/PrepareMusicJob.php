@@ -4,11 +4,13 @@ namespace App\Jobs\Music;
 
 use Storage;
 use App\Models\Music;
+use FFMpeg\Format\Audio\Mp3;
 use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
-use Illuminate\Queue\SerializesModels;
+use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
 
 class PrepareMusicJob implements ShouldQueue
 {
@@ -38,7 +40,21 @@ class PrepareMusicJob implements ShouldQueue
     public function handle()
     {
         if (!Storage::disk('public')->exists($this->music->path)) return;
+        $file = FFMpeg::fromDisk('public')->open($this->music->path);
+        $this->getMusicInfo($file);
+
+        $format = new Mp3();
+        $format->setAudioKiloBitrate(128);
+        $file->save($format, $this->music->path . '-128.mp3');
+    }
+
+    /**
+     * @param \ProtoneMedia\LaravelFFMpeg\MediaOpener $file
+     */
+    private function getMusicInfo(\ProtoneMedia\LaravelFFMpeg\MediaOpener $file): void
+    {
         $size = Storage::disk('public')->getSize($this->music->path);
-        $this->music->update(['size' => $size]);
+        $duration = $file->getDurationInMiliseconds();
+        $this->music->update(['size' => $size, 'duration' => $duration]);
     }
 }
