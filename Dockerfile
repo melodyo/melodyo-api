@@ -30,6 +30,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy Supervisord configs
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
+ENTRYPOINT ["/usr/bin/supervisord", "-n", "-c",  "/etc/supervisord.conf"]
 
 # Create system user to run Composer and Artisan Commands
 RUN useradd -G www-data,root -u $uid -d /home/$user $user
