@@ -19,7 +19,8 @@
         "predis/predis": "^1.1",
         "qcod/laravel-imageup": "^1.0",
         "spatie/laravel-query-builder": "^2.8",
-        "tymon/jwt-auth": "^1.0.0"
+        "tymon/jwt-auth": "^1.0.0",
+        "wapmorgan/mp3info": "^0.0.5"
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.6",

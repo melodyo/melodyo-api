@@ -25,6 +25,9 @@ class CreateMusicsTable extends Migration
             $table->softDeletes();
             $table->timestamps();
 
+            $table->unique(['album_id', 'title']);
+            $table->unique(['album_id', 'track_number']);
+
             $table->foreign('album_id')
                 ->references('id')
                 ->on('albums')
