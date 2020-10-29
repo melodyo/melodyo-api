@@ -9,7 +9,7 @@ services:
       context: .
     image: melodyo/melodyo-api
     container_name: melodyo-api
-    restart: unless-stopped
+    restart: always
     working_dir: /var/www
     volumes:
       - ./:/var/www
