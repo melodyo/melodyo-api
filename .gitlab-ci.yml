@@ -15,6 +15,7 @@ deploy:
     - docker-compose exec -T app composer install
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
+    - docker-compose exec -T app supervisord
   only:
     - develop
   tags:
