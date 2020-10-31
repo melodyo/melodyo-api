@@ -26,6 +26,7 @@ class ArtistShowResource extends JsonResource
         return [
             "id"          => $this->id,
             "avatar"      => $this->imageUrl('avatar'),
+            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
             'name'        => $this->name,
             'bio'         => $this->bio,
             'is_favorite' => $this->checkExistsLike(),
