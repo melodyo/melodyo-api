@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Music;
 
+use ProtoneMedia\LaravelFFMpeg\MediaOpener;
 use Storage;
 use App\Models\Music;
 use FFMpeg\Format\Audio\Mp3;
@@ -49,9 +50,10 @@ class PrepareMusicJob implements ShouldQueue
     }
 
     /**
-     * @param \ProtoneMedia\LaravelFFMpeg\MediaOpener $file
+     * @param MediaOpener $file
+     * @throws \League\Flysystem\FileNotFoundException
      */
-    private function getMusicInfo(\ProtoneMedia\LaravelFFMpeg\MediaOpener $file): void
+    private function getMusicInfo(MediaOpener $file): void
     {
         $size = Storage::disk('public')->getSize($this->music->path);
         $duration = $file->getDurationInMiliseconds();

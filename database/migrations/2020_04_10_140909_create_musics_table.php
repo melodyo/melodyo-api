@@ -18,7 +18,6 @@ class CreateMusicsTable extends Migration
             $table->unsignedBigInteger('album_id');
             $table->string('title');
             $table->tinyInteger('track_number');
-            $table->unsignedInteger('size')->default(0);
             $table->unsignedInteger('duration')->default(0);
             $table->string('path', 256);
             $table->boolean('active')->default(true);
