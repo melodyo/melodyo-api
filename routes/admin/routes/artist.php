@@ -20,7 +20,7 @@ Route::put('/{artist}', [
     'as'   => 'update',
 ]);
 
-Route::post('/{artist}/avatar', [
-    'uses' => 'ArtistAvatarController',
-    'as'   => 'avatar',
+Route::post('/{artist}/image', [
+    'uses' => 'ArtistImageController',
+    'as'   => 'image',
 ]);

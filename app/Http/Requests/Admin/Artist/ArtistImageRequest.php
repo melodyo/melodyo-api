@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin\Artist;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class ArtistAvatarRequest extends FormRequest
+class ArtistImageRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,7 +24,7 @@ class ArtistAvatarRequest extends FormRequest
     public function rules()
     {
         return [
-            'avatar' => 'required|image|max:1024'
+            'image' => 'required|image|max:1024'
         ];
     }
 }

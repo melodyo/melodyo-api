@@ -25,7 +25,7 @@ class ArtistShowResource extends JsonResource
     {
         return [
             "id"         => $this->id,
-            "avatar"     => $this->imageUrl('avatar'),
+            "image"      => $this->imageUrl('image'),
             'name_fa'    => $this->name_fa,
             'name_en'    => $this->name_en,
             'bio'        => $this->bio,
