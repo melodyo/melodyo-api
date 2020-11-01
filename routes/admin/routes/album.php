@@ -20,9 +20,9 @@ Route::put('/{album}', [
     'as'   => 'update',
 ]);
 
-Route::post('/{album}/cover', [
+Route::post('/{album}/image', [
     'uses' => 'AlbumCoverController',
-    'as'   => 'cover',
+    'as'   => 'image',
 ]);
 
 Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {

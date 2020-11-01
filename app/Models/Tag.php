@@ -35,7 +35,7 @@ class Tag extends Model
     use HasImageUploads, SoftDeletes;
 
     protected $imagesUploadPath = 'tags';
-    protected static $imageFields = ['cover'];
+    protected static $imageFields = ['image'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function musics()

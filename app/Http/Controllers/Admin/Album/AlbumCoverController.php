@@ -22,8 +22,8 @@ class AlbumCoverController extends Controller
         $album->update($request->validated());
 
         return response()->json([
-            'data'    => $album->imageUrl('cover'),
-            'message' => Lang::get('messages.album.cover')
+            'data'    => $album->imageUrl('image'),
+            'message' => Lang::get('messages.album.image')
         ], 200);
     }
 }
