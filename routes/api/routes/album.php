@@ -1,0 +1,21 @@
+<?php
+
+Route::get('/', [
+    'uses' => 'AlbumIndexController',
+    'as'   => 'index',
+]);
+
+Route::get('/{album}', [
+    'uses' => 'AlbumShowController',
+    'as'   => 'show',
+]);
+
+Route::post('/{album}/like', [
+    'uses' => 'AlbumLikeController',
+    'as'   => 'like',
+]);
+
+Route::post('/{album}/report', [
+    'uses' => 'AlbumReportController',
+    'as'   => 'report',
+]);

@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+
+/**
+ * Class Like
+ *
+ * @package App\Models\User
+ *
+ * @property integer $id
+ * @property integer $user_id
+ * @property integer $likeable_id
+ * @property string $likeable_type
+ * @property boolean $status
+ * @property Carbon $created_at
+ *
+ * @property User $user
+ * @property Artist|Album $likeable
+ *
+ * @method static Builder Active()
+ * @method static Builder NotActive()
+ */
+class Like extends Model
+{
+    public const UPDATED_AT = null;
+    protected $fillable = ['user_id'];
+
+    #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\MorphTo
+     */
+    public function likeable()
+    {
+        return $this->morphTo();
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('likes.active', true);
+    }
+
+    public function scopeNotActive(Builder $query)
+    {
+        return $query->where('likes.active', false);
+    }
+    # </editor-fold>
+}

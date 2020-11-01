@@ -1,16 +1,24 @@
 <?php
 
-use Illuminate\Database\Seeder;
-
-class DatabaseSeeder extends Seeder
+class DatabaseSeeder extends DBSeeder
 {
+
+    protected $all_step = 2;
+
     /**
-     * Seed the application's database.
+     * Seed the application"s database.
      *
      * @return void
      */
     public function run()
     {
-        // $this->call(UserSeeder::class);
+        $dumps = [
+            'admins',
+            'albums',
+        ];
+
+        $this->start();
+        foreach ($dumps as $dump) $this->dumpSqlFile($dump);
+        $this->end();
     }
 }
