@@ -5,19 +5,19 @@ namespace App\Http\Controllers\Admin\Album;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Lang;
-use App\Http\Requests\Admin\Album\AlbumCoverRequest;
+use App\Http\Requests\Admin\Album\AlbumImageRequest;
 
-class AlbumCoverController extends Controller
+class AlbumImageController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param AlbumCoverRequest $request
+     * @param AlbumImageRequest $request
      * @param Album $album
      * @return \Illuminate\Http\JsonResponse
      * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
      */
-    public function __invoke(AlbumCoverRequest $request, Album $album)
+    public function __invoke(AlbumImageRequest $request, Album $album)
     {
         $album->update($request->validated());
 

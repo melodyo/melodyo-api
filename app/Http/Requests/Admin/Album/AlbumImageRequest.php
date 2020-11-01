@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin\Album;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class AlbumCoverRequest extends FormRequest
+class AlbumImageRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.

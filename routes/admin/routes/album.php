@@ -21,7 +21,7 @@ Route::put('/{album}', [
 ]);
 
 Route::post('/{album}/image', [
-    'uses' => 'AlbumCoverController',
+    'uses' => 'AlbumImageController',
     'as'   => 'image',
 ]);
 
