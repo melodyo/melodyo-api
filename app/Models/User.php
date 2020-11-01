@@ -45,7 +45,7 @@ class User extends Authenticatable implements JWTSubject
     /**
      * @var array
      */
-    protected static $imageFields = ['avatar'];
+    protected static $imageFields = ['image'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function likes()

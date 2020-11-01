@@ -20,7 +20,7 @@ class CreateArtistsTable extends Migration
             $table->string('name_fa')->nullable();
             $table->text('bio')->nullable();
             $table->boolean('active')->default(false);
-            $table->string('avatar')->nullable();
+            $table->string('image')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

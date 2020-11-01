@@ -27,7 +27,7 @@ class UserIndexResource extends JsonResource
             "first_name"        => $this->first_name,
             "last_name"         => $this->last_name,
             "email"             => $this->email,
-            "avatar"            => $this->imageUrl('avatar'),
+            "image"             => $this->imageUrl('image'),
             "email_verified_at" => $this->email_verified_at,
         ];
     }

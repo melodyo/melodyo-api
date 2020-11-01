@@ -8,7 +8,7 @@ use App\Models\User;
 use App\Http\Controllers\Controller;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
-use App\Jobs\User\UserSaveOAuthAvatarJob;
+use App\Jobs\User\UserSaveOAuthImageJob;
 use App\Http\Resources\Auth\RegisterResource;
 use Illuminate\Validation\ValidationException;
 
@@ -26,7 +26,7 @@ class OAuthController extends Controller
         $response = Socialite::driver($request->provider)->userFromToken($request->token);
         $user = $this->findOrCreateUser($response->user, $request->provider);
 
-        UserSaveOAuthAvatarJob::dispatch($user, $response->avatar);
+        UserSaveOAuthImageJob::dispatch($user, $response->avatar);
         $token = Auth::guard('api')->login($user);
 
         return response()->json([

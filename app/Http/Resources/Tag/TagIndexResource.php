@@ -23,10 +23,11 @@ class TagIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'    => $this->id,
-            'cover' => $this->imageUrl('cover'),
-            'slug'  => $this->slug,
-            'name'  => $this->name,
+            'id'       => $this->id,
+            'image'    => $this->imageUrl('image'),
+            "blurhash" => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
+            'slug'     => $this->slug,
+            'name'     => $this->name,
         ];
     }
 }

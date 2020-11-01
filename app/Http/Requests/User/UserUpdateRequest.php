@@ -26,7 +26,7 @@ class UserUpdateRequest extends FormRequest
         return [
             'first_name' => 'sometimes|max:32',
             'last_name'  => 'sometimes|max:32',
-            'avatar'     => 'sometimes|image',
+            'image'      => 'sometimes|image',
         ];
     }
 }

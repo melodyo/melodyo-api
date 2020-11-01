@@ -21,7 +21,7 @@ class CreateAlbumsTable extends Migration
             $table->string('subtitle')->nullable();
             $table->unsignedSmallInteger('star')->default(0);
             $table->text('description')->nullable();
-            $table->string('cover')->nullable();
+            $table->string('image')->nullable();
             $table->boolean('active')->default(false);
             $table->date('released_at')->nullable();
             $table->softDeletes();
