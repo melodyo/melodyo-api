@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+use App\Enums\MusicSource\MusicSourceFormatEnum;
 
 class CreateMusicSourcesTable extends Migration
 {
@@ -16,10 +17,10 @@ class CreateMusicSourcesTable extends Migration
         Schema::create('music_sources', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('music_id');
-            $table->unsignedSmallInteger('bitrate');
+            $table->unsignedInteger('bitrate');
             $table->unsignedInteger('size');
-            $table->enum('format', []);
-            $table->string('path');
+            $table->enum('format', MusicSourceFormatEnum::values());
+            $table->string('path')->nullable();
             $table->timestamps();
         });
     }
