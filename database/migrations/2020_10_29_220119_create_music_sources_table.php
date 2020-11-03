@@ -22,6 +22,12 @@ class CreateMusicSourcesTable extends Migration
             $table->enum('format', MusicSourceFormatEnum::values());
             $table->string('path')->nullable();
             $table->timestamps();
+
+            $table->foreign('music_id')
+                ->references('id')
+                ->on('musics')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
         });
     }
 
