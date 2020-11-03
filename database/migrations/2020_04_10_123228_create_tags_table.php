@@ -20,7 +20,7 @@ class CreateTagsTable extends Migration
             $table->string('name_fa')->nullable();
             $table->string('name_en')->nullable();
             $table->boolean('active')->default(true);
-            $table->string('cover')->nullable();
+            $table->string('image')->nullable();
             $table->text('description')->nullable();
             $table->softDeletes();
             $table->timestamps();

@@ -26,7 +26,8 @@ class TagShowResource extends JsonResource
         return [
             "id"          => $this->id,
             "category_id" => $this->category_id,
-            "cover"       => $this->imageUrl('cover'),
+            "image"       => $this->imageUrl('image'),
+            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
             "slug"        => $this->slug,
             "name"        => $this->name,
             "description" => $this->description,

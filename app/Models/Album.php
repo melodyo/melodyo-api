@@ -54,7 +54,7 @@ class Album extends Model
     protected $withCount = ['musics'];
 
     protected $imagesUploadPath = 'albums';
-    protected static $imageFields = ['cover'];
+    protected static $imageFields = ['image'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function artists()

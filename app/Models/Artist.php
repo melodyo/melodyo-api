@@ -21,7 +21,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name_fa
  * @property string $name_en
  * @property string $bio
- * @property string $avatar
+ * @property string $image
  * @property boolean $status
  * @property Carbon $deleted_at
  * @property Carbon $created_at
@@ -38,10 +38,10 @@ class Artist extends Model
     use HasImageUploads, SoftDeletes;
 
     protected $imagesUploadPath = 'artists';
-    protected static $imageFields = ['avatar'];
+    protected static $imageFields = ['image'];
 
     protected $fillable = [
-        'avatar',
+        'image',
         'name_fa',
         'name_en',
         'bio',
