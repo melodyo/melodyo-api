@@ -2,7 +2,6 @@
 
 namespace App\Jobs\Music;
 
-use ProtoneMedia\LaravelFFMpeg\MediaOpener;
 use Storage;
 use App\Models\Music;
 use FFMpeg\Format\Audio\Mp3;
@@ -11,7 +10,9 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use ProtoneMedia\LaravelFFMpeg\MediaOpener;
 use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
+use App\Enums\MusicSource\MusicSourceFormatEnum;
 
 class PrepareMusicJob implements ShouldQueue
 {
@@ -43,10 +44,7 @@ class PrepareMusicJob implements ShouldQueue
         if (!Storage::disk('public')->exists($this->music->path)) return;
         $file = FFMpeg::fromDisk('public')->open($this->music->path);
         $this->getMusicInfo($file);
-
-        $format = new Mp3();
-        $format->setAudioKiloBitrate(128);
-        $file->save($format, $this->music->path . '-128.mp3');
+        $this->generateOtherBitrate($file);
     }
 
     /**
@@ -55,8 +53,34 @@ class PrepareMusicJob implements ShouldQueue
      */
     private function getMusicInfo(MediaOpener $file): void
     {
-        $size = Storage::disk('public')->getSize($this->music->path);
         $duration = $file->getDurationInMiliseconds();
-        $this->music->update(['size' => $size, 'duration' => $duration]);
+        $this->music->update(['duration' => $duration]);
+    }
+
+    /**
+     * @param MediaOpener $file
+     */
+    private function generateOtherBitrate(MediaOpener $file): void
+    {
+        $bitrates = [320, 128, 64];
+        $properties = $file->getAudioStream()->properties;
+
+        foreach ($bitrates as $bitrate) {
+            $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
+
+            $file->export()
+                ->toDisk('public')
+                ->inFormat((new Mp3)->setAudioKiloBitrate($bitrate))
+                ->save($path);
+
+            $size = Storage::disk('public')->getSize($path);
+
+            $this->music->sources()->create([
+                'path'    => $path,
+                'size'    => $size,
+                'bitrate' => $bitrate,
+                'format'  => MusicSourceFormatEnum::MP3,
+            ]);
+        }
     }
 }
