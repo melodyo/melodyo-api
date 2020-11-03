@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Music;
 
 use App\Models\Music;
+use App\Http\Resources\Album\AlbumShowResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
