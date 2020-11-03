@@ -52,6 +52,11 @@ class Music extends Model
         return $this->belongsTo(Album::class);
     }
 
+    public function sources()
+    {
+        return $this->hasMany(MusicSource::class);
+    }
+
     public function tags()
     {
         return $this->belongsToMany(Tag::class);
