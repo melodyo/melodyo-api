@@ -66,6 +66,8 @@ class PrepareMusicJob implements ShouldQueue
         $properties = $file->getAudioStream()->properties;
 
         foreach ($bitrates as $bitrate) {
+            if ($properties['bit_rate'] < $bitrate * 1000) continue;
+
             $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
 
             $file->export()
@@ -75,7 +77,7 @@ class PrepareMusicJob implements ShouldQueue
 
             $size = Storage::disk('public')->getSize($path);
 
-            $this->music->sources()->create([
+            $this->music->sources()->firstOrCreate([
                 'path'    => $path,
                 'size'    => $size,
                 'bitrate' => $bitrate,
