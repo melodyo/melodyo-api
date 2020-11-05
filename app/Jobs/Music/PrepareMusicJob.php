@@ -65,8 +65,11 @@ class PrepareMusicJob implements ShouldQueue
         $bitrates = [320, 128, 64];
         $properties = $file->getAudioStream()->properties;
 
+        if (in_array($properties['bit_rate'], $bitrates))
+            $this->generateCurrentBitrate($properties['bit_rate']);
+
         foreach ($bitrates as $bitrate) {
-            if ($properties['bit_rate'] < $bitrate * 1000) continue;
+            if ($properties['bit_rate'] <= $bitrate * 1000) continue;
 
             $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
 
@@ -84,5 +87,20 @@ class PrepareMusicJob implements ShouldQueue
                 'format'  => MusicSourceFormatEnum::MP3,
             ]);
         }
+    }
+
+    /**
+     * @param int $bit_rate
+     * @return void
+     */
+    private function generateCurrentBitrate(int $bit_rate): void
+    {
+        $size = Storage::disk('public')->getSize($this->music->path);
+        $this->music->sources()->firstOrCreate([
+            'path'    => $this->music->path,
+            'size'    => $size,
+            'bitrate' => $bit_rate / 1000,
+            'format'  => MusicSourceFormatEnum::MP3,
+        ]);
     }
 }
