@@ -5,6 +5,7 @@ namespace App\Http\Resources\Music;
 use App\Models\Music;
 use App\Http\Resources\Album\AlbumShowResource;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Music\Source\MusicSourceIndexResource;
 
 /**
  * Class MusicShowResource
@@ -31,6 +32,7 @@ class MusicShowResource extends JsonResource
             'size'         => $this->size,
             'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumShowResource::make($this->whenLoaded('album')),
+            'sources'      => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
         ];
     }
 }
