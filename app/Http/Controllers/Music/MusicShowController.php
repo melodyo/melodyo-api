@@ -20,7 +20,7 @@ class MusicShowController extends Controller
     public function __invoke(MusicShowRequest $request, int $music)
     {
         $music = QueryBuilder::for( Music::query()->active())
-            ->allowedIncludes('album.artists')
+            ->allowedIncludes('album.artists', 'sources')
             ->findOrFail($music);
 
         return MusicShowResource::make($music);

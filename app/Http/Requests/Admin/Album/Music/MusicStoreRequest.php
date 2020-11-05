@@ -42,7 +42,7 @@ class MusicStoreRequest extends FormRequest
                         ->where('track_number', request()->track_number);
                 })
             ],
-            'path'         => 'required|file|mimes:mpga,mp3|max:51200'
+            'path'         => 'required|file|mimes:mpga,mp3|max:51200' // 50 * 1024
         ];
     }
 }

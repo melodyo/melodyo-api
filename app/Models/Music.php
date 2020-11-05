@@ -37,7 +37,7 @@ class Music extends Model
     use SoftDeletes, HasImageUploads;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'track_number', 'size', 'path'];
+    protected $fillable = ['title', 'track_number', 'size', 'path', 'duration'];
 
     protected static $fileFields = [
         'path' => [
@@ -50,6 +50,11 @@ class Music extends Model
     public function album()
     {
         return $this->belongsTo(Album::class);
+    }
+
+    public function sources()
+    {
+        return $this->hasMany(MusicSource::class);
     }
 
     public function tags()

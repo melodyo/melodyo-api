@@ -3,7 +3,9 @@
 namespace App\Http\Resources\Music;
 
 use App\Models\Music;
+use App\Http\Resources\Album\AlbumShowResource;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Music\Source\MusicSourceIndexResource;
 
 /**
  * Class MusicShowResource
@@ -26,10 +28,11 @@ class MusicShowResource extends JsonResource
             'path'         => env('FTP_URL') . $this->path,
             'title'        => $this->title,
             'track_number' => $this->track_number,
-            'length'       => $this->length,
+            'duration'     => $this->duration,
             'size'         => $this->size,
             'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumShowResource::make($this->whenLoaded('album')),
+            'sources'      => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
         ];
     }
 }

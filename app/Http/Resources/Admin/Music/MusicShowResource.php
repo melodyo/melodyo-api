@@ -19,7 +19,7 @@ class MusicShowResource extends JsonResource
             'path'         => $this->imageUrl('path'),
             'title'        => $this->title,
             'track_number' => $this->track_number,
-            'length'       => $this->length,
+            'duration'     => $this->duration,
             'size'         => $this->size,
         ];
     }
