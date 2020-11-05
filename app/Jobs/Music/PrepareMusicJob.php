@@ -63,13 +63,13 @@ class PrepareMusicJob implements ShouldQueue
     private function generateOtherBitrate(MediaOpener $file): void
     {
         $bitrates = [320, 128, 64];
-        $properties = $file->getAudioStream()->properties;
+        $base_bitrate = $file->getAudioStream()->get('bit_rate');
 
-        if (in_array($properties['bit_rate'], $bitrates))
-            $this->generateCurrentBitrate($properties['bit_rate']);
+        if (in_array($base_bitrate, $bitrates))
+            $this->generateCurrentBitrate($base_bitrate);
 
         foreach ($bitrates as $bitrate) {
-            if ($properties['bit_rate'] <= $bitrate * 1000) continue;
+            if ($base_bitrate <= $bitrate * 1000) continue;
 
             $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
 
