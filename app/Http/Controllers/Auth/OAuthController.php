@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
 use App\Jobs\User\UserSaveOAuthImageJob;
+use GuzzleHttp\Exception\RequestException;
 use App\Http\Resources\Auth\RegisterResource;
 use Illuminate\Validation\ValidationException;
 
@@ -23,16 +24,22 @@ class OAuthController extends Controller
      */
     public function __invoke(OAuthRequest $request)
     {
-        $response = Socialite::driver($request->provider)->userFromToken($request->token);
-        $user = $this->findOrCreateUser($response->user, $request->provider);
+        try {
+            $response = Socialite::driver($request->provider)->userFromToken($request->token);
+            $user = $this->findOrCreateUser($response->user, $request->provider);
 
-        UserSaveOAuthImageJob::dispatch($user, $response->avatar);
-        $token = Auth::guard('api')->login($user);
+            UserSaveOAuthImageJob::dispatch($user, $response->avatar);
+            $token = Auth::guard('api')->login($user);
 
-        return response()->json([
-            'data'    => RegisterResource::make($token),
-            'message' => Lang::get('messages.auth.login'),
-        ]);
+            return response()->json([
+                'data'    => RegisterResource::make($token),
+                'message' => Lang::get('messages.auth.login'),
+            ]);
+        } catch (RequestException $e) {
+            return response()->json([
+                'message' => Lang::get('messages.auth.oauthTokenExpired')
+            ], 401);
+        }
     }
 
     /**
