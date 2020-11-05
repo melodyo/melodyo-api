@@ -53,7 +53,7 @@ class AlbumIndexController extends Controller
     {
         $this->handleQueryParam($request);
         $albums = QueryBuilder::for($this->query)
-            ->allowedIncludes('artists', 'musics')
+            ->allowedIncludes('artists')
             ->allowedSorts('name_en', 'name_fa', 'star', 'released_at')
             ->defaultSort('-released_at')
             ->allowedFilters('id')
