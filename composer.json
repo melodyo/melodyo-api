@@ -1,7 +1,7 @@
 {
-    "name": "laravel/laravel",
+    "name": "melodyo/melodyo-api",
     "type": "project",
-    "description": "The Laravel Framework.",
+    "description": "Melodyo api web application",
     "keywords": [
         "framework",
         "laravel"
