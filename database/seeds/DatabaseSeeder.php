@@ -15,6 +15,10 @@ class DatabaseSeeder extends DBSeeder
         $dumps = [
             'admins',
             'albums',
+            'artists',
+            'album_artist',
+            'musics',
+            'music_sources',
         ];
 
         $this->start();
