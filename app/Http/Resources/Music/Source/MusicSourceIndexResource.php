@@ -18,7 +18,7 @@ class MusicSourceIndexResource extends JsonResource
             'bitrate'    => $this->bitrate,
             'size'       => $this->size,
             'format'     => $this->format,
-            'path'       => $this->path,
+            'path'       => 'http://dl.gerama.ir/gerama/albums' . $this->path,
         ];
     }
 }
