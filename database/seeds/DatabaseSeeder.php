@@ -18,6 +18,7 @@ class DatabaseSeeder extends DBSeeder
             'artists',
             'album_artist',
             'musics',
+            'music_sources',
         ];
 
         $this->start();
