@@ -42,4 +42,9 @@ Route::group(['middleware' => ['auth:api']], function () {
         ->as('tags.')
         ->group(v1_route_path('tag'));
 
+    Route::namespace('Slide')
+        ->prefix('slides')
+        ->as('slides.')
+        ->group(v1_route_path('slide'));
+
 });
