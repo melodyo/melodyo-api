@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin\Slide;
 
+use App\Models\Slide;
 use App\Http\Controllers\Controller;
+use Spatie\QueryBuilder\QueryBuilder;
+use Illuminate\Database\Eloquent\Builder;
 use App\Http\Requests\Admin\Slide\SlideIndexRequest;
 use App\Http\Resources\Admin\Slide\SlideIndexResource;
-use App\Models\Slide;
-use Illuminate\Database\Eloquent\Builder;
-use Spatie\QueryBuilder\QueryBuilder;
 
 class SlideIndexController extends Controller
 {
