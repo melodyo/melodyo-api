@@ -17,7 +17,9 @@ class CreateSlidesTable extends Migration
             $table->id();
             $table->string('link');
             $table->string('image');
-            $table->string('blurhash');
+            $table->string('blurhash')->nullable();
+            $table->unsignedSmallInteger('order');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
