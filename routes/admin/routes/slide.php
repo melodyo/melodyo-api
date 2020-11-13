@@ -5,6 +5,11 @@ Route::get('/', [
     'as'   => 'index',
 ]);
 
+Route::post('/', [
+    'uses' => 'SlideStoreController',
+    'as'   => 'store',
+]);
+
 Route::get('/{slide}', [
     'uses' => 'SlideShowController',
     'as'   => 'show',
