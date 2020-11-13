@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Models;
+
+use Tymon\JWTAuth\Contracts\JWTSubject;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+
+/**
+ * Class Admin
+ *
+ * @package App\Models
+ *
+ * @property integer $id
+ * @property string $email
+ * @property string $name
+ * @property string $password
+ * @property boolean $active
+ *
+ * @method static Builder Active()
+ * @method static Builder InActive()
+ */
+class Admin extends Authenticatable implements JWTSubject
+{
+    use SoftDeletes;
+
+    /**
+     * {@inheritDoc}
+     */
+    protected $guarded = ['id'];
+
+    /**
+     * {@inheritDoc}
+     */
+    protected $hidden = [
+        'password',
+    ];
+
+    #-------------------------------------##   <editor-fold desc="JWT Methods">   ##----------------------------------------------------#
+    /**
+     * Get the identifier that will be stored in the subject claim of the JWT.
+     *
+     * @return mixed
+     */
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    /**
+     * Return a key value array, containing any custom claims to be added to the JWT.
+     *
+     * @return array
+     */
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="Scopes">   ##----------------------------------------------------#
+    /**
+     * @param Builder $builder
+     *
+     * @return Builder
+     */
+    public function scopeActive(Builder $builder)
+    {
+        return $builder->where('admins.active', true);
+    }
+
+    /**
+     * @param Builder $builder
+     *
+     * @return Builder
+     */
+    public function scopeInActive(Builder $builder)
+    {
+        return $builder->where('admins.active', false);
+    }
+    # </editor-fold>
+}

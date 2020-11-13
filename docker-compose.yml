@@ -1,0 +1,75 @@
+version: "3.7"
+
+services:
+  app:
+    build:
+      args:
+        user: ${APP_USER}
+        uid: ${APP_USER_ID}
+      context: .
+    image: melodyo/melodyo-api
+    container_name: melodyo-api
+    restart: always
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+      - ./docker/php-worker/supervisord.d:/etc/supervisord.d
+    networks:
+      - melodyo-backend
+  db:
+    image: mariadb:10.5
+    container_name: melodyo-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      SERVICE_TAGS: dev
+      SERVICE_NAME: mysql
+    volumes:
+      - melodyo-db:/var/lib/mysql
+    networks:
+      - melodyo-backend
+  nginx:
+    image: nginx:stable-alpine
+    container_name: melodyo-api-nginx
+    restart: unless-stopped
+    volumes:
+      - ./:/var/www
+      - ./nginx:/etc/nginx/conf.d
+    networks:
+      - melodyo-backend
+  redis:
+    image: redis:alpine
+    container_name: melodyo-redis
+    restart: unless-stopped
+    volumes:
+      - melodyo-redis:/data
+    networks:
+      - melodyo-backend
+  phpmyadmin:
+    build: ./docker/phpmyadmin
+    container_name: melodyo-phpmyadmin
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=${DB_USERNAME}
+      - PMA_PASSWORD=${DB_PASSWORD}
+      - MYSQL_USER=${DB_USERNAME}
+      - MYSQL_PASSWORD=${DB_PASSWORD}
+      - MYSQL_ROOT_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "${PMA_PORT}:80"
+    depends_on:
+      - db
+    networks:
+      - melodyo-backend
+
+networks:
+  melodyo-backend:
+    name: melodyo-backend
+    driver: bridge
+
+volumes:
+  melodyo-db:
+  melodyo-redis:

@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Resources\Artist;
+
+use App\Models\Artist;
+use App\Http\Resources\Album\AlbumIndexResource;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * Class ArtistIndexResource
+ * @package App\Http\Resources\Artist
+ *
+ * @mixin Artist
+ */
+class ArtistIndexResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param \Illuminate\Http\Request $request
+     * @return array
+     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
+     */
+    public function toArray($request)
+    {
+        return [
+            "id"          => $this->id,
+            "image"       => $this->imageUrl('image'),
+            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
+            'name'        => $this->name,
+            'is_favorite' => $this->checkExistsLike(),
+            'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))
+        ];
+    }
+}
