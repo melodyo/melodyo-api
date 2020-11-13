@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin\Slide;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Slide\SlideDeleteRequest;
+use App\Http\Resources\Admin\Slide\SlideShowResource;
 use App\Models\Slide;
 use Illuminate\Http\Request;
+use Lang;
 
 class SlideDeleteController extends Controller
 {
@@ -20,6 +22,9 @@ class SlideDeleteController extends Controller
     public function __invoke(SlideDeleteRequest $request, Slide $slide)
     {
         $slide->delete();
-        return response()->json(['message' => '']);
+
+        return response()->json([
+            'message' => Lang::get('messages.slide.deleted')
+        ], 204);
     }
 }
