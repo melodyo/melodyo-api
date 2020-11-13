@@ -14,9 +14,6 @@ class SlideIndexController extends Controller
     /** @var Builder $query */
     protected $query;
 
-    /** @var int $paginate */
-    protected $paginate;
-
     /**
      * ArtistIndexController constructor.
      *
