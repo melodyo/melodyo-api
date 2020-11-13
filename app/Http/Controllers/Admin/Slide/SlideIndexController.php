@@ -31,7 +31,7 @@ class SlideIndexController extends Controller
     public function __invoke(SlideIndexRequest $request)
     {
         $slides = QueryBuilder::for($this->query)
-            ->defaultSort('order')
+            ->orderBy('order')
             ->get();
 
         return SlideIndexResource::collection($slides);
