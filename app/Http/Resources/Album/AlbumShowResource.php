@@ -26,20 +26,20 @@ class AlbumShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "image"       => $this->imageUrl('image'),
-            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
-            'slug'        => $this->slug,
-            'name'        => $this->name,
-            'subtitle'    => $this->subtitle,
-            'track_count' => $this->musics_count,
-            'star'        => $this->star,
-            'length'      => $this->length,
-            'description' => $this->description,
-            'released_at' => $this->released_at ? $this->released_at->format('Y-m-d') : null,
-            'is_favorite' => $this->checkExistsLike(),
-            "artists"     => ArtistIndexResource::collection($this->whenLoaded('artists')),
-            "musics"      => MusicIndexResource::collection($this->whenLoaded('musics')),
+            "id"           => $this->id,
+            "image"        => $this->imageUrl('image'),
+            "blurhash"     => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
+            'slug'         => $this->slug,
+            'name'         => $this->name,
+            'subtitle'     => $this->subtitle,
+            'tracks_count' => $this->musics_count,
+            'star'         => $this->star,
+            'length'       => $this->length,
+            'description'  => $this->description,
+            'released_at'  => $this->released_at ? $this->released_at->format('Y-m-d') : null,
+            'is_favorite'  => $this->checkExistsLike(),
+            "artists"      => ArtistIndexResource::collection($this->whenLoaded('artists')),
+            "musics"       => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];
     }
 }
