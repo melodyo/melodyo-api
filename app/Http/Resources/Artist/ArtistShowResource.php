@@ -8,6 +8,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Class ArtistShowResource
+ * @property int likes_count
+ * @property int albums_count
  * @package App\Http\Resources\Artist
  *
  * @mixin Artist
@@ -24,13 +26,15 @@ class ArtistShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "image"       => $this->imageUrl('image'),
-            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
-            'name'        => $this->name,
-            'bio'         => $this->bio,
-            'is_favorite' => $this->checkExistsLike(),
-            'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))
+            "id"           => $this->id,
+            "image"        => $this->imageUrl('image'),
+            "blurhash"     => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
+            'name'         => $this->name,
+            'bio'          => $this->bio,
+            'is_favorite'  => $this->checkExistsLike(),
+            'albums'       => AlbumIndexResource::collection($this->whenLoaded('albums')),
+            'likes_count'  => $this->likes_count ?? 0,
+            'albums_count' => $this->albums_count ?? 0
         ];
     }
 }
