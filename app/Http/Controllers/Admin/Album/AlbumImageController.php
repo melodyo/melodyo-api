@@ -19,10 +19,12 @@ class AlbumImageController extends Controller
      */
     public function __invoke(AlbumImageRequest $request, Album $album)
     {
-        $album->update($request->validated());
+        $album
+            ->addMediaFromRequest('image')
+            ->toMediaCollection('albums');
 
         return response()->json([
-            'data'    => $album->imageUrl('image'),
+            'data'    => $album->getFirstMediaUrl('albums'),
             'message' => Lang::get('messages.album.image')
         ], 200);
     }

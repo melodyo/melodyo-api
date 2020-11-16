@@ -154,10 +154,11 @@ class Album extends Model implements HasMedia
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="Media Library">   ##----------------------------------------------------#
+
     public function registerMediaCollections(): void
     {
         $this
-            ->addMediaCollection('cover')
+            ->addMediaCollection('albums')
             ->singleFile();
     }
     # </editor-fold>

@@ -22,7 +22,7 @@ class CreateMediaTable extends Migration
             $table->string('name');
             $table->string('file_name');
             $table->string('mime_type')->nullable();
-            $table->string('blurhash');
+            $table->string('blurhash')->nullable();
             $table->string('disk');
             $table->string('conversions_disk')->nullable();
             $table->unsignedBigInteger('size');
