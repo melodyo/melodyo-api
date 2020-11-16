@@ -4,10 +4,11 @@ namespace App\Models;
 
 use App;
 use Carbon\Carbon;
-use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\MediaLibrary\HasMedia;
+use App\Services\MediaLibrary\MediaTrait;
 
 /**
  * Class Album
@@ -38,9 +39,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @method static Builder Active()
  */
-class Album extends Model
+class Album extends Model implements HasMedia
 {
-    use HasImageUploads, SoftDeletes;
+    use SoftDeletes, MediaTrait;
 
     protected $guarded = ['id', 'slug'];
     protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];
@@ -52,9 +53,6 @@ class Album extends Model
     ];
 
     protected $withCount = ['musics'];
-
-    protected $imagesUploadPath = 'albums';
-    protected static $imageFields = ['image'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function artists()
@@ -152,6 +150,15 @@ class Album extends Model
     public function setStarAttribute($value)
     {
         $this->attributes['star'] = $value * 10;
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="Media Library">   ##----------------------------------------------------#
+    public function registerMediaCollections(): void
+    {
+        $this
+            ->addMediaCollection('image')
+            ->singleFile();
     }
     # </editor-fold>
 }

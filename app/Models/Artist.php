@@ -5,9 +5,10 @@ namespace App\Models;
 use App;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
-use QCod\ImageUp\HasImageUploads;
+use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -33,12 +34,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @method static Builder Active()
  */
-class Artist extends Model
+class Artist extends Model implements HasMedia
 {
-    use HasImageUploads, SoftDeletes;
-
-    protected $imagesUploadPath = 'artists';
-    protected static $imageFields = ['image'];
+    use SoftDeletes, MediaTrait;
 
     protected $fillable = [
         'image',

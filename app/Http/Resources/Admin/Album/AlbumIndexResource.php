@@ -27,7 +27,7 @@ class AlbumIndexResource extends JsonResource
     {
         return [
             "id"           => $this->id,
-            "image"        => $this->imageUrl('image'),
+            "image"        => $this->getImage(),
             'slug'         => $this->slug,
             'name_en'      => $this->name_en,
             'name_fa'      => $this->name_fa,
