@@ -21,7 +21,7 @@ class AlbumStoreController extends Controller
         $album = Album::create($request->validated());
 
         return response()->json([
-            'data' => AlbumShowResource::make($album),
+            'data'    => AlbumShowResource::make($album),
             'message' => Lang::get('messages.album.created')
         ], 201);
     }

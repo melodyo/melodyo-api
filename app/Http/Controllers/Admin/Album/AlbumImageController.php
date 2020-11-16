@@ -21,10 +21,10 @@ class AlbumImageController extends Controller
     {
         $album
             ->addMediaFromRequest('image')
-            ->toMediaCollection('albums');
+            ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => $album->getFirstMediaUrl('albums'),
+            'data'    => $album->getFirstMediaUrl('image'),
             'message' => Lang::get('messages.album.image')
         ], 200);
     }
