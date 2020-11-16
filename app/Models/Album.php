@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
-use Spatie\MediaLibrary\InteractsWithMedia;
+use App\Services\MediaLibrary\MediaTrait;
 
 /**
  * Class Album
@@ -41,7 +41,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  */
 class Album extends Model implements HasMedia
 {
-    use SoftDeletes, InteractsWithMedia;
+    use SoftDeletes, MediaTrait;
 
     protected $guarded = ['id', 'slug'];
     protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];

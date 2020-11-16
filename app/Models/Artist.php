@@ -8,8 +8,8 @@ use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Spatie\MediaLibrary\InteractsWithMedia;
 
 /**
  * Class Artist
@@ -36,7 +36,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  */
 class Artist extends Model implements HasMedia
 {
-    use SoftDeletes, InteractsWithMedia;
+    use SoftDeletes, MediaTrait;
 
     protected $fillable = [
         'image',
@@ -110,15 +110,6 @@ class Artist extends Model implements HasMedia
     public function setSlugAttribute($value)
     {
         $this->attributes['slug'] = Str::slug($value);
-    }
-    # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="Media Library">   ##----------------------------------------------------#
-    public function registerMediaCollections(): void
-    {
-        $this
-            ->addMediaCollection('image')
-            ->singleFile();
     }
     # </editor-fold>
 }
