@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b107949f44888d001619f369e4fac247",
+    "content-hash": "1539f3be2f7405048cd741faf56494a9",
     "packages": [
         {
             "name": "alchemy/binary-driver",
@@ -127,6 +127,71 @@
                 "source": "https://github.com/asm89/stack-cors/tree/1.3.0"
             },
             "time": "2019-12-24T22:41:47+00:00"
+        },
+        {
+            "name": "bepsvpt/blurhash",
+            "version": "0.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/bepsvpt/blurhash.git",
+                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/bepsvpt/blurhash/zipball/ba2cfb8118570b38125393f8735d9ed1f0a0b404",
+                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404",
+                "shasum": ""
+            },
+            "require": {
+                "ext-gd": "*",
+                "illuminate/support": "~6.0|~7.0|~8.0",
+                "intervention/image": "~2.5",
+                "php": "^7.2"
+            },
+            "require-dev": {
+                "composer/semver": "~1.5",
+                "friendsofphp/php-cs-fixer": "~2.16",
+                "orchestra/testbench": "~4.8|~5.3|~6.0",
+                "phpstan/phpstan": "~0.12",
+                "phpunit/phpunit": "~8.5|~9.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Bepsvpt\\Blurhash\\BlurHashServiceProvider"
+                    ],
+                    "aliases": {
+                        "BlurHash": "Bepsvpt\\Blurhash\\Facades\\BlurHash"
+                    }
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Bepsvpt\\Blurhash\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "bepsvpt",
+                    "email": "og7lsrszah6y3lz@infinitefa.email"
+                }
+            ],
+            "description": "A PHP implementation of BlurHash with Laravel integration.",
+            "homepage": "https://github.com/bepsvpt/blurhash",
+            "keywords": [
+                "blurhash",
+                "laravel"
+            ],
+            "support": {
+                "issues": "https://github.com/bepsvpt/blurhash/issues",
+                "source": "https://github.com/bepsvpt/blurhash/tree/0.0.3"
+            },
+            "time": "2020-09-16T04:01:48+00:00"
         },
         {
             "name": "brick/math",
