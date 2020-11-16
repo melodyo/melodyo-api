@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -110,7 +112,7 @@ class DBSeeder extends Seeder
      */
     public function dumpSqlFile(String $file)
     {
-        $path = "database/seeds/dump/{$file}.sql";
+        $path = "database/seeders/dump/{$file}.sql";
         DB::unprepared(file_get_contents($path));
         $this->writeln('DB Insert:', "{$file} table");
     }

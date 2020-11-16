@@ -35,6 +35,6 @@ class AlbumShowController extends Controller
             ->with('artists', 'tags')
             ->findOrFail($album);
 
-        return new AlbumShowResource($album);
+        return AlbumShowResource::make($album);
     }
 }

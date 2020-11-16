@@ -19,6 +19,7 @@ class ArtistStoreController extends Controller
     public function __invoke(ArtistStoreRequest $request)
     {
         $artist = Artist::create($request->validated());
+
         return response()->json([
             'data'    => ArtistShowResource::make($artist),
             'message' => Lang::get('messages.artist.created')

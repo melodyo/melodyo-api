@@ -19,7 +19,9 @@ class ArtistImageController extends Controller
      */
     public function __invoke(ArtistImageRequest $request, Artist $artist)
     {
-        $artist->update($request->validated());
+        $artist
+            ->addMediaFromRequest('image')
+            ->toMediaCollection('image');
 
         return response()->json([
             'data'    => $artist->imageUrl('image'),

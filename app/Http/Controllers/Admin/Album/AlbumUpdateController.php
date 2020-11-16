@@ -27,7 +27,7 @@ class AlbumUpdateController extends Controller
             $album->artists()->sync($request->get('artists_id'));
 
         return response()->json([
-            'data' => new AlbumShowResource($album),
+            'data'    => AlbumShowResource::make($album),
             'message' => Lang::get('messages.album.updated')
         ], 200);
     }

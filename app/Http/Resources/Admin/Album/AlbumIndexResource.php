@@ -26,14 +26,14 @@ class AlbumIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "image"       => $this->imageUrl('image'),
-            'slug'        => $this->slug,
-            'name_en'     => $this->name_en,
-            'name_fa'     => $this->name_fa,
-            'track_count' => $this->musics_count,
-            'star'        => $this->star,
-            'active'      => $this->active,
+            "id"           => $this->id,
+            "image"        => $this->getImage(),
+            'slug'         => $this->slug,
+            'name_en'      => $this->name_en,
+            'name_fa'      => $this->name_fa,
+            'tracks_count' => $this->musics_count,
+            'star'         => $this->star,
+            'active'       => $this->active,
         ];
     }
 

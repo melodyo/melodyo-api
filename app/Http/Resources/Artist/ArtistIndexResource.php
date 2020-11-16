@@ -25,8 +25,7 @@ class ArtistIndexResource extends JsonResource
     {
         return [
             "id"          => $this->id,
-            "image"       => $this->imageUrl('image'),
-            "blurhash"    => 'U98E*$V?h|xF00n#X:Sgu5W-a1V?~Cjbxst7',
+            "image"       => $this->getImage(),
             'name'        => $this->name,
             'is_favorite' => $this->checkExistsLike(),
             'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))

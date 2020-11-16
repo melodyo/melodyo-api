@@ -25,19 +25,19 @@ class AlbumShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "image"       => $this->imageUrl('image'),
-            'slug'        => $this->slug,
-            'name_en'     => $this->name_en,
-            'name_fa'     => $this->name_fa,
-            'subtitle'    => $this->subtitle,
-            'track_count' => $this->musics_count,
-            'star'        => $this->star,
-            'active'      => $this->active,
-            'description' => $this->description,
-            'released_at' => $this->released_at ? $this->released_at->format('Y-m-d') : null,
-            "tags_id"     => $this->tags->pluck('id'),
-            "artists_id"  => $this->artists->pluck('id'),
+            "id"           => $this->id,
+            "image"        => $this->getImage(),
+            'slug'         => $this->slug,
+            'name_en'      => $this->name_en,
+            'name_fa'      => $this->name_fa,
+            'subtitle'     => $this->subtitle,
+            'tracks_count' => $this->musics_count,
+            'star'         => $this->star,
+            'active'       => $this->active,
+            'description'  => $this->description,
+            'released_at'  => $this->released_at ? $this->released_at->format('Y-m-d') : null,
+            "tags_id"      => $this->tags->pluck('id'),
+            "artists_id"   => $this->artists->pluck('id'),
         ];
     }
 }

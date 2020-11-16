@@ -2,7 +2,9 @@
 
 /** @var \Illuminate\Database\Eloquent\Factory $factory */
 
-use App\User;
+namespace Database\Factories;
+
+use App\Models\User;
 use Faker\Generator as Faker;
 use Illuminate\Support\Str;
 
