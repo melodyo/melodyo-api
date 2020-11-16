@@ -34,6 +34,6 @@ class ArtistShowController extends Controller
         $album = QueryBuilder::for($this->query)
             ->findOrFail($album);
 
-        return new ArtistShowResource($album);
+        return ArtistShowResource::make($album);
     }
 }

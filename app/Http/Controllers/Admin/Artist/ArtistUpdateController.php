@@ -20,8 +20,9 @@ class ArtistUpdateController extends Controller
     public function __invoke(ArtistUpdateRequest $request, Artist $artist)
     {
         $artist->update($request->validated());
+
         return response()->json([
-            'data' => new ArtistShowResource($artist),
+            'data'    => ArtistShowResource::make($artist),
             'message' => Lang::get('messages.artist.updated')
         ], 200);
     }
