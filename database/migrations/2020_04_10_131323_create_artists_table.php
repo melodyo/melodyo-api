@@ -15,12 +15,11 @@ class CreateArtistsTable extends Migration
     {
         Schema::create('artists', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->unique();
-            $table->string('name_en');
-            $table->string('name_fa')->nullable();
+            $table->string('slug')->unique()->index();
+            $table->string('name_en')->unique();
+            $table->string('name_fa')->unique()->nullable();
             $table->text('bio')->nullable();
             $table->boolean('active')->default(false);
-            $table->string('image')->nullable();
             $table->softDeletes();
             $table->timestamps();
         });

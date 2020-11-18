@@ -16,11 +16,10 @@ class CreateTagsTable extends Migration
         Schema::create('tags', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('category_id');
-            $table->string('slug')->index();
-            $table->string('name_fa')->nullable();
-            $table->string('name_en')->nullable();
-            $table->boolean('active')->default(true);
-            $table->string('image')->nullable();
+            $table->string('slug')->unique()->index();
+            $table->string('name_fa')->unique()->nullable();
+            $table->string('name_en')->unique();
+            $table->boolean('active')->default(false);
             $table->text('description')->nullable();
             $table->softDeletes();
             $table->timestamps();
