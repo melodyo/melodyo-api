@@ -17,7 +17,7 @@ class CreateArtistsTable extends Migration
             $table->id();
             $table->string('slug')->unique()->index();
             $table->string('name_en')->unique();
-            $table->string('name_fa')->unique()->nullable();
+            $table->string('name_fa')->nullable();
             $table->text('bio')->nullable();
             $table->boolean('active')->default(false);
             $table->softDeletes();
