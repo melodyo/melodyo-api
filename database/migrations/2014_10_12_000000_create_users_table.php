@@ -19,7 +19,6 @@ class CreateUsersTable extends Migration
             $table->string('first_name')->nullable();
             $table->string('last_name')->nullable();
             $table->string('email');
-            $table->string('image')->nullable();
             $table->string('password')->nullable();
             $table->enum('provider', OAuthProviderEnum::values())->default(OAuthProviderEnum::EMAIL);
             $table->unsignedDecimal('provider_id', 31, 0)->nullable();

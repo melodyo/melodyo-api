@@ -2,18 +2,19 @@
 
 namespace App\Models;
 
-use QCod\ImageUp\HasImageUploads;
+use Spatie\MediaLibrary\HasMedia;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
  * Class User
  * @package App\Models
  */
-class User extends Authenticatable implements JWTSubject
+class User extends Authenticatable implements JWTSubject, HasMedia
 {
-    use Notifiable, HasImageUploads;
+    use Notifiable, MediaTrait;
 
     /**
      * The attributes that are mass assignable.
@@ -37,15 +38,6 @@ class User extends Authenticatable implements JWTSubject
      * @var array
      */
     protected $casts = ['email_verified_at' => 'datetime'];
-
-    /**
-     * @var string
-     */
-    protected $imagesUploadPath = 'avatars';
-    /**
-     * @var array
-     */
-    protected static $imageFields = ['image'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function likes()

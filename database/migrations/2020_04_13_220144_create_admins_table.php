@@ -17,8 +17,8 @@ class CreateAdminsTable extends Migration
             $table->id();
             $table->string('email')->unique();
             $table->string('name')->nullable();
-            $table->string('password')->nullable();
-            $table->boolean('active')->default(true);
+            $table->string('password');
+            $table->boolean('active')->default(false);
             $table->timestamps();
             $table->softDeletes();
         });

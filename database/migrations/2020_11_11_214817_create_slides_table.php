@@ -16,8 +16,6 @@ class CreateSlidesTable extends Migration
         Schema::create('slides', function (Blueprint $table) {
             $table->id();
             $table->string('link');
-            $table->string('image');
-            $table->string('blurhash')->nullable();
             $table->unsignedSmallInteger('order');
             $table->softDeletes();
             $table->timestamps();

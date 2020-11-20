@@ -10,6 +10,11 @@ Route::put('', [
     'as'   => 'update',
 ]);
 
+Route::post('image', [
+    'uses' => 'UserImageController',
+    'as'   => 'image',
+]);
+
 Route::group(['as' => 'info.', 'prefix' => 'info', 'namespace' => 'Info'], function () {
     Route::get('', 'UserInfoIndexController')->name('index');
     Route::get('{info}', 'UserInfoShowController')->name('show');

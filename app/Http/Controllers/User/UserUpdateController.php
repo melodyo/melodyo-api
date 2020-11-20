@@ -18,6 +18,7 @@ class UserUpdateController extends Controller
     {
         $user = Auth::guard('api')->user();
         $user->update($request->validated());
+
         return UserIndexResource::make($user);
     }
 }

@@ -20,7 +20,7 @@ class CreateMusicsTable extends Migration
             $table->tinyInteger('track_number');
             $table->unsignedInteger('duration')->default(0);
             $table->string('path', 256);
-            $table->boolean('active')->default(true);
+            $table->boolean('active')->default(false);
             $table->softDeletes();
             $table->timestamps();
 
