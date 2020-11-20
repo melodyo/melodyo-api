@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Admin\Artist;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ArtistStoreRequest extends FormRequest
 {
@@ -25,8 +27,13 @@ class ArtistStoreRequest extends FormRequest
     {
         return [
             'name_fa' => 'required|max:191',
-            'name_en' => 'required|max:191',
-            'bio'     => 'required',
+            'name_en' => [
+                'required',
+                'max:191',
+                Rule::unique('artists')->where(function ($query) {
+                    return $query->where('slug', Str::slug(request()->name_en));
+                })],
+            'bio'     => 'sometimes',
         ];
     }
 }
