@@ -15,13 +15,12 @@ class CreateAlbumsTable extends Migration
     {
         Schema::create('albums', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->nullable();
+            $table->string('slug')->index();
             $table->string('name_en');
             $table->string('name_fa')->nullable();
             $table->string('subtitle')->nullable();
             $table->unsignedSmallInteger('star')->default(0);
             $table->text('description')->nullable();
-            $table->string('image')->nullable();
             $table->boolean('active')->default(false);
             $table->date('released_at')->nullable();
             $table->softDeletes();

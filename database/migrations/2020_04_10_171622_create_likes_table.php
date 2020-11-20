@@ -16,8 +16,8 @@ class CreateLikesTable extends Migration
         Schema::create('likes', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->integer('likeable_id')->index();
-            $table->string('likeable_type')->index();
+            $table->unsignedBigInteger('likeable_id');
+            $table->string('likeable_type');
             $table->timestamp('created_at');
 
             $table->unique(['user_id', 'likeable_id', 'likeable_type']);

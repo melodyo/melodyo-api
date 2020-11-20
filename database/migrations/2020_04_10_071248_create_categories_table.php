@@ -17,8 +17,8 @@ class CreateCategoriesTable extends Migration
             $table->id();
             $table->string('slug')->unique()->index();
             $table->string('name_fa')->unique()->nullable();
-            $table->string('name_en')->unique()->nullable();
-            $table->boolean('status')->default(true);
+            $table->string('name_en')->unique();
+            $table->boolean('active')->default(false);
             $table->softDeletes();
             $table->timestamps();
         });
