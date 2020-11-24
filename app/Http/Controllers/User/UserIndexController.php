@@ -17,6 +17,12 @@ class UserIndexController extends Controller
      */
     public function __invoke(UserIndexRequest $request)
     {
-        return UserIndexResource::make(Auth::guard('api')->user());
+        $user = Auth::guard('api')->user()
+            ->with(['info' => function ($query) use ($request) {
+                $query->whereIn('key', explode(',', $request->include));
+            }])
+            ->first();
+
+        return UserIndexResource::make($user);
     }
 }

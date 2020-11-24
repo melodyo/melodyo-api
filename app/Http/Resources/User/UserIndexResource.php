@@ -22,13 +22,19 @@ class UserIndexResource extends JsonResource
      */
     public function toArray($request)
     {
-        return [
-            "id"                => $this->id,
-            "first_name"        => $this->first_name,
-            "last_name"         => $this->last_name,
-            "email"             => $this->email,
-            "image"             => $this->getImage(),
-            "email_verified_at" => $this->email_verified_at,
-        ];
+
+        return array_merge(
+            [
+                "id"                => $this->id,
+                "email"             => $this->email,
+                "image"             => $this->getImage(),
+                "email_verified_at" => $this->email_verified_at,
+            ],
+            $this->info->mapWithKeys(function ($item) {
+                return [
+                    $item->key => $item->value
+                ];
+            })->toArray()
+        );
     }
 }
