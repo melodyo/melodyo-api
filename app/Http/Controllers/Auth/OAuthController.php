@@ -54,13 +54,16 @@ class OAuthController extends Controller
         if ($authUser = User::where('provider_id', $user['id'])->where('provider', $provider)->first())
             return $authUser;
 
-        return User::create([
-            'first_name'        => $user['given_name'],
-            'last_name'         => $user['family_name'],
+        $user = User::create([
             'email'             => $user['email'],
             'provider'          => $provider,
             'provider_id'       => $user['id'],
             'email_verified_at' => now()
         ]);
+
+        $user->info()->create(['key' => 'first_name', 'value' => $user['given_name']]);
+        $user->info()->create(['key' => 'last_name', 'value' => $user['family_name']]);
+
+        return $user;
     }
 }
