@@ -24,8 +24,9 @@ class UserUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'first_name' => 'sometimes|max:32',
-            'last_name'  => 'sometimes|max:32',
+            'first_name'     => 'sometimes|max:32',
+            'last_name'      => 'sometimes|max:32',
+            'firebase_token' => 'sometimes|max:512',
         ];
     }
 }
