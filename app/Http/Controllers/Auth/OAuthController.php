@@ -61,8 +61,10 @@ class OAuthController extends Controller
             'email_verified_at' => now()
         ]);
 
-        $user->info()->create(['key' => 'first_name', 'value' => $user['given_name']]);
-        $user->info()->create(['key' => 'last_name', 'value' => $user['family_name']]);
+        if ($user['given_name'])
+            $user->info()->create(['key' => 'first_name', 'value' => $user['given_name']]);
+        if ($user['family_name'])
+            $user->info()->create(['key' => 'last_name', 'value' => $user['family_name']]);
 
         return $user;
     }
