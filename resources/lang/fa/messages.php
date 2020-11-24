@@ -126,25 +126,12 @@ return [
         'dislike'   => 'آهنگ با موفقیت از علاقه مندی ها حذف شد.',
     ],
 
-    'genre' => [
-        'exception' => [
-            'not_found' => 'ژانر مورد نظر یافت نشد.'
-        ],
-
-    ],
-
-    'mood' => [
-        'exception' => [
-            'not_found' => 'حالت مورد نظر یافت نشد.'
-        ],
-
-    ],
-
-    'instrumental' => [
-        'exception' => [
-            'not_found' => 'ساز مورد نظر یافت نشد.'
-        ],
-
+    'version' => [
+        'message' => [
+            'normal'      => 'normal',
+            'recommended' => 'recommended',
+            'mandatory'   => 'mandatory',
+        ]
     ],
 
     'filter' => [
