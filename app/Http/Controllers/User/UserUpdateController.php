@@ -17,7 +17,10 @@ class UserUpdateController extends Controller
     public function __invoke(UserUpdateRequest $request)
     {
         $user = Auth::guard('api')->user();
-        $user->update($request->validated());
+
+        foreach ($request->validated() as $key => $item) {
+            $user->info()->updateOrCreate(['key' => $key], ['value' => $item]);
+        }
 
         return UserIndexResource::make($user);
     }

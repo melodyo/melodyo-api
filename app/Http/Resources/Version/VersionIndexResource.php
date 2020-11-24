@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Version;
 
+use Lang;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class VersionIndexResource extends JsonResource
@@ -14,6 +15,9 @@ class VersionIndexResource extends JsonResource
      */
     public function toArray($request)
     {
-        return $this->resource;
+        return [
+            'status' => $this->resource,
+            'message' => Lang::get('messages.version.message.' . $this->resource)
+        ];
     }
 }

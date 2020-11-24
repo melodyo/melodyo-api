@@ -21,9 +21,7 @@ class User extends Authenticatable implements JWTSubject, HasMedia
      *
      * @var array
      */
-    protected $fillable = [
-        'first_name', 'last_name', 'email', 'password', 'provider', 'provider_id', 'email_verified_at',
-    ];
+    protected $fillable = ['email', 'password', 'provider', 'provider_id', 'email_verified_at'];
 
     /**
      * The attributes that should be hidden for arrays.

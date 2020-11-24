@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App;
+use App\Services\MediaLibrary\MediaTrait;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\MediaLibrary\HasMedia;
 
 /**
  * Class Tag
@@ -30,12 +32,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Tag extends Model
+class Tag extends Model implements HasMedia
 {
-    use HasImageUploads, SoftDeletes;
-
-    protected $imagesUploadPath = 'tags';
-    protected static $imageFields = ['image'];
+    use HasImageUploads, SoftDeletes, MediaTrait;
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function musics()
