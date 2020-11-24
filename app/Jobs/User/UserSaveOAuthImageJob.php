@@ -13,6 +13,7 @@ use Illuminate\Queue\SerializesModels;
 class UserSaveOAuthImageJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
     /**
      * @var User
      */
@@ -42,14 +43,11 @@ class UserSaveOAuthImageJob implements ShouldQueue
      */
     public function handle()
     {
-        if ($this->image) {
-            $info = pathinfo($this->image);
-            $contents = file_get_contents($this->image);
-            $file = storage_path($info['basename']);
-            file_put_contents($file, $contents);
-            $uploaded_file = new UploadedFile($file, $info['basename']);
-            $this->user->uploadFile($uploaded_file, 'image');
-            unlink($file);
-        }
+        if (!$this->image) return;
+
+        $this->user
+            ->addMediaFromUrl($this->image)
+            ->toMediaCollection('image');
+
     }
 }
