@@ -12,7 +12,7 @@ deploy:
   stage: deploy
   script:
     - docker-compose up --build -d
-    - docker-compose exec -T app composer install
+    - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
     - docker-compose exec -T app php artisan storage:link
