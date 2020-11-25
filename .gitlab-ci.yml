@@ -1,6 +1,5 @@
 stages:
-  - build
-  - prepare
+  - deploy
 
 before_script:
   - echo "Build .env file"
@@ -9,19 +8,11 @@ before_script:
 after_script:
   - yes | docker system prune
 
-build:
-  stage: build
+deploy:
+  stage: deploy
   script:
     - docker-compose up --build -d
     - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-  only:
-    - develop
-  tags:
-    - melodyo
-
-prepare:
-  stage: prepare
-  script:
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
     - docker-compose exec -T app php artisan storage:link
