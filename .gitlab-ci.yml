@@ -20,14 +20,12 @@ build:
     - melodyo
 
 prepare:
-  stage: build
+  stage: prepare
   script:
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
     - docker-compose exec -T app php artisan storage:link
     - docker-compose exec -T app supervisord || true
-  dependencies:
-    - build
   only:
     - develop
   tags:
