@@ -3,9 +3,8 @@
 namespace App\Listeners\Media;
 
 use Bepsvpt\Blurhash\Facades\BlurHash;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
-class GenerateBlurHashListener implements ShouldQueue
+class GenerateBlurHashListener
 {
 
     /**
