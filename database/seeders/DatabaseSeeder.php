@@ -23,6 +23,7 @@ class DatabaseSeeder extends DBSeeder
             'music_sources',
             'categories',
             'tags',
+            'media',
         ];
 
         $this->start();
