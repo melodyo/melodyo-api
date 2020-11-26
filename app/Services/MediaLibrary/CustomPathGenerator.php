@@ -2,6 +2,7 @@
 
 namespace App\Services\MediaLibrary;
 
+use Str;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\MediaLibrary\Support\PathGenerator\PathGenerator;
 
@@ -37,6 +38,7 @@ class CustomPathGenerator implements PathGenerator
      */
     protected function getBasePath(Media $media): string
     {
-        return $media->collection_name . '/' . $media->getKey();
+        $model = Str::slug(Str::plural(str_replace('App\\Models\\', '', $media->model_type)));
+        return $model . '/' . $media->getKey();
     }
 }
