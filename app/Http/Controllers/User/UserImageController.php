@@ -14,7 +14,7 @@ class UserImageController extends Controller
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(UserImageRequest $request)
@@ -26,7 +26,7 @@ class UserImageController extends Controller
             ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => UserIndexResource::make($user),
+            'data'    => $user->getImage(),
             'message' => Lang::get('messages.photo.image')
         ], 200);
     }
