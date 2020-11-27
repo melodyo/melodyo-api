@@ -1,24 +1,18 @@
 stages:
-  - build
   - deploy
+
+before_script:
+  - echo "Build .env file"
+  - echo '#START' > .env && sed -e 's/#.*$//' -e '/^$/d' .env.example | while read p; do echo $(cut -d'=' -f1 <<<"$p")=\'$( printenv $(cut -d'=' -f1 <<< "$p") )\' >> .env; done
 
 after_script:
   - yes | docker system prune
 
-build:
-  stage: build
-  script:
-    - echo '#START' > .env && sed -e 's/#.*$//' -e '/^$/d' .env.example | while read p; do echo $(cut -d'=' -f1 <<<"$p")=\'$( printenv $(cut -d'=' -f1 <<< "$p") )\' >> .env; done
-    - docker-compose build
-  only:
-    - develop
-  tags:
-    - melodyo
-
 deploy:
   stage: deploy
   script:
-    - docker-compose up -d
+    - docker-compose up --build -d
+    - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
     - docker-compose exec -T app supervisord || true
