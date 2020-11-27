@@ -23,10 +23,11 @@ class CategoryIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'   => $this->id,
-            'slug' => $this->slug,
-            'name' => $this->name,
-            'tags' => TagIndexResource::collection($this->whenLoaded('tags'))
+            'id'    => $this->id,
+            'slug'  => $this->slug,
+            'name'  => $this->name,
+            'image' => $this->getImage(),
+            'tags'  => TagIndexResource::collection($this->whenLoaded('tags'))
         ];
     }
 }
