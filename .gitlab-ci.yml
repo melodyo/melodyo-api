@@ -1,4 +1,5 @@
 stages:
+  - build
   - deploy
 
 before_script:
@@ -8,10 +9,19 @@ before_script:
 after_script:
   - yes | docker system prune
 
+build:
+  stage: deploy
+  script:
+    - docker-compose build
+  only:
+    - develop
+  tags:
+    - melodyo
+
 deploy:
   stage: deploy
   script:
-    - docker-compose up --build -d
+    - docker-compose up -d
     - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app php artisan migrate:fresh --seed
