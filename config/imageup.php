@@ -5,7 +5,7 @@ return [
     /**
      * Default upload storage disk
      */
-    'upload_disk' => 'media',
+    'upload_disk' => 'storage-image',
 
     /**
      * Default Image upload directory on the disc
