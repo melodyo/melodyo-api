@@ -52,3 +52,5 @@ RUN mkdir -p /home/$user/.composer && \
 WORKDIR /var/www
 
 USER $user
+
+RUN composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
