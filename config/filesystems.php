@@ -55,10 +55,10 @@ return [
             'visibility' => 'public',
         ],
 
-        'storage-image' => [
+        'media' => [
             'driver' => 'local',
-            'root'   => storage_path('app/storage/images'),
-            'url'    => env('STORAGE_URL') . '/images',
+            'root'   => storage_path('app/storage/media'),
+            'url'    => env('STORAGE_URL') . '/media',
         ],
 
         's3' => [
