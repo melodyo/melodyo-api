@@ -15,7 +15,6 @@ class CreateAlbumsTable extends Migration
     {
         Schema::create('albums', function (Blueprint $table) {
             $table->id();
-            $table->string('slug')->index();
             $table->string('name_en');
             $table->string('name_fa')->nullable();
             $table->string('subtitle')->nullable();

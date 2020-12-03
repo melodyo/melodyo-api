@@ -29,7 +29,7 @@ class AlbumStoreRequest extends FormRequest
             'subtitle'     => 'required|max:191',
             'star'         => 'required|numeric|min:1|max:5',
             'active'       => 'boolean',
-            'description'  => 'required',
+            'description'  => 'sometimes',
             'released_at'  => 'required|date',
             'tags_id'      => 'array',
             'tags_id.*'    => 'integer|exists:tags,id',
