@@ -25,6 +25,11 @@ Route::post('/{album}/image', [
     'as'   => 'image',
 ]);
 
+Route::group(['prefix' => '/{album}/tags', 'as' => 'tags', 'namespace' => 'Tag'], function () {
+    Route::get('', 'TagIndexController')->name('index');
+    Route::post('', 'TagStoreController')->name('store');
+});
+
 Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {
     Route::get('', 'MusicIndexController')->name('index');
     Route::post('', 'MusicStoreController')->name('store');
