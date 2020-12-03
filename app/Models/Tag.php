@@ -34,6 +34,8 @@ use Spatie\MediaLibrary\HasMedia;
  */
 class Tag extends Model implements HasMedia
 {
+    protected $guarded = ['id'];
+
     use HasImageUploads, SoftDeletes, MediaTrait;
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
