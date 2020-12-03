@@ -22,11 +22,13 @@ class ArtistStoreController extends Controller
         $artistsId = [];
 
         foreach (explode(',', $request->artist) as $item) {
+            if (!$item) continue;
             $artist = Artist::firstOrCreate(['slug' => Str::slug($item)], ['name_en' => trim($item)]);
             $artistsId[] = $artist->id;
         }
 
         foreach ($request->artists as $item) {
+            if (!$item) continue;
             $artistName = Str::of($item)->title()->replace('-', ' ');
             $artist = Artist::firstOrCreate(['slug' => $item], ['name_en' => $artistName]);
             $artistsId[] = $artist->id;
