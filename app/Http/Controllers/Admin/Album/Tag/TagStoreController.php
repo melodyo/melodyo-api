@@ -42,6 +42,7 @@ class TagStoreController extends Controller
     {
         $tagIds = [];
         foreach ($items as $item) {
+            if (!$item) continue;
             $name = Str::of($item)->title()->replace('-', ' ');
             $tag = Tag::firstOrCreate(['slug' => $item, 'category_id' => $categoryId], ['name_en' => $name]);
             $tagIds[] = $tag->id;
