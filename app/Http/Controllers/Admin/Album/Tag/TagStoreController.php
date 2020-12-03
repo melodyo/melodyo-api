@@ -15,7 +15,7 @@ class TagStoreController extends Controller
      *
      * @param \Illuminate\Http\Request $request
      * @param Album $album
-     * @return \Illuminate\Http\Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(TagStoreRequest $request, Album $album)
     {
