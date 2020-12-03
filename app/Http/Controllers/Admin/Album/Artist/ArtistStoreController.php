@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Admin\Album\Artist;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\Album\Artist\ArtistStoreRequest;
 use App\Models\Album;
 use App\Models\Artist;
-use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\Album\Artist\ArtistStoreRequest;
 
 class ArtistStoreController extends Controller
 {
@@ -33,7 +32,7 @@ class ArtistStoreController extends Controller
             $artistsId[] = $artist->id;
         }
 
-        $album->artists()->attach(array_unique($artistsId));
+        $album->artists()->sync(array_unique($artistsId));
 
         return response()->json(['message' => '']);
     }
