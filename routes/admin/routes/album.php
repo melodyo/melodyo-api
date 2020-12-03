@@ -29,3 +29,8 @@ Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'M
     Route::get('', 'MusicIndexController')->name('index');
     Route::post('', 'MusicStoreController')->name('store');
 });
+
+Route::group(['prefix' => '/{album}/artists', 'as' => 'artists', 'namespace' => 'Artist'], function () {
+    Route::get('', 'ArtistIndexController')->name('index');
+    Route::post('', 'ArtistStoreController')->name('store');
+});
