@@ -25,7 +25,7 @@ class ArtistStoreRequest extends FormRequest
     {
         return [
             'artist'  => 'required|string',
-            'artists' => 'required|array',
+            'artists' => 'sometimes|array',
         ];
     }
 }
