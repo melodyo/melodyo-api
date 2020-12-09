@@ -151,13 +151,4 @@ class Album extends Model implements HasMedia
         $this->attributes['star'] = $value * 10;
     }
     # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="Media Library">   ##----------------------------------------------------#
-    public function registerMediaCollections(): void
-    {
-        $this
-            ->addMediaCollection('image')
-            ->singleFile();
-    }
-    # </editor-fold>
 }
