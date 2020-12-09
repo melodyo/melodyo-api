@@ -14,13 +14,5 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    $artists = \App\Models\Artist::all();
-    foreach ($artists as $artist) {
-        if (Storage::disk('public')->exists("artists-data/{$artist->slug}.jpg")) {
-            $artist
-                ->addMediaFromDisk("artists-data/{$artist->slug}.jpg", 'public')
-                ->toMediaCollection('image');
-        }
-    }
     return view('welcome');
 });

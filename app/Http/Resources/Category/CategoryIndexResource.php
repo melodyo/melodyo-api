@@ -24,7 +24,6 @@ class CategoryIndexResource extends JsonResource
     {
         return [
             'id'    => $this->id,
-            'slug'  => $this->slug,
             'name'  => $this->name,
             'image' => $this->getImage(),
             'tags'  => TagIndexResource::collection($this->whenLoaded('tags'))
