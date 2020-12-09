@@ -29,7 +29,6 @@ class OAuthController extends Controller
             $response = Socialite::driver($request->provider)->userFromToken($request->token);
             $user = $this->findOrCreateUser($response->user, $request->provider);
 
-            logger($response->avatar);
             UserSaveOAuthImageJob::dispatch($user, $response->avatar);
             $token = Auth::guard('api')->login($user);
 
