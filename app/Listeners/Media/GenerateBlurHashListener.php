@@ -16,8 +16,8 @@ class GenerateBlurHashListener
      */
     public function handle($event)
     {
-        $file = Image::make(file_get_contents($event->media->getPath()));
-        $blurhash = BlurHash::encode($file);
+        logger($event->media->getPath());
+        $blurhash = BlurHash::encode($event->media->getPath());
         $event->media->update(['blurhash' => $blurhash]);
     }
 }
