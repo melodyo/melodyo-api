@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
 
 # Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath
 
 # Install FFMPEG:
 ARG INSTALL_FFMPEG=true
@@ -29,8 +29,7 @@ RUN if [ ${INSTALL_FFMPEG} = true ]; then \
 #Install GD package:
 ARG INSTALL_GD=true
 RUN if [ ${INSTALL_GD} = true ]; then \
-   apt-get install -y freetype-dev libjpeg-turbo-dev jpeg-dev libpng-dev; \
-   docker-php-ext-configure gd --with-freetype-dir=/usr/lib/ --with-jpeg-dir=/usr/lib/ --with-png-dir=/usr/lib/ && \
+   docker-php-ext-configure gd --with-gd --with-png-dir --with-zlib-dir --with-freetype-dir
    docker-php-ext-install gd \
 ;fi
 
