@@ -2,7 +2,7 @@
 
 namespace App\Listeners\Media;
 
-use Melodyo\Blurhash\Facades\BlurHash;
+use Bepsvpt\Blurhash\Facades\BlurHash;
 
 class GenerateBlurHashListener
 {
