@@ -29,7 +29,7 @@ RUN if [ ${INSTALL_FFMPEG} = true ]; then \
 #Install GD package:
 ARG INSTALL_GD=true
 RUN if [ ${INSTALL_GD} = true ]; then \
-   docker-php-ext-configure gd --with-gd --with-png-dir --with-zlib-dir --with-freetype-dir
+   docker-php-ext-configure gd --with-gd --with-png-dir --with-zlib-dir --with-freetype-dir \
    docker-php-ext-install gd \
 ;fi
 
