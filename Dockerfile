@@ -1,82 +1,59 @@
-FROM php:7.4-alpine
+FROM php:7.4-fpm
 
-# Install dev dependencies
-RUN apk add --no-cache --virtual .build-deps \
-    $PHPIZE_DEPS \
-    curl-dev \
-    imagemagick-dev \
-    libtool \
-    libxml2-dev
+# Arguments defined in docker-compose.yml
+ARG user
+ARG uid
 
-# Install production dependencies
-RUN apk add --no-cache \
-    bash \
-    curl \
-    freetype-dev \
-    g++ \
-    gcc \
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
     git \
-    icu-dev \
-    icu-libs \
-    imagemagick \
-    libc-dev \
-    libjpeg-turbo-dev \
-    libpng-dev \
-    libzip-dev \
-    make \
-    mysql-client \
-    oniguruma-dev \
-    openssh-client \
-    rsync \
-    supervisor \
-    zlib-dev
-
-# Install PECL and PEAR extensions
-RUN pecl install \
-    redis \
-    imagick \
-    xdebug
-
-# Enable PECL and PEAR extensions
-RUN docker-php-ext-enable \
-    redis \
-    imagick \
-    xdebug
-
-# Configure php extensions
-RUN docker-php-ext-configure gd --with-freetype --with-jpeg
-
-# Install php extensions
-RUN docker-php-ext-install \
-    bcmath \
-    calendar \
     curl \
-    exif \
-    gd \
-    iconv \
-    intl \
-    mbstring \
-    pdo \
-    pdo_mysql \
-    pcntl \
-    tokenizer \
-    xml \
-    zip
+    libpng-dev \
+    libonig-dev \
+    libxml2-dev \
+    zip \
+    unzip \
+    supervisor
 
-# Install composer
-ENV COMPOSER_HOME /composer
-ENV PATH ./vendor/bin:/composer/vendor/bin:$PATH
-ENV COMPOSER_ALLOW_SUPERUSER 1
-RUN curl -s https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin/ --filename=composer
+RUN apt-get install -y libmagickwand-dev --no-install-recommends
 
-# Install PHP_CodeSniffer
-RUN composer global require "squizlabs/php_codesniffer=*"
+# Install PHP extensions
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath
 
-# Cleanup dev dependencies
-RUN apk del -f .build-deps
+# Install FFMPEG:
+ARG INSTALL_FFMPEG=true
+RUN if [ ${INSTALL_FFMPEG} = true ]; then \
+    apt-get install -y ffmpeg \
+;fi
+
+#Install ImageMagick:
+ARG INSTALL_IMAGEMAGICK=true
+RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
+  apt-get install -y imagemagick-dev imagemagick; \
+  pecl install imagick; \
+  docker-php-ext-enable imagick \
+;fi
+
+# Install the PHP gd library
+RUN docker-php-ext-install gd && \
+    docker-php-ext-configure gd --with-freetype --with-jpeg && \
+    docker-php-ext-install gd
+
+# Clear cache
+RUN apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Get latest Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Copy Supervisord configs
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 
-# Setup working directory
+# Create system user to run Composer and Artisan Commands
+RUN useradd -G www-data,root -u $uid -d /home/$user $user
+RUN mkdir -p /home/$user/.composer && \
+    chown -R $user:$user /home/$user
+
+# Set working directory
 WORKDIR /var/www
+
+USER $user
