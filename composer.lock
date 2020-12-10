@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "50a2bc560cfb45a8c5a84e16ddc0a890",
+    "content-hash": "58f3b85d680d286afe738ff56d019e18",
     "packages": [
         {
             "name": "alchemy/binary-driver",
@@ -2296,6 +2296,68 @@
                 }
             ],
             "time": "2020-05-30T13:11:16+00:00"
+        },
+        {
+            "name": "melodyo/blurhash",
+            "version": "1.0.1",
+            "dist": {
+                "type": "zip",
+                "url": "https://git.melodyo.org/api/v4/projects/38/packages/composer/archives/melodyo/blurhash.zip?sha=71ebb02c4fd1578645ce6602f5e666308be5d166",
+                "reference": "71ebb02c4fd1578645ce6602f5e666308be5d166",
+                "shasum": ""
+            },
+            "require": {
+                "ext-gd": "*",
+                "illuminate/support": "~6.0|~7.0|~8.0",
+                "intervention/image": "~2.5",
+                "php": "^7.2"
+            },
+            "require-dev": {
+                "composer/semver": "~1.5",
+                "friendsofphp/php-cs-fixer": "~2.16",
+                "orchestra/testbench": "~4.8|~5.3|~6.0",
+                "phpstan/phpstan": "~0.12",
+                "phpunit/phpunit": "~8.5|~9.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "aliases": {
+                        "BlurHash": "Bepsvpt\\Blurhash\\Facades\\BlurHash"
+                    },
+                    "providers": [
+                        "Bepsvpt\\Blurhash\\BlurHashServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Bepsvpt\\Blurhash\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "files": [
+                    "tests/helpers.php"
+                ],
+                "psr-4": {
+                    "Bepsvpt\\Blurhash\\Tests\\": "tests/"
+                }
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "HamidNE",
+                    "email": "hamidne@mail.ru"
+                }
+            ],
+            "description": "A PHP implementation of BlurHash with Laravel integration.",
+            "homepage": "https://git.melodyo.org/composer/blurhash",
+            "keywords": [
+                "blurhash",
+                "laravel"
+            ]
         },
         {
             "name": "monolog/monolog",
