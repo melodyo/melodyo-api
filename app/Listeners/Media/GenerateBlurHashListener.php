@@ -15,7 +15,6 @@ class GenerateBlurHashListener
      */
     public function handle($event)
     {
-        logger($event->media->getPath());
         $blurhash = BlurHash::encode($event->media->getPath());
         $event->media->update(['blurhash' => $blurhash]);
     }
