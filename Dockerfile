@@ -29,7 +29,7 @@ RUN if [ ${INSTALL_FFMPEG} = true ]; then \
 #Install GD package:
 ARG INSTALL_GD=true
 RUN if [ ${INSTALL_GD} = true ]; then \
-   apk add --update --no-cache freetype-dev libjpeg-turbo-dev jpeg-dev libpng-dev; \
+   apt-get install -y freetype-dev libjpeg-turbo-dev jpeg-dev libpng-dev; \
    docker-php-ext-configure gd --with-freetype-dir=/usr/lib/ --with-jpeg-dir=/usr/lib/ --with-png-dir=/usr/lib/ && \
    docker-php-ext-install gd \
 ;fi
