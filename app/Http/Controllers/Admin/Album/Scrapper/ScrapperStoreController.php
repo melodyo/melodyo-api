@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin\Album\Scrapper;
 
+use Lang;
+use App\Models\Album;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Album\Scrapper\ScrapperStoreRequest;
-use App\Models\Album;
-use Illuminate\Http\Request;
 
 class ScrapperStoreController extends Controller
 {
@@ -14,10 +14,14 @@ class ScrapperStoreController extends Controller
      *
      * @param ScrapperStoreRequest $request
      * @param Album $album
-     * @return void
+     * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(ScrapperStoreRequest $request, Album $album)
     {
-        $album->scrapper()->create($request->validate());
+        $scrap = $album->scrapper()->create($request->validated());
+        return response()->json([
+            'data'    => $scrap,
+            'message' => Lang::get('messages.album.scrapped')
+        ]);
     }
 }
