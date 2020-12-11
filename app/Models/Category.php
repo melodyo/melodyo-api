@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use App;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\MediaLibrary\HasMedia;
 
 /**
  * Class Category
@@ -15,9 +17,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $name
  * @property string $slug
  */
-class Category extends Model
+class Category extends Model implements HasMedia
 {
-    use SoftDeletes;
+    use SoftDeletes, MediaTrait;
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     /**

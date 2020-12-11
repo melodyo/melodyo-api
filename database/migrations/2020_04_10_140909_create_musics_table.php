@@ -15,7 +15,7 @@ class CreateMusicsTable extends Migration
     {
         Schema::create('musics', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('album_id');
+            $table->foreignId('album_id');
             $table->string('title');
             $table->tinyInteger('track_number');
             $table->unsignedInteger('duration')->default(0);

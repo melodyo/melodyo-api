@@ -25,9 +25,7 @@ class TagShowResource extends JsonResource
     {
         return [
             "id"          => $this->id,
-            "category_id" => $this->category_id,
             "image"       => $this->getImage(),
-            "slug"        => $this->slug,
             "name"        => $this->name,
             "description" => $this->description,
             "albums"      => AlbumIndexResource::collection($this->whenLoaded('albums')),

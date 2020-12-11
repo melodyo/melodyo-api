@@ -4,6 +4,7 @@ namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserImageRequest;
+use App\Http\Resources\User\UserIndexResource;
 use Auth;
 use Illuminate\Http\Request;
 use Lang;
@@ -13,7 +14,7 @@ class UserImageController extends Controller
     /**
      * Handle the incoming request.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(UserImageRequest $request)
@@ -25,7 +26,7 @@ class UserImageController extends Controller
             ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => $user->getFirstMediaUrl('image'),
+            'data'    => $user->getImage(),
             'message' => Lang::get('messages.photo.image')
         ], 200);
     }

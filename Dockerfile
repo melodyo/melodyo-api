@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
 
 # Install PHP extensions
-RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath
 
 # Install FFMPEG:
 ARG INSTALL_FFMPEG=true
@@ -33,6 +33,11 @@ RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
   pecl install imagick; \
   docker-php-ext-enable imagick \
 ;fi
+
+# Install the PHP gd library
+RUN docker-php-ext-install gd && \
+    docker-php-ext-configure gd --with-freetype --with-jpeg && \
+    docker-php-ext-install gd
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use Auth;
 use Lang;
 use App\Models\User;
+use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
@@ -54,7 +55,7 @@ class OAuthController extends Controller
         if ($authUser = User::where('provider_id', $user['id'])->where('provider', $provider)->first())
             return $authUser;
 
-        $user = User::create([
+        $userModel = User::create([
             'email'             => $user['email'],
             'provider'          => $provider,
             'provider_id'       => $user['id'],
@@ -62,10 +63,10 @@ class OAuthController extends Controller
         ]);
 
         if ($user['given_name'])
-            $user->info()->create(['key' => 'first_name', 'value' => $user['given_name']]);
+            $userModel->info()->create(['key' => 'first_name', 'value' => Str::title($user['given_name'])]);
         if ($user['family_name'])
-            $user->info()->create(['key' => 'last_name', 'value' => $user['family_name']]);
+            $userModel->info()->create(['key' => 'last_name', 'value' => Str::title($user['family_name'])]);
 
-        return $user;
+        return $userModel;
     }
 }

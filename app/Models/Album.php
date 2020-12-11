@@ -21,7 +21,6 @@ use App\Services\MediaLibrary\MediaTrait;
  * @property string $name_fa
  * @property string $subtitle
  * @property string $type
- * @property string $slug
  * @property integer $star
  * @property string $length
  * @property string $description
@@ -43,7 +42,7 @@ class Album extends Model implements HasMedia
 {
     use SoftDeletes, MediaTrait;
 
-    protected $guarded = ['id', 'slug'];
+    protected $guarded = ['id'];
     protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];
 
     protected $dates = [
@@ -83,6 +82,11 @@ class Album extends Model implements HasMedia
     public function tags()
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    public function scrapper()
+    {
+        return $this->morphMany(Scrapper::class, 'scrapperable');
     }
     # </editor-fold>
 
@@ -150,15 +154,6 @@ class Album extends Model implements HasMedia
     public function setStarAttribute($value)
     {
         $this->attributes['star'] = $value * 10;
-    }
-    # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="Media Library">   ##----------------------------------------------------#
-    public function registerMediaCollections(): void
-    {
-        $this
-            ->addMediaCollection('image')
-            ->singleFile();
     }
     # </editor-fold>
 }

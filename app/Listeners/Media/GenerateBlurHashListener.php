@@ -3,21 +3,19 @@
 namespace App\Listeners\Media;
 
 use Bepsvpt\Blurhash\Facades\BlurHash;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
-class GenerateBlurHashListener implements ShouldQueue
+class GenerateBlurHashListener
 {
 
     /**
      * Handle the event.
      *
-     * @param  object  $event
+     * @param object $event
      * @return void
      */
     public function handle($event)
     {
-        $file = file_get_contents($event->media->getPath());
-        $blurhash = BlurHash::encode($file);
+        $blurhash = BlurHash::encode($event->media->getPath());
         $event->media->update(['blurhash' => $blurhash]);
     }
 }

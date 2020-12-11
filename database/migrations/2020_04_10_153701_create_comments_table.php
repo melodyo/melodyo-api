@@ -16,10 +16,9 @@ class CreateCommentsTable extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->unsignedBigInteger('parent_id')->nullable();
-            $table->integer('commentable_id');
-            $table->string('commentable_type');
+            $table->foreignId('user_id');
+            $table->foreignId('parent_id')->nullable();
+            $table->morphs('commentable');
             $table->string('body', 512);
             $table->unsignedInteger('like')->default(0);
             $table->unsignedInteger('dislike')->default(0);

@@ -3,14 +3,16 @@
 Route::namespace('Auth')
     ->prefix('auth')
     ->as('auth.')
+    ->middleware('throttle:5,1')
     ->group(v1_route_path('auth'));
 
 Route::namespace('Version')
     ->prefix('version')
     ->as('version.')
+    ->middleware('throttle:20,1')
     ->group(v1_route_path('version'));
 
-Route::group(['middleware' => ['auth:api']], function () {
+Route::group(['middleware' => ['auth:api', 'throttle:60,1']], function () {
 
     Route::namespace('User')
         ->prefix('user')
