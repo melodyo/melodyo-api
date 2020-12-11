@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin\Scrapper;
 
+use Lang;
+use App\Models\Scrapper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Scrapper\ScrapperCheckRequest;
-use App\Models\Scrapper;
-use Illuminate\Http\Request;
 
 class ScrapperCheckController extends Controller
 {
@@ -18,6 +18,9 @@ class ScrapperCheckController extends Controller
     public function __invoke(ScrapperCheckRequest $request)
     {
         $exist = Scrapper::query()->where('url', $request->url)->exists();
-        return response()->json(null, $exist ? 409 : 200);
+
+        return response()->json([
+            'message' => Lang::get($exist ? 'messages.scrapper.exists' : 'messages.scrapper.not_exists')
+        ], $exist ? 409 : 200);
     }
 }

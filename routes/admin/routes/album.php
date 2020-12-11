@@ -39,3 +39,7 @@ Route::group(['prefix' => '/{album}/artists', 'as' => 'artists', 'namespace' => 
     Route::get('', 'ArtistIndexController')->name('index');
     Route::post('', 'ArtistStoreController')->name('store');
 });
+
+Route::group(['prefix' => '/{album}/scrappers', 'as' => 'scrappers', 'namespace' => 'Scrapper'], function () {
+    Route::post('', 'ScrapperStoreController')->name('store');
+});
