@@ -17,9 +17,8 @@ class CreateReportsTable extends Migration
     {
         Schema::create('reports', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
-            $table->integer('reportable_id')->index();
-            $table->string('reportable_type')->index();
+            $table->foreignId('user_id');
+            $table->morphs('reportable');
             $table->enum('type', ReportTypeEnum::values());
             $table->enum('status', ReportStatusEnum::values())->default(ReportStatusEnum::NEW);
             $table->string('description');
