@@ -33,4 +33,9 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('monitoring.')
         ->group(admin_route_path('monitoring'));
 
+    Route::namespace('Scrapper')
+        ->prefix('scrapper')
+        ->as('scrapper.')
+        ->group(admin_route_path('scrapper'));
+
 });
