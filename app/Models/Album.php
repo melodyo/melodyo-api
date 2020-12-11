@@ -83,6 +83,11 @@ class Album extends Model implements HasMedia
     {
         return $this->belongsToMany(Tag::class);
     }
+
+    public function scrapper()
+    {
+        return $this->morphMany(Scrapper::class, 'scrapperable');
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
