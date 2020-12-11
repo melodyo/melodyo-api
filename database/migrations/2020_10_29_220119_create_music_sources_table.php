@@ -16,7 +16,7 @@ class CreateMusicSourcesTable extends Migration
     {
         Schema::create('music_sources', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('music_id');
+            $table->foreignId('music_id');
             $table->unsignedInteger('bitrate');
             $table->unsignedInteger('size');
             $table->enum('format', MusicSourceFormatEnum::values());
