@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use App\Enums\Scrapper\ScrapperSourceEnum;
+use App\Enums\Scrapper\ScrapperStatusEnum;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateScrappersTable extends Migration
 {
@@ -17,8 +19,8 @@ class CreateScrappersTable extends Migration
             $table->id();
             $table->morphs('scrapperable');
             $table->string('url');
-            $table->enum('source', []);
-            $table->enum('status', []);
+            $table->enum('source', ScrapperSourceEnum::values());
+            $table->enum('status', ScrapperStatusEnum::values());
             $table->timestamps();
         });
     }
