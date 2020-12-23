@@ -127,6 +127,9 @@ return [
     ],
 
     'version' => [
+        'created' => 'نسخه جدید با موفقیت ایجاد شد.',
+        'updated' => 'نسخه با موفقیت به روز رسانی شد.',
+        'deleted' => 'نسخه با موفقیت حذف شد.',
         'message' => [
             'normal'      => 'normal',
             'recommended' => 'recommended',

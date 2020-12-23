@@ -25,7 +25,7 @@ class VersionStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|regex:/\d+\.\d+\.\d+/|unique:versions,name',
+            'name' => 'required|regex:/^\d+\.\d+\.\d+$/|unique:versions,name',
             'code' => 'required|integer|unique:versions,code',
             'type' => 'required|in:' . VersionTypeEnum::implode(),
         ];
