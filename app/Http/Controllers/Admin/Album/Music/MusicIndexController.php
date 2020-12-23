@@ -21,6 +21,7 @@ class MusicIndexController extends Controller
     {
         $albums = QueryBuilder::for($album->musics()->getQuery())
             ->allowedSorts('id', 'title', 'track_number')
+            ->allowedIncludes('sources')
             ->paginate();
 
         return MusicIndexResource::collection($albums);
