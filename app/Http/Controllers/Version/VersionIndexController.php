@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Version;
 
-use App\Enums\Version\VersionTypeEnum;
+use Lang;
+use App\Models\Version;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Version\VersionIndexRequest;
 use App\Http\Resources\Version\VersionIndexResource;
-use App\Models\Version;
 
 class VersionIndexController extends Controller
 {
@@ -18,14 +18,15 @@ class VersionIndexController extends Controller
      */
     public function __invoke(VersionIndexRequest $request)
     {
-        $last_mandatory = Version::all()->where('type', VersionTypeEnum::MANDATORY)->last();
-        if ($last_mandatory && $request->code < $last_mandatory->code)
-            return VersionIndexResource::make(VersionTypeEnum::MANDATORY);
+        $version = Version::where('code', $request->code)
+            ->firstOrFail();
 
-        $last_recommended = Version::all()->where('type', VersionTypeEnum::RECOMMENDED)->last();
-        if ($last_recommended && $request->code < $last_recommended->code)
-            return VersionIndexResource::make(VersionTypeEnum::RECOMMENDED);
-
-        return VersionIndexResource::make(VersionTypeEnum::NORMAL);
+        return response()->json([
+            'data'    => [
+                'status' => $version->type,
+                'link'   => 'https://melodyo.org'
+            ],
+            'message' => Lang::get('messages.version.type.' . $version->type),
+        ]);
     }
 }
