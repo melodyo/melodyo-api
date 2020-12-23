@@ -24,9 +24,9 @@ class SlideUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'link'  => 'required|url|max:128',
-            'image' => 'required|image|max:2048',
-            'order' => 'required|integer|min:1|unique:slides,order,' . request('slide')->id,
+            'link'  => 'sometimes|url|max:128',
+            'image' => 'sometimes|image|max:2048',
+            'order' => 'sometimes|integer|min:1|unique:slides,order,' . request('slide')->id,
         ];
     }
 }
