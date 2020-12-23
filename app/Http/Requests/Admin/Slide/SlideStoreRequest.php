@@ -24,7 +24,7 @@ class SlideStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'link'  => 'required|string|max:128',
+            'link'  => 'required|url|max:128',
             'image' => 'required|image|max:2048',
             'order' => 'required|integer|min:1|unique:slides,order',
         ];

@@ -13,7 +13,7 @@ class SlideUpdateRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,9 @@ class SlideUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'link'  => 'sometimes|url|max:128',
+            'image' => 'sometimes|image|max:2048',
+            'order' => 'sometimes|integer|min:1|unique:slides,order,' . request('slide')->id,
         ];
     }
 }

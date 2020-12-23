@@ -25,8 +25,7 @@ class SlideIndexResource extends JsonResource
         return [
             'id'         => $this->id,
             'link'       => $this->link,
-            'image'      => $this->image,
-            'blurhash'   => $this->blurhash,
+            "image"      => $this->getImage(),
             'order'      => $this->order,
             'updated_at' => $this->updated_at,
             'created_at' => $this->created_at,
