@@ -20,6 +20,10 @@ class SlideStoreController extends Controller
     {
         $slide = Slide::create($request->validated());
 
+        $slide
+            ->addMediaFromRequest('image')
+            ->toMediaCollection('image');
+
         return response()->json([
             'data'    => SlideShowResource::make($slide),
             'message' => Lang::get('messages.slide.created')
