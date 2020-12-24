@@ -45,6 +45,10 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 # Get latest Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+
+# Copy Uplaod configs
+COPY docker/php/upload.ini /usr/local/etc/php/conf.d/upload.ini
+
 # Copy Supervisord configs
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 
