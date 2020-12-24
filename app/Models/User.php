@@ -47,6 +47,11 @@ class User extends Authenticatable implements JWTSubject, HasMedia
     {
         return $this->hasMany(UserInfo::class);
     }
+
+    public function playLists()
+    {
+        return $this->hasMany(PlayList::class);
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="Then Accessors & Mutators">   ##----------------------------------------------------#
