@@ -55,19 +55,28 @@ return [
             'visibility' => 'public',
         ],
 
-        'media' => [
-            'driver' => 'local',
-            'root'   => storage_path('app/storage/media'),
-            'url'    => env('STORAGE_URL') . '/media',
+        'images' => [
+            'driver'   => 'ftp',
+            'host'     => env('FTP_HOST'),
+            'username' => env('FTP_USERNAME'),
+            'password' => env('FTP_PASSWORD'),
+            'ssl'      => env('FTP_SSL', true),
+            'port'     => env('FTP_PORT', 21),
+            'passive'  => env('FTP_PASSIVE', true),
+            'root'     => env('IMAGES_DISK_ROOT'),
+            'url'      => env('STORAGE_URL') . '/images',
         ],
 
-        's3' => [
-            'driver'   => 's3',
-            'key'      => env('AWS_ACCESS_KEY_ID'),
-            'secret'   => env('AWS_SECRET_ACCESS_KEY'),
-            'region'   => env('AWS_DEFAULT_REGION'),
-            'bucket'   => env('AWS_BUCKET'),
-            'endpoint' => env('AWS_URL'),
+        'musics' => [
+            'driver'   => 'ftp',
+            'host'     => env('FTP_HOST'),
+            'username' => env('FTP_USERNAME'),
+            'password' => env('FTP_PASSWORD'),
+            'ssl'      => env('FTP_SSL', true),
+            'port'     => env('FTP_PORT', 21),
+            'passive'  => env('FTP_PASSIVE', true),
+            'root'     => env('MUSICS_DISK_ROOT'),
+            'url'      => env('STORAGE_URL') . '/musics',
         ],
 
     ],
