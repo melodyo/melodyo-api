@@ -24,7 +24,8 @@ class PlayListStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|max:128'
+            'name'      => 'required|string|max:128',
+            'shareable' => 'sometimes|boolean'
         ];
     }
 }

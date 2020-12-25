@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\PlayList;
 
+use Gate;
+use App\Models\PlayList;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PlayListUpdateRequest extends FormRequest
@@ -13,7 +15,8 @@ class PlayListUpdateRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        $playListId = request('playList')->id;
+        return Gate::allows('update', PlayList::findOrFail($playListId));
     }
 
     /**
@@ -24,7 +27,8 @@ class PlayListUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|max:128'
+            'name'      => 'required|string|max:128',
+            'shareable' => 'sometimes|boolean'
         ];
     }
 }

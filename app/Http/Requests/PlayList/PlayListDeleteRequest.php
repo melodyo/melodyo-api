@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\PlayList;
 
+use Gate;
+use App\Models\PlayList;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PlayListDeleteRequest extends FormRequest
@@ -13,7 +15,8 @@ class PlayListDeleteRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        $playListId = request('playList')->id;
+        return Gate::allows('update', PlayList::findOrFail($playListId));
     }
 
     /**

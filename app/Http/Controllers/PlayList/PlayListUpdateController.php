@@ -20,9 +20,6 @@ class PlayListUpdateController extends Controller
      */
     public function __invoke(PlayListUpdateRequest $request, PlayList $playList)
     {
-        if ($playList->user_id !== Auth::id())
-            throw new NotFoundHttpException;
-
         $playList->update($request->validated());
 
         return response()->json([

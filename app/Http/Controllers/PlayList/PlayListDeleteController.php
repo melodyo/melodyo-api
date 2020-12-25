@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\PlayList;
 
-use Auth;
 use App\Models\PlayList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PlayList\PlayListDeleteRequest;
-use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class PlayListDeleteController extends Controller
 {
@@ -20,10 +18,10 @@ class PlayListDeleteController extends Controller
      */
     public function __invoke(PlayListDeleteRequest $request, PlayList $playList)
     {
-        if ($playList->owner_id !== Auth::id())
-            throw new NotFoundHttpException;
-
         $playList->delete();
-        return response()->json([], 204);
+
+        return response()->json([
+            'message' => Lang::get('messages.playList.deleted')
+        ], 202);
     }
 }
