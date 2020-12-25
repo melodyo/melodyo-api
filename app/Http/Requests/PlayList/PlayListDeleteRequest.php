@@ -16,7 +16,7 @@ class PlayListDeleteRequest extends FormRequest
     public function authorize()
     {
         $playListId = request('playList')->id;
-        return Gate::allows('update', PlayList::findOrFail($playListId));
+        return Gate::allows('delete', PlayList::findOrFail($playListId));
     }
 
     /**

@@ -27,7 +27,11 @@ class PlayListIndexController extends Controller
      */
     public function __invoke(PlayListIndexRequest $request)
     {
-        $playLists = QueryBuilder::for($this->query->where('user_id', Auth::id()))
+        $this->query
+            ->where('user_id', Auth::id())
+            ->orWhere('shareable', true);
+
+        $playLists = QueryBuilder::for($this->query)
             ->allowedSorts('name', 'created_at')
             ->get();
 

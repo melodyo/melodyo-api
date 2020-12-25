@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\PlayList;
 
+use Gate;
+use App\Models\PlayList;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PlayListShowRequest extends FormRequest
@@ -13,7 +15,8 @@ class PlayListShowRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        $playListId = request('playList');
+        return Gate::allows('show', PlayList::findOrFail($playListId));
     }
 
     /**

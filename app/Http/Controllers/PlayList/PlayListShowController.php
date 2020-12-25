@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\PlayList;
 
-use Auth;
 use App\Models\PlayList;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -22,15 +21,15 @@ class PlayListShowController extends Controller
     /**
      * Handle the incoming request.
      * @param PlayListShowRequest $request
-     * @param int $playList
+     * @param int $playListId
      * @return PlayListShowResource
      */
-    public function __invoke(PlayListShowRequest $request, int $playList)
+    public function __invoke(PlayListShowRequest $request, int $playListId)
     {
-        $playList = QueryBuilder::for($this->query->where('user_id', Auth::id()))
+        $playList = QueryBuilder::for($this->query)
             ->allowedIncludes('musics')
             ->allowedSorts('name', 'created_at')
-            ->findOrFail($playList);
+            ->findOrFail($playListId);
 
         return PlayListShowResource::make($playList);
     }
