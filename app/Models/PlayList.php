@@ -9,9 +9,9 @@ class PlayList extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['name'];
+    protected $fillable = ['name', 'shareable'];
 
-    #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
+    #---------------------------------##   <editor-fold desc="The RelationShips">   ##---------------------------------#
     public function musics()
     {
         return $this->belongsToMany(Music::class);

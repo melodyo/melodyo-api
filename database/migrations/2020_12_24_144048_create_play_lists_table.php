@@ -17,6 +17,7 @@ class CreatePlayListsTable extends Migration
             $table->id();
             $table->foreignId('user_id');
             $table->string('name');
+            $table->boolean('sharable')->default(false);
             $table->timestamps();
 
             $table->foreign('user_id')
