@@ -18,6 +18,7 @@ class PlayListShowResource extends JsonResource
             "id"         => $this->id,
             "name"       => $this->name,
             "user_id"    => $this->user_id,
+            "shareable"  => $this->shareable,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
         ];
