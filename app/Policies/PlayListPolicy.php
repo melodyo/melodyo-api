@@ -42,4 +42,28 @@ class PlayListPolicy
     {
         return $user->id === $playList->user_id;
     }
+
+    /**
+     * Determine if the given playList can be attach music by the user.
+     *
+     * @param User $user
+     * @param PlayList $playList
+     * @return bool
+     */
+    public function attach(User $user, PlayList $playList)
+    {
+        return $user->id === $playList->user_id;
+    }
+
+    /**
+     * Determine if the given playList can be detach music by the user.
+     *
+     * @param User $user
+     * @param PlayList $playList
+     * @return bool
+     */
+    public function detach(User $user, PlayList $playList)
+    {
+        return $user->id === $playList->user_id;
+    }
 }
