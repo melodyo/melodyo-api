@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Admin\Slide;
 
+use Lang;
+use App\Models\Slide;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Slide\SlideUpdateRequest;
 use App\Http\Resources\Admin\Slide\SlideShowResource;
-use App\Models\Slide;
-use Illuminate\Http\Request;
-use Lang;
 
 class SlideUpdateController extends Controller
 {
@@ -21,6 +20,11 @@ class SlideUpdateController extends Controller
     public function __invoke(SlideUpdateRequest $request, Slide $slide)
     {
         $slide->update($request->validated());
+
+        if ($request->has('image'))
+            $slide
+                ->addMediaFromRequest('image')
+                ->toMediaCollection('image');
 
         return response()->json([
             'data'    => SlideShowResource::make($slide),

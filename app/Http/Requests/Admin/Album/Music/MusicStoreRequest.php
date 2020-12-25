@@ -42,7 +42,7 @@ class MusicStoreRequest extends FormRequest
                         ->where('track_number', request()->track_number);
                 })
             ],
-            'path'         => 'sometimes'
+            'path'         => 'required|file'
         ];
     }
 }

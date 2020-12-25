@@ -6,7 +6,7 @@ use App\Enums\Enum;
 
 final class VersionTypeEnum extends Enum
 {
+    const LATEST = 'latest';
     const NORMAL = 'normal';
-    const RECOMMENDED = 'recommended';
-    const MANDATORY = 'mandatory';
+    const DEPRECATED = 'deprecated';
 }

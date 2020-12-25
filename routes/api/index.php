@@ -49,4 +49,9 @@ Route::group(['middleware' => ['auth:api', 'throttle:60,1']], function () {
         ->as('slides.')
         ->group(v1_route_path('slide'));
 
+    Route::namespace('PlayList')
+        ->prefix('playLists')
+        ->as('playLists.')
+        ->group(v1_route_path('playList'));
+
 });

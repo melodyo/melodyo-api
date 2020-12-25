@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\MediaLibrary\MediaTrait;
 
 /**
  * Class Slide
@@ -14,7 +16,9 @@ use Illuminate\Database\Eloquent\Model;
  * @property string blurhash
  * @property int order
  */
-class Slide extends Model
+class Slide extends Model implements HasMedia
 {
+    use MediaTrait;
+
     protected $guarded = ['id'];
 }
