@@ -2,6 +2,7 @@
 
 namespace App\Listeners\Media;
 
+use Storage;
 use Bepsvpt\Blurhash\Facades\BlurHash;
 
 class GenerateBlurHashListener
@@ -12,10 +13,12 @@ class GenerateBlurHashListener
      *
      * @param object $event
      * @return void
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function handle($event)
     {
-        $blurhash = BlurHash::encode($event->media->getPath());
+        $image = Storage::disk($event->media->disk)->get($event->media->getPath());
+        $blurhash = BlurHash::encode($image);
         $event->media->update(['blurhash' => $blurhash]);
     }
 }
