@@ -25,16 +25,16 @@ Route::delete('/{playList}', [
     'as'   => 'delete',
 ]);
 
-//Route::group(['namespace' => 'Music'], function () {
-//    Route::post('/{playList}/musics/{music}', [
-//        'uses' => 'PlayListMusicAddController',
-//        'as'   => 'add',
-//    ]);
-//
-//    Route::delete('/{playList}/musics/{music}', [
-//        'uses' => 'PlayListMusicDeleteController',
-//        'as'   => 'delete',
-//    ]);
-//});
+Route::group(['namespace' => 'Music'], function () {
+    Route::post('/{playList}/musics/{music}', [
+        'uses' => 'PlayListAttachMusicController',
+        'as'   => 'attach',
+    ]);
+
+    Route::delete('/{playList}/musics/{music}', [
+        'uses' => 'PlayListDetachMusicController',
+        'as'   => 'detach',
+    ]);
+});
 
 
