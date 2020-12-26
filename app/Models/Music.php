@@ -39,10 +39,10 @@ class Music extends Model
     protected $table = 'musics';
     protected $fillable = ['title', 'track_number', 'size', 'path', 'duration'];
 
-    protected static $fileFields = [
+    public static $fileFields = [
         'path' => [
             'disk' => 'public',
-            'path' => 'musics',
+            'path' => '/musics',
         ],
     ];
 

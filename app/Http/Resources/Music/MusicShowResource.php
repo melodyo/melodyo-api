@@ -25,11 +25,9 @@ class MusicShowResource extends JsonResource
     {
         return [
             "id"           => $this->id,
-            'path'         => env('FTP_URL') . $this->path,
             'title'        => $this->title,
             'track_number' => $this->track_number,
             'duration'     => $this->duration,
-            'size'         => $this->size,
             'is_favorite'  => $this->checkExistsLike(),
             'album'        => AlbumShowResource::make($this->whenLoaded('album')),
             'sources'      => MusicSourceIndexResource::collection($this->whenLoaded('sources')),

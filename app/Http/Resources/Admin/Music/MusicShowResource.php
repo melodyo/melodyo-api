@@ -16,7 +16,7 @@ class MusicShowResource extends JsonResource
     {
         return [
             "id"           => $this->id,
-            'path'         => $this->imageUrl('path'),
+            'path'         => $this->fileUrl('path'),
             'title'        => $this->title,
             'track_number' => $this->track_number,
             'duration'     => $this->duration,
