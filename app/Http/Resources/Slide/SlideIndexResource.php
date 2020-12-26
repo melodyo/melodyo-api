@@ -15,9 +15,9 @@ class SlideIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'link'     => $this->link,
-            'image'    => $this->image,
-            'blurhash' => $this->blurhash,
+            'link'  => $this->link,
+            "image" => $this->getImage(),
+            'order' => $this->order,
         ];
     }
 }
