@@ -21,7 +21,10 @@ class PrepareMusicJob implements ShouldQueue
     /**
      * @var Music
      */
-    private $music;
+    private Music $music;
+
+    private string $externalDisk;
+    private string $internalDisk;
 
     /**
      * Create a new job instance.
@@ -31,6 +34,8 @@ class PrepareMusicJob implements ShouldQueue
     public function __construct(Music $music)
     {
         $this->music = $music;
+        $this->externalDisk = 'musics';
+        $this->internalDisk = Music::$fileFields['path']['disk'];
     }
 
     /**
@@ -38,11 +43,12 @@ class PrepareMusicJob implements ShouldQueue
      *
      * @return void
      * @throws \League\Flysystem\FileNotFoundException
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function handle()
     {
-        if (!Storage::disk('public')->exists($this->music->path)) return;
-        $file = FFMpeg::fromDisk('public')->open($this->music->path);
+        if (!Storage::disk($this->internalDisk)->exists($this->music->path)) return;
+        $file = FFMpeg::fromDisk($this->internalDisk)->open($this->music->path);
         $this->getMusicInfo($file);
         $this->generateOtherBitrate($file);
     }
@@ -59,26 +65,28 @@ class PrepareMusicJob implements ShouldQueue
 
     /**
      * @param MediaOpener $file
+     * @throws \League\Flysystem\FileNotFoundException
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     private function generateOtherBitrate(MediaOpener $file): void
     {
-        $bitrates = [320, 128, 64];
+        $bitrateList = [320, 128, 64];
         $base_bitrate = $file->getAudioStream()->get('bit_rate');
 
-        if (in_array($base_bitrate, $bitrates))
+        if (in_array($base_bitrate / 1000, $bitrateList))
             $this->generateCurrentBitrate($base_bitrate);
 
-        foreach ($bitrates as $bitrate) {
+        foreach ($bitrateList as $bitrate) {
             if ($base_bitrate <= $bitrate * 1000) continue;
 
             $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
 
             $file->export()
-                ->toDisk('public')
+                ->toDisk($this->externalDisk)
                 ->inFormat((new Mp3)->setAudioKiloBitrate($bitrate))
                 ->save($path);
 
-            $size = Storage::disk('public')->getSize($path);
+            $size = Storage::disk($this->externalDisk)->getSize($path);
 
             $this->music->sources()->firstOrCreate([
                 'path'    => $path,
@@ -92,10 +100,16 @@ class PrepareMusicJob implements ShouldQueue
     /**
      * @param int $bit_rate
      * @return void
+     * @throws \League\Flysystem\FileNotFoundException
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     private function generateCurrentBitrate(int $bit_rate): void
     {
-        $size = Storage::disk('public')->getSize($this->music->path);
+        $size = Storage::disk($this->internalDisk)->getSize($this->music->path);
+        Storage::disk($this->externalDisk)->put(
+            $this->music->path,
+            Storage::disk($this->internalDisk)->get($this->music->path)
+        );
         $this->music->sources()->firstOrCreate([
             'path'    => $this->music->path,
             'size'    => $size,

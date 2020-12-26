@@ -18,7 +18,7 @@ class MusicSourceIndexResource extends JsonResource
             'bitrate'    => $this->bitrate,
             'size'       => $this->size,
             'format'     => $this->format,
-            'path'       => env('MUSICS_URL') . $this->path,
+            'path'       => env('STORAGE_URL') . $this->path,
         ];
     }
 }
