@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Album\Artist;
 
+use Lang;
 use App\Models\Album;
 use App\Models\Artist;
 use Illuminate\Support\Str;
@@ -27,7 +28,7 @@ class ArtistStoreController extends Controller
             $artistsId[] = $artist->id;
         }
 
-        foreach ($request->artists as $item) {
+        foreach ($request->artists ?? [] as $item) {
             if (!$item) continue;
             $artistName = Str::of($item)->title()->replace('-', ' ');
             $artist = Artist::firstOrCreate(['slug' => $item], ['name_en' => $artistName]);
@@ -36,6 +37,9 @@ class ArtistStoreController extends Controller
 
         $album->artists()->sync(array_unique($artistsId));
 
-        return response()->json(['message' => '']);
+        return response()->json([
+            'data'    => $artistsId,
+            'message' => Lang::get('messages.album.artists.store')
+        ]);
     }
 }
