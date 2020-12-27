@@ -13,7 +13,7 @@ use App\Services\MediaLibrary\MediaTrait;
  * @property int id
  * @property string link
  * @property string image
- * @property string blurhash
+ * @property string group
  * @property int order
  */
 class Slide extends Model implements HasMedia
