@@ -17,6 +17,7 @@ class CreateSlidesTable extends Migration
             $table->id();
             $table->string('link');
             $table->unsignedSmallInteger('order');
+            $table->enum('group', []);
             $table->softDeletes();
             $table->timestamps();
         });
