@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
+use App\Enums\Slide\SlideGroupEnum;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateSlidesTable extends Migration
 {
@@ -17,6 +18,7 @@ class CreateSlidesTable extends Migration
             $table->id();
             $table->string('link');
             $table->unsignedSmallInteger('order');
+            $table->enum('group', SlideGroupEnum::values());
             $table->softDeletes();
             $table->timestamps();
         });

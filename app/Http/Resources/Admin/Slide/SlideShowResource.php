@@ -2,8 +2,16 @@
 
 namespace App\Http\Resources\Admin\Slide;
 
+use App\Models\Slide;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+
+/**
+ * Class SlideShowResource
+ * @package App\Http\Resources\Admin\Slide
+ *
+ * @mixin Slide
+ */
 class SlideShowResource extends JsonResource
 {
     /**
@@ -19,6 +27,7 @@ class SlideShowResource extends JsonResource
             "image"      => $this->getImage(),
             "link"       => $this->link,
             "order"      => $this->order,
+            "group"      => $this->group,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
         ];

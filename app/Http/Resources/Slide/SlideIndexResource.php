@@ -2,8 +2,15 @@
 
 namespace App\Http\Resources\Slide;
 
+use App\Models\Slide;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class SlideIndexResource
+ * @package App\Http\Resources\Slide
+ *
+ * @mixin Slide
+ */
 class SlideIndexResource extends JsonResource
 {
     /**
@@ -16,8 +23,9 @@ class SlideIndexResource extends JsonResource
     {
         return [
             'link'  => $this->link,
-            "image" => $this->getImage(),
+            'image' => $this->getImage(),
             'order' => $this->order,
+            'group' => $this->group,
         ];
     }
 }
