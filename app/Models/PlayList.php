@@ -22,6 +22,10 @@ class PlayList extends Model implements HasMedia
 
     protected $fillable = ['name', 'shareable'];
 
+    protected $casts = [
+        'shareable' => 'boolean',
+    ];
+
     #---------------------------------##   <editor-fold desc="The RelationShips">   ##---------------------------------#
     public function musics()
     {
