@@ -33,7 +33,7 @@ class PlayListIndexController extends Controller
 
         $playLists = QueryBuilder::for($this->query)
             ->allowedSorts('name', 'created_at')
-            ->get();
+            ->paginate();
 
         return PlayListIndexResource::collection($playLists);
     }
