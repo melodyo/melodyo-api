@@ -16,5 +16,10 @@ class PlayList extends Model
     {
         return $this->belongsToMany(Music::class);
     }
+
+    public function likes()
+    {
+        return $this->morphMany(Like::class, 'likeable');
+    }
     # </editor-fold>
 }
