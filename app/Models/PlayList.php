@@ -2,12 +2,23 @@
 
 namespace App\Models;
 
+use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
-class PlayList extends Model
+/**
+ * Class PlayList
+ * @package App\Models
+ *
+ * @property integer $id
+ * @property integer $user_id
+ * @property string $name
+ * @property boolean $shareable
+ */
+class PlayList extends Model implements HasMedia
 {
-    use HasFactory;
+    use HasFactory, MediaTrait;
 
     protected $fillable = ['name', 'shareable'];
 

@@ -2,8 +2,15 @@
 
 namespace App\Http\Resources\PlayList;
 
+use App\Models\PlayList;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class PlayListShowResource
+ * @package App\Http\Resources\PlayList
+ *
+ * @mixin PlayList
+ */
 class PlayListShowResource extends JsonResource
 {
     /**
@@ -17,6 +24,7 @@ class PlayListShowResource extends JsonResource
         return [
             "id"         => $this->id,
             "name"       => $this->name,
+            "image"      => $this->getImage(),
             "user_id"    => $this->user_id,
             "shareable"  => $this->shareable,
             "updated_at" => $this->updated_at,

@@ -25,7 +25,8 @@ class PlayListStoreRequest extends FormRequest
     {
         return [
             'name'      => 'required|string|max:128',
-            'shareable' => 'sometimes|boolean'
+            'shareable' => 'sometimes|boolean',
+            'image'     => 'sometimes|image|max:2048',
         ];
     }
 }
