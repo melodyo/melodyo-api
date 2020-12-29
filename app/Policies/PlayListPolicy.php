@@ -66,4 +66,16 @@ class PlayListPolicy
     {
         return $user->id === $playList->user_id;
     }
+
+    /**
+     * Determine if the given playList can be like by the user.
+     *
+     * @param User $user
+     * @param PlayList $playList
+     * @return bool
+     */
+    public function like(User $user, PlayList $playList)
+    {
+        return $user->id === $playList->user_id || $playList->shareable;
+    }
 }
