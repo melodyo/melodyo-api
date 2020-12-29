@@ -25,6 +25,11 @@ Route::delete('/{playList}', [
     'as'   => 'delete',
 ]);
 
+Route::post('/{playList}/like', [
+    'uses' => 'PlayListLikeController',
+    'as'   => 'like',
+]);
+
 Route::group(['namespace' => 'Music'], function () {
     Route::post('/{playList}/musics/{music}', [
         'uses' => 'PlayListAttachMusicController',
