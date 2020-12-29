@@ -2,8 +2,17 @@
 
 namespace App\Http\Resources\PlayList;
 
+use App\Models\PlayList;
+use App\Http\Resources\User\UserIndexResource;
+use App\Http\Resources\Music\MusicIndexResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class PlayListShowResource
+ * @package App\Http\Resources\PlayList
+ *
+ * @mixin PlayList
+ */
 class PlayListShowResource extends JsonResource
 {
     /**
@@ -17,10 +26,12 @@ class PlayListShowResource extends JsonResource
         return [
             "id"         => $this->id,
             "name"       => $this->name,
-            "user_id"    => $this->user_id,
+            "image"      => $this->getImage(),
             "shareable"  => $this->shareable,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
+            "user"       => UserIndexResource::make($this->whenLoaded('user')),
+            "musics"     => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];
     }
 }

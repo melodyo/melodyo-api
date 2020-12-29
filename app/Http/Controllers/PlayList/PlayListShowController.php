@@ -27,7 +27,7 @@ class PlayListShowController extends Controller
     public function __invoke(PlayListShowRequest $request, int $playListId)
     {
         $playList = QueryBuilder::for($this->query)
-            ->allowedIncludes('musics')
+            ->allowedIncludes('musics', 'user')
             ->allowedSorts('name', 'created_at')
             ->findOrFail($playListId);
 
