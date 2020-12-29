@@ -51,6 +51,7 @@ class PlayListIndexController extends Controller
 
         $playLists = QueryBuilder::for($this->query)
             ->allowedSorts('name', 'created_at')
+            ->allowedIncludes('user', 'musics')
             ->paginate();
 
         return PlayListIndexResource::collection($playLists);

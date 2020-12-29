@@ -27,6 +27,11 @@ class PlayList extends Model implements HasMedia
     ];
 
     #---------------------------------##   <editor-fold desc="The RelationShips">   ##---------------------------------#
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function musics()
     {
         return $this->belongsToMany(Music::class);
