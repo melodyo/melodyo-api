@@ -15,7 +15,7 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::put('/{playList}', [
+Route::patch('/{playList}', [
     'uses' => 'PlayListUpdateController',
     'as'   => 'update',
 ]);

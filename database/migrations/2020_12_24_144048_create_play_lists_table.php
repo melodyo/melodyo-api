@@ -20,6 +20,8 @@ class CreatePlayListsTable extends Migration
             $table->boolean('shareable')->default(false);
             $table->timestamps();
 
+            $table->unique(['name', 'user_id']);
+
             $table->foreign('user_id')
                 ->references('id')
                 ->on('users')
