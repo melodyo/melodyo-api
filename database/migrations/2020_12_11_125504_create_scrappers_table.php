@@ -19,7 +19,6 @@ class CreateScrappersTable extends Migration
             $table->id();
             $table->morphs('scrapperable');
             $table->string('url');
-            $table->enum('source', ScrapperSourceEnum::values());
             $table->enum('status', ScrapperStatusEnum::values());
             $table->timestamps();
         });

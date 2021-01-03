@@ -27,7 +27,6 @@ class ScrapperStoreRequest extends FormRequest
     {
         return [
             'url'    => 'required|url',
-            'source' => 'required|in:' . ScrapperSourceEnum::implode(),
             'status' => 'required|in:' . ScrapperStatusEnum::implode(),
         ];
     }

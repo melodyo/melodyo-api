@@ -19,9 +19,10 @@ class ScrapperStoreController extends Controller
     public function __invoke(ScrapperStoreRequest $request, Album $album)
     {
         $scrap = $album->scrapper()->create($request->validated());
+
         return response()->json([
             'data'    => $scrap,
             'message' => Lang::get('messages.album.scrapped')
-        ]);
+        ], 201);
     }
 }
