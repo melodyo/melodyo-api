@@ -29,8 +29,10 @@ class AlbumIndexController extends Controller
     protected function handleQueryParam($request)
     {
         if ($request->has('name'))
-            $this->query->where('name_en', 'like', '%' . $request->get('name') . '%')
-                ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
+            $this->query->whereNested(function ($q) use ($request) {
+                $q->where('name_en', 'like', '%' . $request->get('name') . '%')
+                    ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
+            });
 
         if ($request->has('like'))
             $this->query->whereHas('likes', function ($search) {
@@ -54,7 +56,7 @@ class AlbumIndexController extends Controller
         $this->handleQueryParam($request);
         $albums = QueryBuilder::for($this->query)
             ->allowedIncludes('artists')
-            ->allowedSorts('name_en', 'name_fa', 'star', 'released_at')
+            ->allowedSorts('name_en', 'name_fa', 'released_at')
             ->defaultSort('-released_at')
             ->allowedFilters('id')
             ->paginate();
