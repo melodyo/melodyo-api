@@ -20,8 +20,6 @@ class CreateCommentsTable extends Migration
             $table->foreignId('parent_id')->nullable();
             $table->morphs('commentable');
             $table->string('body', 512);
-            $table->unsignedInteger('like')->default(0);
-            $table->unsignedInteger('dislike')->default(0);
             $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::NEW);
             $table->softDeletes();
             $table->timestamps();
