@@ -6,7 +6,7 @@ use App\Enums\Enum;
 
 final class PlayListGetEnum extends Enum
 {
-    const ME = 'me';
+    const PRIVATE = 'private';
     const LIKED = 'liked';
-    const SHAREABLE = 'shareable';
+    const PUBLIC = 'public';
 }

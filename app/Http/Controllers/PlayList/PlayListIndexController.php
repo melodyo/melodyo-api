@@ -26,13 +26,13 @@ class PlayListIndexController extends Controller
      */
     protected function handleQueryParam($request)
     {
-        if ($request->has('get') && $request->get === PlayListGetEnum::ME)
+        if ($request->has('get') && $request->get === PlayListGetEnum::PRIVATE)
             return $this->query->where('user_id', Auth::id());
         if ($request->has('get') && $request->get === PlayListGetEnum::LIKED)
             return $this->query->whereHas('likes', function ($search) {
                 return $search->where('user_id', Auth::id());
             });
-        if ($request->has('get') && $request->get === PlayListGetEnum::SHAREABLE)
+        if ($request->has('get') && $request->get === PlayListGetEnum::PUBLIC)
             return $this->query->where('shareable', true);
 
         return $this->query
