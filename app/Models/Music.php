@@ -37,7 +37,7 @@ class Music extends Model
     use SoftDeletes, HasImageUploads;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'track_number', 'size', 'path', 'duration'];
+    protected $fillable = ['title', 'number', 'size', 'path', 'duration'];
 
     public static $fileFields = [
         'path' => [

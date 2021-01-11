@@ -25,7 +25,7 @@ class MusicUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'        => [
+            'title'  => [
                 'sometimes',
                 'string',
                 Rule::unique('musics')->where(function ($query) {
@@ -34,17 +34,17 @@ class MusicUpdateRequest extends FormRequest
                         ->where('title', request()->title);
                 })
             ],
-            'track_number' => [
+            'number' => [
                 'sometimes',
                 'integer',
                 'min:1',
                 Rule::unique('musics')->where(function ($query) {
                     return $query->where('id', '!=', request()->music->id)
                         ->where('album_id', request()->music->album_id)
-                        ->where('track_number', request()->track_number);
+                        ->where('number', request()->number);
                 })
             ],
-            'path'         => 'sometimes|file|mimes:mpga|max:51200'
+            'path'   => 'sometimes|file|mimes:mpga|max:51200'
         ];
     }
 }

@@ -1,4 +1,4 @@
-INSERT INTO `musics` (`id`, `album_id`, `title`, `track_number`, `duration`, `path`, `active`, `deleted_at`, `created_at`, `updated_at`) VALUES
+INSERT INTO `musics` (`id`, `album_id`, `title`, `number`, `duration`, `path`, `active`, `deleted_at`, `created_at`, `updated_at`) VALUES
 (1, 1, 'Ali Jafari Pouyan 1 2019', 1, 19085522, '/ali-jafari-pouyan/1-6/music/ali-jafari-pouyan-1-6-2019.mp3', 1, NULL, NULL, NULL),
 (2, 2, 'An Der Schnen Blauen Donau', 1, 19235840, '/andre-rieu/my-music-my-world-the-very-best-of/music/01-an-der-schnen-blauen-donau.mp3', 1, NULL, NULL, NULL),
 (3, 2, 'Love Theme', 2, 9190209, '/andre-rieu/my-music-my-world-the-very-best-of/music/02-love-theme.mp3', 1, NULL, NULL, NULL),

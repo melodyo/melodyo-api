@@ -16,13 +16,13 @@ class MusicIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'id'           => $this->id,
-            'title'        => $this->title,
-            'track_number' => $this->track_number,
-            'duration'     => $this->duration,
-            'path'         => $this->fileUrl('path'),
-            'active'       => $this->active,
-            'sources'      => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
+            'id'       => $this->id,
+            'title'    => $this->title,
+            'number'   => $this->number,
+            'duration' => $this->duration,
+            'path'     => $this->fileUrl('path'),
+            'active'   => $this->active,
+            'sources'  => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
         ];
     }
 }

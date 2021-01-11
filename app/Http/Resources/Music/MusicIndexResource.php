@@ -24,13 +24,13 @@ class MusicIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"           => $this->id,
-            'title'        => $this->title,
-            'track_number' => $this->track_number,
-            'duration'     => $this->duration,
-            'is_favorite'  => $this->checkExistsLike(),
-            'album'        => AlbumIndexResource::make($this->whenLoaded('album')),
-            'sources'      => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
+            "id"          => $this->id,
+            'title'       => $this->title,
+            'number'      => $this->number,
+            'duration'    => $this->duration,
+            'is_favorite' => $this->checkExistsLike(),
+            'album'       => AlbumIndexResource::make($this->whenLoaded('album')),
+            'sources'     => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
         ];
     }
 }
