@@ -5,14 +5,14 @@ namespace App\Http\Controllers\User;
 use Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserUpdateRequest;
-use App\Http\Resources\User\UserIndexResource;
+use App\Http\Resources\User\UserShowResource;
 
 class UserUpdateController extends Controller
 {
     /**
      * Handle the incoming request.
      * @param UserUpdateRequest $request
-     * @return UserIndexResource
+     * @return UserShowResource
      */
     public function __invoke(UserUpdateRequest $request)
     {
@@ -22,6 +22,6 @@ class UserUpdateController extends Controller
             $user->info()->updateOrCreate(['key' => $key], ['value' => $item]);
         }
 
-        return UserIndexResource::make($user);
+        return UserShowResource::make($user);
     }
 }

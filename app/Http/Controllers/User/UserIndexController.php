@@ -5,7 +5,7 @@ namespace App\Http\Controllers\User;
 use Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserIndexRequest;
-use App\Http\Resources\User\UserIndexResource;
+use App\Http\Resources\User\UserShowResource;
 
 class UserIndexController extends Controller
 {
@@ -13,7 +13,7 @@ class UserIndexController extends Controller
      * Handle the incoming request.
      *
      * @param UserIndexRequest $request
-     * @return UserIndexResource
+     * @return UserShowResource
      */
     public function __invoke(UserIndexRequest $request)
     {
@@ -23,6 +23,6 @@ class UserIndexController extends Controller
             }])
             ->first();
 
-        return UserIndexResource::make($user);
+        return UserShowResource::make($user);
     }
 }
