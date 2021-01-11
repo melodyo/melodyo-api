@@ -32,7 +32,7 @@ class ArtistShowResource extends JsonResource
             'bio'          => $this->bio,
             'is_favorite'  => $this->checkExistsLike(),
             'albums'       => AlbumIndexResource::collection($this->whenLoaded('albums')),
-            'tracks_count' => 0,
+            'musics_count' => 0,
             'likes_count'  => $this->likes_count ?? 0,
             'albums_count' => $this->albums_count ?? 0
         ];
