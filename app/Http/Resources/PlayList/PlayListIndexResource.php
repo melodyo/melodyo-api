@@ -30,6 +30,7 @@ class PlayListIndexResource extends JsonResource
             "shareable"  => $this->shareable,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
+            "is_liked"   => $this->isLiked(),
             "user"       => UserIndexResource::make($this->whenLoaded('user')),
             "musics"     => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];

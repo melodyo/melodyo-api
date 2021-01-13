@@ -18,7 +18,7 @@ class PlayListIndexController extends Controller
 
     public function __construct()
     {
-        $this->query = PlayList::query();
+        $this->query = PlayList::query()->with('likes');
     }
 
     /**

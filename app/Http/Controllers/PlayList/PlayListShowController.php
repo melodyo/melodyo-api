@@ -10,14 +10,6 @@ use App\Http\Resources\PlayList\PlayListShowResource;
 
 class PlayListShowController extends Controller
 {
-    /** @var Builder $query */
-    private $query;
-
-    public function __construct()
-    {
-        $this->query = PlayList::query();
-    }
-
     /**
      * Handle the incoming request.
      * @param PlayListShowRequest $request
@@ -26,9 +18,8 @@ class PlayListShowController extends Controller
      */
     public function __invoke(PlayListShowRequest $request, int $playListId)
     {
-        $playList = QueryBuilder::for($this->query)
+        $playList = QueryBuilder::for(PlayList::class)
             ->allowedIncludes('musics', 'user')
-            ->allowedSorts('name', 'created_at')
             ->findOrFail($playListId);
 
         return PlayListShowResource::make($playList);

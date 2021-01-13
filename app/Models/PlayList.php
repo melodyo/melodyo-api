@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Auth;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use App\Services\MediaLibrary\MediaTrait;
@@ -41,5 +42,15 @@ class PlayList extends Model implements HasMedia
     {
         return $this->morphMany(Like::class, 'likeable');
     }
+    # </editor-fold>
+
+    #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
+    public function isLiked()
+    {
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
+    }
+
     # </editor-fold>
 }
