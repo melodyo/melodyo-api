@@ -53,6 +53,11 @@ class Tag extends Model implements HasMedia
     {
         return $this->morphMany(Report::class, 'reportable');
     }
+
+    public function likes()
+    {
+        return $this->morphMany(Like::class, 'likeable');
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#

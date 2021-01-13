@@ -24,7 +24,7 @@ class PlayListLikeController extends Controller
             : $playList->likes()->where('user_id', Auth::id())->delete();
 
         return response()->json([
-            'message' => Lang::get('messages.playList')[$request->like ? 'like' : 'dislike']
+            'message' => Lang::get('messages.playList.' . ($request->like ? 'like' : 'dislike'))
         ]);
     }
 }
