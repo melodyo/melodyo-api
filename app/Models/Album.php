@@ -4,11 +4,13 @@ namespace App\Models;
 
 use App;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
+use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
+use Illuminate\Database\Eloquent\Builder;
 use App\Services\MediaLibrary\MediaTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Album
@@ -38,9 +40,9 @@ use App\Services\MediaLibrary\MediaTrait;
  *
  * @method static Builder Active()
  */
-class Album extends Model implements HasMedia
+class Album extends Model implements HasMedia, Auditable
 {
-    use SoftDeletes, MediaTrait;
+    use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $guarded = ['id'];
     protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];

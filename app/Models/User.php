@@ -5,16 +5,18 @@ namespace App\Models;
 use Spatie\MediaLibrary\HasMedia;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
+use OwenIt\Auditing\Contracts\Auditable;
 use App\Services\MediaLibrary\MediaTrait;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
  * Class User
  * @package App\Models
  */
-class User extends Authenticatable implements JWTSubject, HasMedia
+class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
 {
-    use Notifiable, MediaTrait;
+    use Notifiable, MediaTrait, AuditableTrait;
 
     /**
      * The attributes that are mass assignable.
