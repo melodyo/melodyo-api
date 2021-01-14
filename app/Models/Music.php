@@ -5,8 +5,10 @@ namespace App\Models;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Music
@@ -32,9 +34,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Music extends Model
+class Music extends Model implements Auditable
 {
-    use SoftDeletes, HasImageUploads;
+    use SoftDeletes, HasImageUploads, AuditableTrait;
 
     protected $table = 'musics';
     protected $fillable = ['title', 'number', 'size', 'path', 'duration'];

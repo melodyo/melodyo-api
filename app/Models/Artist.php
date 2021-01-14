@@ -7,9 +7,11 @@ use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
 use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Artist
@@ -34,9 +36,9 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  *
  * @method static Builder Active()
  */
-class Artist extends Model implements HasMedia
+class Artist extends Model implements HasMedia, Auditable
 {
-    use SoftDeletes, MediaTrait;
+    use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $fillable = [
         'image',

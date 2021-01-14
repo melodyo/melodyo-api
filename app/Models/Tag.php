@@ -8,9 +8,11 @@ use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
 use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Tag
@@ -33,13 +35,13 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Tag extends Model implements HasMedia
+class Tag extends Model implements HasMedia, Auditable
 {
     protected $with = ['likes'];
 
     protected $guarded = ['id'];
 
-    use HasImageUploads, SoftDeletes, MediaTrait;
+    use HasImageUploads, SoftDeletes, MediaTrait, AuditableTrait;
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function musics()
