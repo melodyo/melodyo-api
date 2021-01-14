@@ -3,13 +3,14 @@
 namespace App\Models;
 
 use App;
-use App\Services\MediaLibrary\MediaTrait;
+use Auth;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
+use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Spatie\MediaLibrary\HasMedia;
 
 /**
  * Class Tag
@@ -34,6 +35,8 @@ use Spatie\MediaLibrary\HasMedia;
  */
 class Tag extends Model implements HasMedia
 {
+    protected $with = ['media', 'likes'];
+
     protected $guarded = ['id'];
 
     use HasImageUploads, SoftDeletes, MediaTrait;
@@ -69,6 +72,15 @@ class Tag extends Model implements HasMedia
     public function scopeNotActive(Builder $query)
     {
         return $query->where('tags.active', false);
+    }
+    # </editor-fold>
+
+    #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
+    public function isLiked()
+    {
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 
