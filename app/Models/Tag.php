@@ -35,7 +35,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Tag extends Model implements HasMedia
 {
-    protected $with = ['media', 'likes'];
+    protected $with = ['likes'];
 
     protected $guarded = ['id'];
 

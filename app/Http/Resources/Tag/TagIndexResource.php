@@ -25,7 +25,6 @@ class TagIndexResource extends JsonResource
         return [
             'id'          => $this->id,
             'category_id' => $this->category_id,
-            'image'       => $this->getImage(),
             'is_liked'    => $this->isLiked(),
             'name'        => $this->name,
         ];
