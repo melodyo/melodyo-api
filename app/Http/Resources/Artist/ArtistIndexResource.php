@@ -27,7 +27,7 @@ class ArtistIndexResource extends JsonResource
             "id"       => $this->id,
             "image"    => $this->getImage(),
             'name'     => $this->name,
-            'is_liked' => $this->checkExistsLike(),
+            'is_liked' => $this->isLiked(),
             'albums'   => AlbumIndexResource::collection($this->whenLoaded('albums'))
         ];
     }
