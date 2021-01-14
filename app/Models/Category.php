@@ -23,6 +23,8 @@ class Category extends Model implements HasMedia, Auditable
 {
     use SoftDeletes, MediaTrait, AuditableTrait;
 
+    protected $with = ['media'];
+
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany

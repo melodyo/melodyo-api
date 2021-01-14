@@ -21,4 +21,6 @@ class Slide extends Model implements HasMedia
     use MediaTrait;
 
     protected $guarded = ['id'];
+
+    protected $with = ['media'];
 }

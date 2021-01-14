@@ -19,7 +19,7 @@ class ArtistAlbumsController extends Controller
      */
     public function __invoke(ArtistAlbumsRequest $request, Artist $artist)
     {
-        $albums = QueryBuilder::for($artist->albums()->getQuery())
+        $albums = QueryBuilder::for($artist->albums()->with('likes'))
             ->allowedSorts('name_en', 'name_fa', 'star', 'released_at')
             ->defaultSort('-released_at')
             ->allowedFilters('id')

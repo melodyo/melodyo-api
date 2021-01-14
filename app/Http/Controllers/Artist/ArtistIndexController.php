@@ -21,7 +21,7 @@ class ArtistIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Artist::query();
+        $this->query = Artist::query()->with('likes');
     }
 
     /**

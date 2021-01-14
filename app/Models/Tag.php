@@ -37,8 +37,6 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  */
 class Tag extends Model implements HasMedia, Auditable
 {
-    protected $with = ['likes'];
-
     protected $guarded = ['id'];
 
     use HasImageUploads, SoftDeletes, MediaTrait, AuditableTrait;
@@ -78,7 +76,7 @@ class Tag extends Model implements HasMedia, Auditable
     # </editor-fold>
 
     #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
-    public function isLiked()
+    public function isLiked(): bool
     {
         return $this->likes->contains(function ($value) {
             return $value->user_id === Auth::id();

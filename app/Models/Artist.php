@@ -40,6 +40,8 @@ class Artist extends Model implements HasMedia, Auditable
 {
     use SoftDeletes, MediaTrait, AuditableTrait;
 
+    protected $with = ['media'];
+
     protected $fillable = [
         'image',
         'name_fa',
@@ -75,16 +77,11 @@ class Artist extends Model implements HasMedia, Auditable
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
-    /**
-     * @return bool
-     */
-    public function checkExistsLike()
+    public function isLiked(): bool
     {
-        return Like::where([
-            'user_id'       => auth()->id(),
-            'likeable_id'   => $this->id,
-            'likeable_type' => Artist::class,
-        ])->first() ? true : false;
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 

@@ -19,3 +19,10 @@ Route::post('/{album}/report', [
     'uses' => 'AlbumReportController',
     'as'   => 'report',
 ]);
+
+Route::group(['namespace' => 'Music', 'as' => 'musics.'], function () {
+    Route::get('/{album}/musics', [
+        'uses' => 'AlbumMusicController',
+        'as'   => 'index',
+    ]);
+});

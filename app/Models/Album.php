@@ -53,6 +53,8 @@ class Album extends Model implements HasMedia, Auditable
         'updated_at',
     ];
 
+    protected $with = ['media'];
+
     protected $withCount = ['musics'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
@@ -96,13 +98,11 @@ class Album extends Model implements HasMedia, Auditable
     /**
      * @return bool
      */
-    public function checkExistsLike()
+    public function isLiked(): bool
     {
-        return Like::where([
-            'user_id'       => auth()->id(),
-            'likeable_id'   => $this->id,
-            'likeable_type' => Album::class,
-        ])->first() ? true : false;
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 
