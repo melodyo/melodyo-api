@@ -20,7 +20,7 @@ class AlbumIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Album::query()->active();
+        $this->query = Album::query()->active()->with('likes');
     }
 
     /**
