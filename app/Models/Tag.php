@@ -3,13 +3,16 @@
 namespace App\Models;
 
 use App;
-use App\Services\MediaLibrary\MediaTrait;
+use Auth;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
+use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
+use Illuminate\Database\Eloquent\Builder;
+use App\Services\MediaLibrary\MediaTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Tag
@@ -32,11 +35,11 @@ use Spatie\MediaLibrary\HasMedia;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Tag extends Model implements HasMedia
+class Tag extends Model implements HasMedia, Auditable
 {
     protected $guarded = ['id'];
 
-    use HasImageUploads, SoftDeletes, MediaTrait;
+    use HasImageUploads, SoftDeletes, MediaTrait, AuditableTrait;
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function musics()
@@ -53,6 +56,11 @@ class Tag extends Model implements HasMedia
     {
         return $this->morphMany(Report::class, 'reportable');
     }
+
+    public function likes()
+    {
+        return $this->morphMany(Like::class, 'likeable');
+    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
@@ -64,6 +72,15 @@ class Tag extends Model implements HasMedia
     public function scopeNotActive(Builder $query)
     {
         return $query->where('tags.active', false);
+    }
+    # </editor-fold>
+
+    #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
+    public function isLiked(): bool
+    {
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 

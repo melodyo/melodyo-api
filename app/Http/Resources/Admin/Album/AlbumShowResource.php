@@ -30,7 +30,7 @@ class AlbumShowResource extends JsonResource
             'name_en'      => $this->name_en,
             'name_fa'      => $this->name_fa,
             'subtitle'     => $this->subtitle,
-            'tracks_count' => $this->musics_count,
+            'musics_count' => $this->musics_count,
             'star'         => $this->star,
             'active'       => $this->active,
             'description'  => $this->description,

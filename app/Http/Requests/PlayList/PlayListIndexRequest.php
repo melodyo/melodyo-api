@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\PlayList;
 
+use App\Enums\PlayList\PlayListGetEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PlayListIndexRequest extends FormRequest
@@ -24,7 +25,7 @@ class PlayListIndexRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'get' => 'sometimes|in:' . PlayListGetEnum::implode()
         ];
     }
 }

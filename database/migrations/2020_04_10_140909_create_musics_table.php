@@ -17,7 +17,7 @@ class CreateMusicsTable extends Migration
             $table->id();
             $table->foreignId('album_id');
             $table->string('title');
-            $table->tinyInteger('track_number');
+            $table->tinyInteger('number');
             $table->unsignedInteger('duration')->default(0);
             $table->string('path', 256);
             $table->boolean('active')->default(false);
@@ -25,7 +25,7 @@ class CreateMusicsTable extends Migration
             $table->timestamps();
 
             $table->unique(['album_id', 'title']);
-            $table->unique(['album_id', 'track_number']);
+            $table->unique(['album_id', 'number']);
 
             $table->foreign('album_id')
                 ->references('id')

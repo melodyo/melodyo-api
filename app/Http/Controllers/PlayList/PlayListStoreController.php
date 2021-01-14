@@ -20,6 +20,11 @@ class PlayListStoreController extends Controller
     {
         $playList = Auth::user()->playLists()->create($request->validated());
 
+        if ($request->has('image'))
+            $playList
+                ->addMediaFromRequest('image')
+                ->toMediaCollection('image');
+
         return response()->json([
             'data'    => PlayListShowResource::make($playList),
             'message' => Lang::get('messages.playList.created')

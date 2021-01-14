@@ -24,7 +24,7 @@ class AlbumLikeController extends Controller
             : $album->likes()->where('user_id', Auth::id())->delete();
 
         return response()->json([
-            'message' => Lang::get('messages.album')[$request->like ? 'like' : 'dislike']
+            'message' => Lang::get('messages.album.' . ($request->like ? 'like' : 'dislike'))
         ]);
     }
 }

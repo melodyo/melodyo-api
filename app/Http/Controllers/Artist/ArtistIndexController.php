@@ -13,10 +13,7 @@ use App\Http\Resources\Artist\ArtistIndexResource;
 class ArtistIndexController extends Controller
 {
     /** @var Builder $query */
-    protected $query;
-
-    /** @var int $paginate */
-    protected $paginate;
+    protected Builder $query;
 
     /**
      * ArtistIndexController constructor.
@@ -24,7 +21,7 @@ class ArtistIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Artist::query();
+        $this->query = Artist::query()->with('likes');
     }
 
     /**
@@ -33,8 +30,10 @@ class ArtistIndexController extends Controller
     protected function handleQueryParam(ArtistIndexRequest $request)
     {
         if ($request->has('name'))
-            $this->query->where('name_en', 'like', '%' . $request->get('name') . '%')
-                ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
+            $this->query->whereNested(function ($q) use ($request) {
+                $q->where('name_en', 'like', '%' . $request->get('name') . '%')
+                    ->orWhere('name_fa', 'like', '%' . $request->get('name') . '%');
+            });
 
         if ($request->has('like'))
             $this->query->whereHas('likes', function ($search) {

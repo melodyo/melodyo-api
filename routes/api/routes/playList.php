@@ -15,7 +15,7 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::put('/{playList}', [
+Route::patch('/{playList}', [
     'uses' => 'PlayListUpdateController',
     'as'   => 'update',
 ]);
@@ -23,6 +23,11 @@ Route::put('/{playList}', [
 Route::delete('/{playList}', [
     'uses' => 'PlayListDeleteController',
     'as'   => 'delete',
+]);
+
+Route::post('/{playList}/like', [
+    'uses' => 'PlayListLikeController',
+    'as'   => 'like',
 ]);
 
 Route::group(['namespace' => 'Music'], function () {

@@ -24,11 +24,11 @@ class ArtistIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "image"       => $this->getImage(),
-            'name'        => $this->name,
-            'is_favorite' => $this->checkExistsLike(),
-            'albums'      => AlbumIndexResource::collection($this->whenLoaded('albums'))
+            "id"       => $this->id,
+            "image"    => $this->getImage(),
+            'name'     => $this->name,
+            'is_liked' => $this->isLiked(),
+            'albums'   => AlbumIndexResource::collection($this->whenLoaded('albums'))
         ];
     }
 }

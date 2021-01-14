@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\PlayList;
 
+use Lang;
 use App\Models\PlayList;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PlayList\PlayListDeleteRequest;

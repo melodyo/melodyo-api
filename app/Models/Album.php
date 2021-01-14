@@ -4,11 +4,13 @@ namespace App\Models;
 
 use App;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\MediaLibrary\HasMedia;
+use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
+use Illuminate\Database\Eloquent\Builder;
 use App\Services\MediaLibrary\MediaTrait;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Album
@@ -38,9 +40,9 @@ use App\Services\MediaLibrary\MediaTrait;
  *
  * @method static Builder Active()
  */
-class Album extends Model implements HasMedia
+class Album extends Model implements HasMedia, Auditable
 {
-    use SoftDeletes, MediaTrait;
+    use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $guarded = ['id'];
     protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];
@@ -50,6 +52,8 @@ class Album extends Model implements HasMedia
         'created_at',
         'updated_at',
     ];
+
+    protected $with = ['media'];
 
     protected $withCount = ['musics'];
 
@@ -94,13 +98,11 @@ class Album extends Model implements HasMedia
     /**
      * @return bool
      */
-    public function checkExistsLike()
+    public function isLiked(): bool
     {
-        return Like::where([
-            'user_id'       => auth()->id(),
-            'likeable_id'   => $this->id,
-            'likeable_type' => Album::class,
-        ])->first() ? true : false;
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 

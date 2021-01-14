@@ -5,8 +5,10 @@ namespace App\Models;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
 use Illuminate\Database\Eloquent\Model;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 
 /**
  * Class Music
@@ -32,12 +34,12 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @method static Builder Active()
  * @method static Builder NotActive()
  */
-class Music extends Model
+class Music extends Model implements Auditable
 {
-    use SoftDeletes, HasImageUploads;
+    use SoftDeletes, HasImageUploads, AuditableTrait;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'track_number', 'size', 'path', 'duration'];
+    protected $fillable = ['title', 'number', 'size', 'path', 'duration'];
 
     public static $fileFields = [
         'path' => [
@@ -71,24 +73,17 @@ class Music extends Model
     {
         return $this->morphMany(Report::class, 'reportable');
     }
-
-//    public function playLists()
-//    {
-//        return $this->belongsToMany(PlayList::class);
-//    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
     /**
      * @return bool
      */
-    public function checkExistsLike()
+    public function isLiked(): bool
     {
-        return Like::where([
-            'user_id'       => auth()->id(),
-            'likeable_id'   => $this->id,
-            'likeable_type' => Music::class,
-        ])->first() ? true : false;
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
 
     /**

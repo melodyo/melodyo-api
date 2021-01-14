@@ -25,7 +25,7 @@ class MusicStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'        => [
+            'title'  => [
                 'required',
                 'string',
                 Rule::unique('musics')->where(function ($query) {
@@ -33,16 +33,16 @@ class MusicStoreRequest extends FormRequest
                         ->where('title', request()->title);
                 })
             ],
-            'track_number' => [
+            'number' => [
                 'required',
                 'integer',
                 'min:1',
                 Rule::unique('musics')->where(function ($query) {
                     return $query->where('album_id', request()->album->id)
-                        ->where('track_number', request()->track_number);
+                        ->where('number', request()->number);
                 })
             ],
-            'path'         => 'required|file'
+            'path'   => 'required|file'
         ];
     }
 }

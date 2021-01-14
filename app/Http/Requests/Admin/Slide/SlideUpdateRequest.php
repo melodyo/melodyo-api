@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\Slide;
 
+use App\Enums\Slide\SlideGroupEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SlideUpdateRequest extends FormRequest
@@ -27,6 +28,7 @@ class SlideUpdateRequest extends FormRequest
             'link'  => 'sometimes|url|max:128',
             'image' => 'sometimes|image|max:2048',
             'order' => 'sometimes|integer|min:1|unique:slides,order,' . request('slide')->id,
+            'group' => 'required|string|in:' . SlideGroupEnum::implode(),
         ];
     }
 }

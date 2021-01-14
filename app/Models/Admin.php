@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Tymon\JWTAuth\Contracts\JWTSubject;
+use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use OwenIt\Auditing\Auditable as AuditableTrait;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 /**
@@ -21,9 +23,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
  * @method static Builder Active()
  * @method static Builder InActive()
  */
-class Admin extends Authenticatable implements JWTSubject
+class Admin extends Authenticatable implements JWTSubject, Auditable
 {
-    use SoftDeletes;
+    use SoftDeletes, AuditableTrait;
 
     /**
      * {@inheritDoc}

@@ -24,7 +24,7 @@ class MusicLikeController extends Controller
             : $music->likes()->where('user_id', Auth::id())->delete();
 
         return response()->json([
-            'message' => Lang::get('messages.music')[$request->like ? 'like' : 'dislike']
+            'message' => Lang::get('messages.music.' . ($request->like ? 'like' : 'dislike'))
         ]);
     }
 }

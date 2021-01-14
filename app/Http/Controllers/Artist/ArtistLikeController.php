@@ -24,7 +24,7 @@ class ArtistLikeController extends Controller
             : $artist->likes()->where('user_id', Auth::id())->delete();
 
         return response()->json([
-            'message' => Lang::get('messages.artist')[$request->like ? 'like' : 'dislike']
+            'message' => Lang::get('messages.artist.' . ($request->like ? 'like' : 'dislike'))
         ]);
     }
 }

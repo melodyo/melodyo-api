@@ -2,12 +2,10 @@
 
 namespace App\Http\Controllers\User;
 
+use Auth;
+use Lang;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\User\UserImageRequest;
-use App\Http\Resources\User\UserIndexResource;
-use Auth;
-use Illuminate\Http\Request;
-use Lang;
 
 class UserImageController extends Controller
 {
