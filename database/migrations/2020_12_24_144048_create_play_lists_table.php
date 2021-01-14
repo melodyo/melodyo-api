@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+use App\Enums\PlayList\PlayListVisibilityEnum;
 
 class CreatePlayListsTable extends Migration
 {
@@ -17,7 +18,7 @@ class CreatePlayListsTable extends Migration
             $table->id();
             $table->foreignId('user_id');
             $table->string('name');
-            $table->boolean('shareable')->default(false);
+            $table->enum('visibility', PlayListVisibilityEnum::values())->default(PlayListVisibilityEnum::PRIVATE);
             $table->timestamps();
 
             $table->unique(['name', 'user_id']);

@@ -15,17 +15,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property integer $id
  * @property integer $user_id
  * @property string $name
- * @property boolean $shareable
+ * @property string $visibility
  */
 class PlayList extends Model implements HasMedia
 {
     use HasFactory, MediaTrait;
 
-    protected $fillable = ['name', 'shareable'];
-
-    protected $casts = [
-        'shareable' => 'boolean',
-    ];
+    protected $fillable = ['name', 'visibility'];
 
     #---------------------------------##   <editor-fold desc="The RelationShips">   ##---------------------------------#
     public function user()

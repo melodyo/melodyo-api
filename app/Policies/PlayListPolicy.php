@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\User;
 use App\Models\PlayList;
+use App\Enums\PlayList\PlayListVisibilityEnum;
 
 class PlayListPolicy
 {
@@ -16,7 +17,7 @@ class PlayListPolicy
      */
     public function show(User $user, PlayList $playList)
     {
-        return $user->id === $playList->user_id || $playList->shareable;
+        return $user->id === $playList->user_id || $playList->visibility === PlayListVisibilityEnum::PUBLIC;
     }
 
     /**
@@ -76,6 +77,6 @@ class PlayListPolicy
      */
     public function like(User $user, PlayList $playList)
     {
-        return $user->id === $playList->user_id || $playList->shareable;
+        return $user->id === $playList->user_id || $playList->visibility === PlayListVisibilityEnum::PUBLIC;
     }
 }

@@ -27,7 +27,7 @@ class PlayListIndexResource extends JsonResource
             "id"         => $this->id,
             "name"       => $this->name,
             "image"      => $this->getImage(),
-            "shareable"  => $this->shareable,
+            "visibility" => $this->visibility,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
             "is_liked"   => $this->isLiked(),

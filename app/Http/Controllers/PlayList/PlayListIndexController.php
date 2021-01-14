@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use Illuminate\Database\Query\Builder;
 use App\Enums\PlayList\PlayListGetEnum;
+use App\Enums\PlayList\PlayListVisibilityEnum;
 use App\Http\Requests\PlayList\PlayListIndexRequest;
 use App\Http\Resources\PlayList\PlayListIndexResource;
 
@@ -33,11 +34,11 @@ class PlayListIndexController extends Controller
                 return $search->where('user_id', Auth::id());
             });
         if ($request->has('get') && $request->get === PlayListGetEnum::PUBLIC)
-            return $this->query->where('shareable', true);
+            return $this->query->where('visibility', PlayListVisibilityEnum::PUBLIC);
 
         return $this->query
             ->where('user_id', Auth::id())
-            ->orWhere('shareable', true);
+            ->orWhere('visibility', PlayListVisibilityEnum::PUBLIC);
     }
 
     /**

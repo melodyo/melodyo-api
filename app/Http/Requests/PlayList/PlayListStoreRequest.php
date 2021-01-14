@@ -3,8 +3,9 @@
 namespace App\Http\Requests\PlayList;
 
 use Auth;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Foundation\Http\FormRequest;
+use App\Enums\PlayList\PlayListVisibilityEnum;
 
 class PlayListStoreRequest extends FormRequest
 {
@@ -26,7 +27,7 @@ class PlayListStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'name'        => [
+            'name'       => [
                 'required',
                 'string',
                 'max:128',
@@ -36,8 +37,8 @@ class PlayListStoreRequest extends FormRequest
                         ->where('name', request('name'));
                 })
             ],
-            'shareable' => 'sometimes|boolean',
-            'image'     => 'sometimes|image|max:2048',
+            'visibility' => 'sometimes|in:' . PlayListVisibilityEnum::implode(),
+            'image'      => 'sometimes|image|max:2048',
         ];
     }
 }
