@@ -73,24 +73,17 @@ class Music extends Model implements Auditable
     {
         return $this->morphMany(Report::class, 'reportable');
     }
-
-//    public function playLists()
-//    {
-//        return $this->belongsToMany(PlayList::class);
-//    }
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
     /**
      * @return bool
      */
-    public function checkExistsLike()
+    public function isLiked(): bool
     {
-        return Like::where([
-            'user_id'       => auth()->id(),
-            'likeable_id'   => $this->id,
-            'likeable_type' => Music::class,
-        ])->first() ? true : false;
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
 
     /**

@@ -28,7 +28,7 @@ class MusicShowResource extends JsonResource
             'title'    => $this->title,
             'number'   => $this->number,
             'duration' => $this->duration,
-            'is_liked' => $this->checkExistsLike(),
+            'is_liked' => $this->isLiked(),
             'album'    => AlbumShowResource::make($this->whenLoaded('album')),
             'sources'  => MusicSourceIndexResource::collection($this->whenLoaded('sources')),
         ];

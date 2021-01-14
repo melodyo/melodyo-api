@@ -21,6 +21,8 @@ class PlayList extends Model implements HasMedia
 {
     use HasFactory, MediaTrait;
 
+    protected $with = ['media'];
+
     protected $fillable = ['name', 'visibility'];
 
     #---------------------------------##   <editor-fold desc="The RelationShips">   ##---------------------------------#
@@ -41,12 +43,11 @@ class PlayList extends Model implements HasMedia
     # </editor-fold>
 
     #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
-    public function isLiked()
+    public function isLiked(): bool
     {
         return $this->likes->contains(function ($value) {
             return $value->user_id === Auth::id();
         });
     }
-
     # </editor-fold>
 }
