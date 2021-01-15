@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "807d3f2b1f03e935f97d6a9fb6b7a838",
+    "content-hash": "0b1d0497643ece9bd23d210387018652",
     "packages": [
         {
             "name": "alchemy/binary-driver",
@@ -130,30 +130,32 @@
         },
         {
             "name": "bepsvpt/blurhash",
-            "version": "0.0.3",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bepsvpt/blurhash.git",
-                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404"
+                "reference": "784db79219bfcad09588129bdd3f05248ed3f3de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bepsvpt/blurhash/zipball/ba2cfb8118570b38125393f8735d9ed1f0a0b404",
-                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404",
+                "url": "https://api.github.com/repos/bepsvpt/blurhash/zipball/784db79219bfcad09588129bdd3f05248ed3f3de",
+                "reference": "784db79219bfcad09588129bdd3f05248ed3f3de",
                 "shasum": ""
             },
             "require": {
                 "ext-gd": "*",
-                "illuminate/support": "~6.0|~7.0|~8.0",
+                "illuminate/support": "~6.0 || ~7.0 || ~8.0",
                 "intervention/image": "~2.5",
-                "php": "^7.2"
+                "php": "^7.2 || ^8.0"
             },
             "require-dev": {
                 "composer/semver": "~1.5",
-                "friendsofphp/php-cs-fixer": "~2.16",
-                "orchestra/testbench": "~4.8|~5.3|~6.0",
-                "phpstan/phpstan": "~0.12",
-                "phpunit/phpunit": "~8.5|~9.3"
+                "orchestra/testbench": "~4.8 || ~5.3 || ~6.0"
+            },
+            "suggest": {
+                "friendsofphp/php-cs-fixer": "Coding style fixer",
+                "phpstan/phpstan": "Static analysis tool",
+                "phpunit/phpunit": "PHP unit testing framework"
             },
             "type": "library",
             "extra": {
@@ -189,9 +191,9 @@
             ],
             "support": {
                 "issues": "https://github.com/bepsvpt/blurhash/issues",
-                "source": "https://github.com/bepsvpt/blurhash/tree/0.0.3"
+                "source": "https://github.com/bepsvpt/blurhash/tree/1.0.0"
             },
-            "time": "2020-09-16T04:01:48+00:00"
+            "time": "2020-12-12T03:27:17+00:00"
         },
         {
             "name": "brick/math",
