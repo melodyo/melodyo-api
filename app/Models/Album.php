@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use Auth;
 use Carbon\Carbon;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;

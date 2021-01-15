@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Spatie\MediaLibrary\HasMedia;
