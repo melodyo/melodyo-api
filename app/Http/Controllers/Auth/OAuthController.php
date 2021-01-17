@@ -52,7 +52,7 @@ class OAuthController extends Controller
      */
     private function findOrCreateUser($user, string $provider): User
     {
-        if ($authUser = User::where('provider_id', $user['id'])->where('provider', $provider)->first())
+        if ($authUser = User::where('email', $user['email'])->where('provider', $provider)->first())
             return $authUser;
 
         $userModel = User::create([
