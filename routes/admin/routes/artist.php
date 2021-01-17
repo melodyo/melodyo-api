@@ -15,7 +15,7 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::put('/{artist}', [
+Route::patch('/{artist}', [
     'uses' => 'ArtistUpdateController',
     'as'   => 'update',
 ]);
