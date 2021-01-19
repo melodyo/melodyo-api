@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "09f0818650a9bfd2c5dbeadc6b7ea6c1",
+    "content-hash": "910e1d2a1c9766aee8e4c6d9216df29c",
     "packages": [
         {
             "name": "alchemy/binary-driver",
@@ -130,30 +130,32 @@
         },
         {
             "name": "bepsvpt/blurhash",
-            "version": "0.0.3",
+            "version": "1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bepsvpt/blurhash.git",
-                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404"
+                "reference": "784db79219bfcad09588129bdd3f05248ed3f3de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bepsvpt/blurhash/zipball/ba2cfb8118570b38125393f8735d9ed1f0a0b404",
-                "reference": "ba2cfb8118570b38125393f8735d9ed1f0a0b404",
+                "url": "https://api.github.com/repos/bepsvpt/blurhash/zipball/784db79219bfcad09588129bdd3f05248ed3f3de",
+                "reference": "784db79219bfcad09588129bdd3f05248ed3f3de",
                 "shasum": ""
             },
             "require": {
                 "ext-gd": "*",
-                "illuminate/support": "~6.0|~7.0|~8.0",
+                "illuminate/support": "~6.0 || ~7.0 || ~8.0",
                 "intervention/image": "~2.5",
-                "php": "^7.2"
+                "php": "^7.2 || ^8.0"
             },
             "require-dev": {
                 "composer/semver": "~1.5",
-                "friendsofphp/php-cs-fixer": "~2.16",
-                "orchestra/testbench": "~4.8|~5.3|~6.0",
-                "phpstan/phpstan": "~0.12",
-                "phpunit/phpunit": "~8.5|~9.3"
+                "orchestra/testbench": "~4.8 || ~5.3 || ~6.0"
+            },
+            "suggest": {
+                "friendsofphp/php-cs-fixer": "Coding style fixer",
+                "phpstan/phpstan": "Static analysis tool",
+                "phpunit/phpunit": "PHP unit testing framework"
             },
             "type": "library",
             "extra": {
@@ -189,9 +191,9 @@
             ],
             "support": {
                 "issues": "https://github.com/bepsvpt/blurhash/issues",
-                "source": "https://github.com/bepsvpt/blurhash/tree/0.0.3"
+                "source": "https://github.com/bepsvpt/blurhash/tree/1.0.0"
             },
-            "time": "2020-09-16T04:01:48+00:00"
+            "time": "2020-12-12T03:27:17+00:00"
         },
         {
             "name": "brick/math",
@@ -1494,16 +1496,16 @@
         },
         {
             "name": "laravel/framework",
-            "version": "v8.22.1",
+            "version": "v8.23.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/framework.git",
-                "reference": "5c70991b96c5722afed541a996479b5112654c8b"
+                "reference": "a813df1b248ca305e5f5ce23ea981ed6c6905504"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/framework/zipball/5c70991b96c5722afed541a996479b5112654c8b",
-                "reference": "5c70991b96c5722afed541a996479b5112654c8b",
+                "url": "https://api.github.com/repos/laravel/framework/zipball/a813df1b248ca305e5f5ce23ea981ed6c6905504",
+                "reference": "a813df1b248ca305e5f5ce23ea981ed6c6905504",
                 "shasum": ""
             },
             "require": {
@@ -1657,7 +1659,7 @@
                 "issues": "https://github.com/laravel/framework/issues",
                 "source": "https://github.com/laravel/framework"
             },
-            "time": "2021-01-13T13:37:56+00:00"
+            "time": "2021-01-19T14:10:48+00:00"
         },
         {
             "name": "laravel/socialite",
@@ -3974,16 +3976,16 @@
         },
         {
             "name": "psy/psysh",
-            "version": "v0.10.5",
+            "version": "v0.10.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bobthecow/psysh.git",
-                "reference": "7c710551d4a2653afa259c544508dc18a9098956"
+                "reference": "6f990c19f91729de8b31e639d6e204ea59f19cf3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/7c710551d4a2653afa259c544508dc18a9098956",
-                "reference": "7c710551d4a2653afa259c544508dc18a9098956",
+                "url": "https://api.github.com/repos/bobthecow/psysh/zipball/6f990c19f91729de8b31e639d6e204ea59f19cf3",
+                "reference": "6f990c19f91729de8b31e639d6e204ea59f19cf3",
                 "shasum": ""
             },
             "require": {
@@ -4012,7 +4014,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-master": "0.10.x-dev"
+                    "dev-main": "0.10.x-dev"
                 }
             },
             "autoload": {
@@ -4044,9 +4046,9 @@
             ],
             "support": {
                 "issues": "https://github.com/bobthecow/psysh/issues",
-                "source": "https://github.com/bobthecow/psysh/tree/v0.10.5"
+                "source": "https://github.com/bobthecow/psysh/tree/v0.10.6"
             },
-            "time": "2020-12-04T02:51:30+00:00"
+            "time": "2021-01-18T15:53:43+00:00"
         },
         {
             "name": "qcod/laravel-imageup",
