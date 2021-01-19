@@ -5,7 +5,7 @@ Route::get('', [
     'as'   => 'index',
 ]);
 
-Route::put('', [
+Route::patch('', [
     'uses' => 'UserUpdateController',
     'as'   => 'update',
 ]);
