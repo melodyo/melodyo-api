@@ -10,7 +10,7 @@ Route::patch('', [
     'as'   => 'update',
 ]);
 
-Route::post('image', [
+Route::patch('image', [
     'uses' => 'UserImageController',
     'as'   => 'image',
 ]);

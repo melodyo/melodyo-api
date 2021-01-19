@@ -31,7 +31,7 @@ class PlayListUpdateRequest extends FormRequest
     {
         return [
             'name'       => [
-                'required',
+                'sometimes',
                 'string',
                 'max:128',
                 Rule::unique('play_lists')->where(function ($query) {
