@@ -54,4 +54,9 @@ Route::group(['middleware' => ['auth:api', 'throttle:60,1']], function () {
         ->as('playLists.')
         ->group(v1_route_path('playList'));
 
+    Route::namespace('Page')
+        ->prefix('pages')
+        ->as('pages.')
+        ->group(v1_route_path('page'));
+
 });
