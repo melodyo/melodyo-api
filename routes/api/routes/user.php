@@ -5,12 +5,12 @@ Route::get('', [
     'as'   => 'index',
 ]);
 
-Route::put('', [
+Route::patch('', [
     'uses' => 'UserUpdateController',
     'as'   => 'update',
 ]);
 
-Route::post('image', [
+Route::patch('image', [
     'uses' => 'UserImageController',
     'as'   => 'image',
 ]);

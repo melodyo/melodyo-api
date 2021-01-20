@@ -6,6 +6,6 @@ Route::post('register', 'RegisterController')->name('register')->middleware('gue
 
 Route::group(['middleware' => 'auth:api'], function () {
     Route::post('logout', 'LogoutController')->name('logout');
-    Route::put('change-password', 'ChangePasswordController')->name('change-password');
+    Route::patch('change-password', 'ChangePasswordController')->name('change-password');
 });
 

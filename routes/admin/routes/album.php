@@ -15,7 +15,7 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::put('/{album}', [
+Route::patch('/{album}', [
     'uses' => 'AlbumUpdateController',
     'as'   => 'update',
 ]);

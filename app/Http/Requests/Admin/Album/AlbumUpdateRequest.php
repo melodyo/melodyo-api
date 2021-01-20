@@ -24,16 +24,16 @@ class AlbumUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'name_en'      => 'required|max:191',
-            'name_fa'      => 'nullable|string|max:191',
-            'subtitle'     => 'required|max:191',
-            'star'         => 'required|numeric|min:1|max:5',
-            'active'       => 'boolean',
-            'description'  => 'nullable|string',
-            'released_at'  => 'nullable|date',
-            'tags_id'      => 'array',
+            'name_en'      => 'sometimes|max:191',
+            'name_fa'      => 'sometimes|string|max:191',
+            'subtitle'     => 'sometimes|max:191',
+            'star'         => 'sometimes|numeric|min:1|max:5',
+            'active'       => 'sometimes|boolean',
+            'description'  => 'sometimes|string',
+            'released_at'  => 'sometimes|date',
+            'tags_id'      => 'sometimes|array',
             'tags_id.*'    => 'integer|exists:tags,id',
-            'artists_id'   => 'array',
+            'artists_id'   => 'sometimes|array',
             'artists_id.*' => 'integer|exists:artists,id'
         ];
     }
