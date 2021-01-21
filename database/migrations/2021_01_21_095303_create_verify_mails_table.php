@@ -23,7 +23,7 @@ class CreateVerifyMailsTable extends Migration
             $table->timestamp('expired_at');
             $table->timestamps();
 
-            $table->unique(['email', 'code', 'type']);
+            $table->unique(['email', 'type']);
         });
     }
 
