@@ -21,7 +21,7 @@ class PasswordForgetController extends Controller
      */
     public function __invoke(PasswordForgetRequest $request)
     {
-        $forget = VerifyMail::query()->updateOrCreate([
+        $forget = VerifyMail::updateOrCreate([
             'email' => $request->email,
             'type'  => VerifyMailTypeEnum::RESET,
         ], [
