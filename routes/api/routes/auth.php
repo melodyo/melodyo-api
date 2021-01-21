@@ -1,8 +1,16 @@
 <?php
 
-Route::post('login', 'LoginController')->name('login')->middleware('guest');
-Route::post('oauth', 'OAuthController')->name('oauth')->middleware('guest');
-Route::post('register', 'RegisterController')->name('register')->middleware('guest');
+Route::group(['middleware' => 'guest'], function () {
+    Route::post('login', 'LoginController')->name('login');
+    Route::post('oauth', 'OAuthController')->name('oauth');
+    Route::post('register', 'RegisterController')->name('register');
+
+    Route::group(['prefix' => 'password', 'as' => 'password.', 'namespace' => 'Password'], function () {
+        Route::post('forget', 'PasswordForgetController')->name('forget');
+        Route::post('check', 'PasswordCheckController')->name('check');
+        Route::post('reset', 'PasswordResetController')->name('reset');
+    });
+});
 
 Route::group(['middleware' => 'auth:api'], function () {
     Route::post('logout', 'LogoutController')->name('logout');
