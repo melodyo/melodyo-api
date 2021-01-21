@@ -25,7 +25,7 @@ class PasswordCheckRequest extends FormRequest
     {
         return [
             'email' => 'required|email',
-            'code'  => 'required|numeric|size:5',
+            'code'  => 'required|digits:5',
         ];
     }
 }
