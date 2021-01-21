@@ -25,12 +25,12 @@ class PasswordForgetController extends Controller
             'email' => $request->email,
             'type'  => VerifyMailTypeEnum::RESET,
         ], [
-            'code'       => mt_rand(100000, 999999),
+            'code'       => mt_rand(10000, 99999),
             'hash'       => sha1($request->email . now()),
             'expired_at' => Carbon::now()->addMinutes(10),
         ]);
 
-        Mail::to($request->email)->queue(new PasswordForgetMail($forget->code));
+        Mail::to($request->email)->queue(new PasswordForgetMail($forget));
 
         return response()->json([
             'message' => Lang::get('messages.auth.password.reset'),
