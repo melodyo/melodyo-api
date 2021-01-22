@@ -28,7 +28,7 @@ class PlayListUpdateController extends Controller
                 ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => PlayListShowResource::make($playList),
+            'data'    => PlayListShowResource::make($playList->load('media')),
             'message' => Lang::get('messages.playList.updated')
         ], 200);
     }
