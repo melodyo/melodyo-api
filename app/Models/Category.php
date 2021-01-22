@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use App\Scopes\ActiveScope;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Contracts\Auditable;
@@ -25,7 +26,20 @@ class Category extends Model implements HasMedia, Auditable
 
     protected $with = ['media'];
 
-    #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
+    }
+
+    #----------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------#
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */

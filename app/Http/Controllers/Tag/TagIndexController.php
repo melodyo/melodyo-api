@@ -18,7 +18,7 @@ class TagIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Tag::query()->active();
+        $this->query = Tag::query();
     }
 
     /**

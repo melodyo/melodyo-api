@@ -19,7 +19,7 @@ class TagShowController extends Controller
      */
     public function __invoke(Request $request, int $tag)
     {
-        $tag = QueryBuilder::for(Tag::query()->active())
+        $tag = QueryBuilder::for(Tag::query())
             ->allowedIncludes('albums')
             ->findOrFail($tag);
 

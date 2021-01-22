@@ -19,7 +19,7 @@ class CategoryIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Category::query()->active();
+        $this->query = Category::query();
     }
 
     /**
