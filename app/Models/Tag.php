@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
@@ -40,6 +41,18 @@ class Tag extends Model implements HasMedia, Auditable
     protected $guarded = ['id'];
 
     use HasImageUploads, SoftDeletes, MediaTrait, AuditableTrait;
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
+    }
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function musics()

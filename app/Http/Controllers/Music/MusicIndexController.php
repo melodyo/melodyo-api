@@ -21,7 +21,7 @@ class MusicIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Music::query()->active();
+        $this->query = Music::query();
     }
 
     /**

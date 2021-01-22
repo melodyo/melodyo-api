@@ -5,6 +5,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::post('oauth', 'OAuthController')->name('oauth');
     Route::post('register', 'RegisterController')->name('register');
 
+    // TODO: update throttle
     Route::group(['prefix' => 'password', 'as' => 'password.', 'namespace' => 'Password'], function () {
         Route::post('forget', 'PasswordForgetController')->name('forget');
         Route::post('check', 'PasswordCheckController')->name('check');
@@ -16,4 +17,3 @@ Route::group(['middleware' => 'auth:api'], function () {
     Route::post('logout', 'LogoutController')->name('logout');
     Route::patch('change-password', 'ChangePasswordController')->name('change-password');
 });
-

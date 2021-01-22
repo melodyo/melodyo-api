@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
 use QCod\ImageUp\HasImageUploads;
@@ -48,6 +49,18 @@ class Music extends Model implements Auditable
             'path' => '/musics',
         ],
     ];
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
+    }
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function album()

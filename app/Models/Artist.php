@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
@@ -54,6 +55,8 @@ class Artist extends Model implements HasMedia, Auditable
     protected static function boot()
     {
         parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
 
         static::creating(function ($product) {
             $product->slug = $product->name_en;

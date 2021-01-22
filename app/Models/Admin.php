@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\ActiveScope;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,7 +40,20 @@ class Admin extends Authenticatable implements JWTSubject, Auditable
         'password',
     ];
 
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
+    }
+
     #-------------------------------------##   <editor-fold desc="JWT Methods">   ##----------------------------------------------------#
+
     /**
      * Get the identifier that will be stored in the subject claim of the JWT.
      *
