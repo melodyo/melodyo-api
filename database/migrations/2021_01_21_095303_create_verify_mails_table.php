@@ -18,7 +18,7 @@ class CreateVerifyMailsTable extends Migration
             $table->id();
             $table->string('email')->index();
             $table->unsignedInteger('code');
-            $table->string('hash')->unique();
+            $table->string('hash')->unique()->nullable();
             $table->enum('type', VerifyMailTypeEnum::values());
             $table->timestamp('expired_at');
             $table->timestamps();
