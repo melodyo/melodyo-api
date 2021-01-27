@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Auth;
 use Lang;
 use Mail;
 use Carbon\Carbon;
@@ -13,7 +12,6 @@ use App\Mail\VerifyAccountMail;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Enums\VerifyMail\VerifyMailTypeEnum;
-use App\Http\Resources\Auth\RegisterResource;
 
 class RegisterController extends Controller
 {
@@ -26,13 +24,11 @@ class RegisterController extends Controller
     public function __invoke(RegisterRequest $request)
     {
         $user = User::create($request->validated());
-        $token = Auth::guard('api')->login($user);
 
-        $this->sendVerificationEmail($request->email);
+        $this->sendVerificationEmail($user->email);
 
         return response()->json([
-            'data'    => RegisterResource::make($token),
-            'message' => Lang::get('messages.auth.login'),
+            'message' => Lang::get('messages.auth.register'),
         ]);
     }
 
