@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Http\Controllers\Auth\Register;
 
 use Lang;
 use Mail;
@@ -10,25 +10,25 @@ use App\Models\VerifyMail;
 use App\Scopes\ExpireScope;
 use App\Mail\VerifyAccountMail;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\RegisterRequest;
 use App\Enums\VerifyMail\VerifyMailTypeEnum;
+use App\Http\Requests\Auth\Register\RegisterStoreRequest;
 
-class RegisterController extends Controller
+class RegisterStoreController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param RegisterRequest $request
+     * @param RegisterStoreRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(RegisterRequest $request)
+    public function __invoke(RegisterStoreRequest $request)
     {
         $user = User::create($request->validated());
 
         $this->sendVerificationEmail($user->email);
 
         return response()->json([
-            'message' => Lang::get('messages.auth.register'),
+            'message' => Lang::get('messages.auth.register.store'),
         ]);
     }
 
@@ -37,14 +37,7 @@ class RegisterController extends Controller
      */
     private function sendVerificationEmail(string $email): void
     {
-        $verify = VerifyMail::withoutGlobalScope(ExpireScope::class)
-            ->updateOrCreate([
-                'email' => $email,
-                'type'  => VerifyMailTypeEnum::REGISTER,
-            ], [
-                'code'       => mt_rand(10000, 99999),
-                'expired_at' => Carbon::now()->addMinutes(10),
-            ]);
+        $verify = VerifyMail::verification($email, VerifyMailTypeEnum::REGISTER);
 
         Mail::to($email)->queue(new VerifyAccountMail($verify));
     }

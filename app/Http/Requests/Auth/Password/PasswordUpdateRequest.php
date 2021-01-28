@@ -1,10 +1,14 @@
 <?php
 
-namespace App\Http\Requests\Auth;
+namespace App\Http\Requests\Auth\Password;
 
+use App\Rules\CheckPassword;
 use Illuminate\Foundation\Http\FormRequest;
 
-class RegisterRequest extends FormRequest
+/**
+ * @property string password
+ */
+class PasswordUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,8 +28,8 @@ class RegisterRequest extends FormRequest
     public function rules()
     {
         return [
-            'email'    => 'required|email|unique:users',
-            'password' => 'required|min:8',
+            'password'     => 'required|min:8',
+            'old_password' => ['required', 'min:8', new CheckPassword]
         ];
     }
 }
