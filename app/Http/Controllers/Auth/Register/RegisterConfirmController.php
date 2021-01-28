@@ -1,23 +1,23 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Http\Controllers\Auth\Register;
 
 use Auth;
 use Lang;
 use App\Models\User;
 use App\Models\VerifyMail;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\ConfirmRequest;
 use App\Http\Resources\Auth\ConfirmResource;
+use App\Http\Requests\Auth\Register\RegisterConfirmRequest;
 
-class ConfirmController extends Controller
+class RegisterConfirmController extends Controller
 {
     /**
      * Handle the incoming request.
-     * @param ConfirmRequest $request
+     * @param RegisterConfirmRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(ConfirmRequest $request)
+    public function __invoke(RegisterConfirmRequest $request)
     {
         $verify = VerifyMail::where('email', $request->email)
             ->where('code', $request->code)

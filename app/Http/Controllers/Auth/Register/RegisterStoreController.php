@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Auth;
+namespace App\Http\Controllers\Auth\Register;
 
 use Lang;
 use Mail;
@@ -10,18 +10,18 @@ use App\Models\VerifyMail;
 use App\Scopes\ExpireScope;
 use App\Mail\VerifyAccountMail;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\RegisterRequest;
 use App\Enums\VerifyMail\VerifyMailTypeEnum;
+use App\Http\Requests\Auth\Register\RegisterStoreRequest;
 
-class RegisterController extends Controller
+class RegisterStoreController extends Controller
 {
     /**
      * Handle the incoming request.
      *
-     * @param RegisterRequest $request
+     * @param RegisterStoreRequest $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(RegisterRequest $request)
+    public function __invoke(RegisterStoreRequest $request)
     {
         $user = User::create($request->validated());
 
