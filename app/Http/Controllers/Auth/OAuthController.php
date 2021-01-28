@@ -34,7 +34,7 @@ class OAuthController extends Controller
 
             return response()->json([
                 'data'    => ConfirmResource::make($token),
-                'message' => Lang::get('messages.auth.login'),
+                'message' => Lang::get('messages.auth.oauth'),
             ]);
         } catch (RequestException $e) {
             return response()->json([
