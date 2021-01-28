@@ -16,5 +16,5 @@ Route::group(['middleware' => 'guest'], function () {
 
 Route::group(['middleware' => 'auth:api'], function () {
     Route::post('logout', 'LogoutController')->name('logout');
-    Route::patch('change-password', 'ChangePasswordController')->name('change-password');
+    Route::patch('password', 'Password\PasswordUpdateController')->name('password.update');
 });
