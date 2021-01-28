@@ -89,13 +89,6 @@ class Artist extends Model implements HasMedia, Auditable
     }
     # </editor-fold>
 
-    #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
-    public function scopeActive(Builder $query)
-    {
-        return $query->where('artists.active', true);
-    }
-    # </editor-fold>
-
     #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
     /**
      * @return string

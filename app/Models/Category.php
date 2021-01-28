@@ -7,7 +7,6 @@ use App\Scopes\ActiveScope;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Contracts\Auditable;
-use Illuminate\Database\Eloquent\Builder;
 use App\Services\MediaLibrary\MediaTrait;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Auditable as AuditableTrait;
@@ -46,17 +45,6 @@ class Category extends Model implements HasMedia, Auditable
     public function tags()
     {
         return $this->hasMany(Tag::class);
-    }
-    # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
-    /**
-     * @param Builder $query
-     * @return Builder
-     */
-    public function scopeActive(Builder $query)
-    {
-        return $query->where('categories.active', true);
     }
     # </editor-fold>
 

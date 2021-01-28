@@ -43,16 +43,4 @@ class Like extends Model
         return $this->morphTo();
     }
     # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="The Scope">   ##----------------------------------------------------#
-    public function scopeActive(Builder $query)
-    {
-        return $query->where('likes.active', true);
-    }
-
-    public function scopeNotActive(Builder $query)
-    {
-        return $query->where('likes.active', false);
-    }
-    # </editor-fold>
 }

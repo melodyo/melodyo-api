@@ -74,26 +74,4 @@ class Admin extends Authenticatable implements JWTSubject, Auditable
         return [];
     }
     # </editor-fold>
-
-    #-------------------------------------##   <editor-fold desc="Scopes">   ##----------------------------------------------------#
-    /**
-     * @param Builder $builder
-     *
-     * @return Builder
-     */
-    public function scopeActive(Builder $builder)
-    {
-        return $builder->where('admins.active', true);
-    }
-
-    /**
-     * @param Builder $builder
-     *
-     * @return Builder
-     */
-    public function scopeInActive(Builder $builder)
-    {
-        return $builder->where('admins.active', false);
-    }
-    # </editor-fold>
 }
