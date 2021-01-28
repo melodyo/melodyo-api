@@ -37,15 +37,7 @@ class RegisterStoreController extends Controller
      */
     private function sendVerificationEmail(string $email): void
     {
-        $verify = VerifyMail::withoutGlobalScope(ExpireScope::class)
-            ->updateOrCreate([
-                'email' => $email,
-                'type'  => VerifyMailTypeEnum::REGISTER,
-            ], [
-                'code'       => mt_rand(10000, 99999),
-                'hash'       => sha1($email . now()),
-                'expired_at' => Carbon::now()->addMinutes(10),
-            ]);
+        $verify = VerifyMail::verification($email, VerifyMailTypeEnum::REGISTER);
 
         Mail::to($email)->queue(new VerifyAccountMail($verify));
     }
