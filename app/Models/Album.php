@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App;
+use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
 use Spatie\MediaLibrary\HasMedia;
@@ -58,6 +59,18 @@ class Album extends Model implements HasMedia, Auditable
 
     protected $withCount = ['musics'];
 
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new ActiveScope);
+    }
+
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function artists()
     {
@@ -108,11 +121,6 @@ class Album extends Model implements HasMedia, Auditable
     # </editor-fold>
 
     #-------------------------------------##   <editor-fold desc="The Scoping">   ##----------------------------------------------------#
-    public function scopeActive(Builder $query)
-    {
-        return $query->where('albums.active', true);
-    }
-
     /**
      * @Scope filterBy In relation
      *
