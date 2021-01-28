@@ -28,7 +28,7 @@ class RegisterStoreController extends Controller
         $this->sendVerificationEmail($user->email);
 
         return response()->json([
-            'message' => Lang::get('messages.auth.register'),
+            'message' => Lang::get('messages.auth.register.store'),
         ]);
     }
 
@@ -43,6 +43,7 @@ class RegisterStoreController extends Controller
                 'type'  => VerifyMailTypeEnum::REGISTER,
             ], [
                 'code'       => mt_rand(10000, 99999),
+                'hash'       => sha1($email . now()),
                 'expired_at' => Carbon::now()->addMinutes(10),
             ]);
 

@@ -9,6 +9,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::group(['prefix' => 'register', 'as' => 'register.', 'namespace' => 'Register'], function () {
         Route::post('', 'RegisterStoreController')->name('register');
         Route::post('confirm', 'RegisterConfirmController')->name('confirm');
+        Route::post('password', 'RegisterPasswordController')->name('password');
     });
 
     // TODO: update throttle
