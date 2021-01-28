@@ -11,7 +11,7 @@ use Laravel\Socialite\Facades\Socialite;
 use App\Http\Requests\Auth\OAuthRequest;
 use App\Jobs\User\UserSaveOAuthImageJob;
 use GuzzleHttp\Exception\RequestException;
-use App\Http\Resources\Auth\RegisterResource;
+use App\Http\Resources\Auth\ConfirmResource;
 use Illuminate\Validation\ValidationException;
 
 class OAuthController extends Controller
@@ -33,8 +33,8 @@ class OAuthController extends Controller
             $token = Auth::guard('api')->login($user);
 
             return response()->json([
-                'data'    => RegisterResource::make($token),
-                'message' => Lang::get('messages.auth.login'),
+                'data'    => ConfirmResource::make($token),
+                'message' => Lang::get('messages.auth.oauth'),
             ]);
         } catch (RequestException $e) {
             return response()->json([

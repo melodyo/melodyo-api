@@ -4,7 +4,7 @@ namespace App\Http\Resources\Auth;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class RegisterResource extends JsonResource
+class ConfirmResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

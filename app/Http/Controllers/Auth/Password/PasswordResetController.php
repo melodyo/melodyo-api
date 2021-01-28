@@ -20,7 +20,9 @@ class PasswordResetController extends Controller
     {
         $verify = VerifyMail::where('hash', $request->hash)->firstOrFail();
         $user = User::where('email', $verify->email)->firstOrFail();
+
         $user->update(['password' => $request->password]);
+        $verify->delete();
 
         return response()->json([
             'message' => Lang::get('messages.auth.password.reset')

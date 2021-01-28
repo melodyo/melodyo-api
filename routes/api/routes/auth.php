@@ -3,6 +3,7 @@
 Route::group(['middleware' => 'guest'], function () {
     Route::post('login', 'LoginController')->name('login');
     Route::post('oauth', 'OAuthController')->name('oauth');
+    Route::post('confirm', 'ConfirmController')->name('confirm');
     Route::post('register', 'RegisterController')->name('register');
 
     // TODO: update throttle
