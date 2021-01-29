@@ -6,6 +6,7 @@ use Auth;
 use Lang;
 use App\Models\User;
 use App\Models\VerifyMail;
+use App\Scopes\VerifyScope;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Auth\ConfirmResource;
 use App\Http\Requests\Auth\Register\RegisterPasswordRequest;
@@ -21,7 +22,9 @@ class RegisterPasswordController extends Controller
     public function __invoke(RegisterPasswordRequest $request)
     {
         $verify = VerifyMail::where('hash', $request->hash)->firstOrFail();
-        $user = User::where('email', $verify->email)->firstOrFail();
+        $user = User::withoutGlobalScope(VerifyScope::class)
+            ->where('email', $verify->email)
+            ->firstOrFail();
 
         $user->update([
             'password' => $request->password,
