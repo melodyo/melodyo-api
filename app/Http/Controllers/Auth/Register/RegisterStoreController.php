@@ -3,14 +3,8 @@
 namespace App\Http\Controllers\Auth\Register;
 
 use Lang;
-use Mail;
-use Carbon\Carbon;
 use App\Models\User;
-use App\Models\VerifyMail;
-use App\Scopes\ExpireScope;
-use App\Mail\VerifyAccountMail;
 use App\Http\Controllers\Controller;
-use App\Enums\VerifyMail\VerifyMailTypeEnum;
 use App\Http\Requests\Auth\Register\RegisterStoreRequest;
 
 class RegisterStoreController extends Controller
@@ -23,22 +17,10 @@ class RegisterStoreController extends Controller
      */
     public function __invoke(RegisterStoreRequest $request)
     {
-        $user = User::create($request->validated());
-
-        $this->sendVerificationEmail($user->email);
+        User::create($request->validated());
 
         return response()->json([
             'message' => Lang::get('messages.auth.register.store'),
         ]);
-    }
-
-    /**
-     * @param string $email
-     */
-    private function sendVerificationEmail(string $email): void
-    {
-        $verify = VerifyMail::verification($email, VerifyMailTypeEnum::REGISTER);
-
-        Mail::to($email)->queue(new VerifyAccountMail($verify));
     }
 }
