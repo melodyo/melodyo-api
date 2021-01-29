@@ -2,8 +2,6 @@
 
 namespace App\Http\Requests\Auth\Register;
 
-use App\Models\User;
-use App\Scopes\VerifyScope;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterPasswordRequest extends FormRequest
@@ -15,10 +13,7 @@ class RegisterPasswordRequest extends FormRequest
      */
     public function authorize()
     {
-        $user = User::withoutGlobalScope(VerifyScope::class)
-            ->where('email', request('email'))
-            ->first();
-        return $user ? !$user->email_verified_at : false;
+        return true;
     }
 
     /**
