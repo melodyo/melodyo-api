@@ -49,7 +49,7 @@ class MusicIndexController extends Controller
         $this->handleQueryParam($request);
 
         $musics = QueryBuilder::for($this->query)
-            ->allowedIncludes('album.artists')
+            ->allowedIncludes('sources', 'album.artists')
             ->allowedFilters([
                 AllowedFilter::exact('id'),
             ])
