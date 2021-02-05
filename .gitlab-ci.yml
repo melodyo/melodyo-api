@@ -8,14 +8,28 @@ before_script:
 after_script:
   - yes | docker system prune
 
-deploy:
+deploy_development:
   stage: deploy
+  environment: development
   script:
-    - docker-compose up --build -d
+    - docker-compose -f docker-compose.dev.yml up --build -d
     - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose exec -T app php artisan key:generate
     - docker-compose exec -T app supervisord || true
   only:
     - develop
+  tags:
+    - melodyo
+
+deploy_production:
+  stage: deploy
+  environment: production
+  script:
+    - docker-compose -f docker-compose.yml up --build -d
+    - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
+    - docker-compose exec -T app php artisan key:generate
+    - docker-compose exec -T app supervisord || true
+  only:
+    - master
   tags:
     - melodyo
