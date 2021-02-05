@@ -38,7 +38,7 @@ class CustomPathGenerator implements PathGenerator
      */
     protected function getBasePath(Media $media): string
     {
-        $model = Str::slug(Str::plural(basename($media->model_type)));
+        $model = Str::slug(Str::plural(str_replace('App\\Models\\', '', $media->model_type)));
         return $model . '/' . $media->getKey();
     }
 }
