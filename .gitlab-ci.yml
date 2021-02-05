@@ -19,7 +19,7 @@ deploy_development:
   only:
     - develop
   tags:
-    - melodyo
+    - melodyo-dev
 
 deploy_production:
   stage: deploy
