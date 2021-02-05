@@ -15,10 +15,10 @@ services:
       - ./:/var/www
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
-      - melodyo-backend
+      - melodyo-dev-backend
   db:
     image: mariadb:10.5
-    container_name: melodyo-db
+    container_name: melodyo-dev-db
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
@@ -28,29 +28,29 @@ services:
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
     volumes:
-      - melodyo-db:/var/lib/mysql
+      - melodyo-dev-db:/var/lib/mysql
     networks:
-      - melodyo-backend
+      - melodyo-dev-backend
   nginx:
     image: nginx:stable-alpine
-    container_name: melodyo-api-nginx
+    container_name: melodyo-dev-api-nginx
     restart: unless-stopped
     volumes:
       - ./:/var/www
       - ./nginx:/etc/nginx/conf.d
     networks:
-      - melodyo-backend
+      - melodyo-dev-backend
   redis:
     image: redis:alpine
-    container_name: melodyo-redis
+    container_name: melodyo-dev-redis
     restart: unless-stopped
     volumes:
-      - melodyo-redis:/data
+      - melodyo-dev-redis:/data
     networks:
-      - melodyo-backend
+      - melodyo-dev-backend
   phpmyadmin:
     build: ./docker/phpmyadmin
-    container_name: melodyo-phpmyadmin
+    container_name: melodyo-dev-phpmyadmin
     environment:
       - PMA_HOST=db
       - PMA_USER=${DB_USERNAME}
@@ -63,13 +63,13 @@ services:
     depends_on:
       - db
     networks:
-      - melodyo-backend
+      - melodyo-dev-backend
 
 networks:
-  melodyo-backend:
-    name: melodyo-backend
+  melodyo-dev-backend:
+    name: melodyo-dev-backend
     driver: bridge
 
 volumes:
-  melodyo-db:
-  melodyo-redis:
+  melodyo-dev-db:
+  melodyo-dev-redis:
