@@ -1,7 +1,7 @@
 version: "3.7"
 
 services:
-  app:
+  app-dev:
     build:
       args:
         user: ${APP_USER}
@@ -16,7 +16,7 @@ services:
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-dev-backend
-  db:
+  db-dev:
     image: mariadb:10.5
     container_name: melodyo-dev-db
     restart: unless-stopped
@@ -31,7 +31,7 @@ services:
       - melodyo-dev-db:/var/lib/mysql
     networks:
       - melodyo-dev-backend
-  nginx:
+  nginx-dev:
     image: nginx:stable-alpine
     container_name: melodyo-dev-api-nginx
     restart: unless-stopped
@@ -40,7 +40,7 @@ services:
       - ./nginx:/etc/nginx/conf.d
     networks:
       - melodyo-dev-backend
-  redis:
+  redis-dev:
     image: redis:alpine
     container_name: melodyo-dev-redis
     restart: unless-stopped
@@ -48,7 +48,7 @@ services:
       - melodyo-dev-redis:/data
     networks:
       - melodyo-dev-backend
-  phpmyadmin:
+  phpmyadmin-dev:
     build: ./docker/phpmyadmin
     container_name: melodyo-dev-phpmyadmin
     environment:
