@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Scopes\VerifyScope;
 use Spatie\MediaLibrary\HasMedia;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Notifications\Notifiable;
@@ -38,6 +39,16 @@ class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
      * @var array
      */
     protected $casts = ['email_verified_at' => 'datetime'];
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        static::addGlobalScope(new VerifyScope);
+    }
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function likes()

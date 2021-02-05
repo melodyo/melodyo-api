@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
 use Auth;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Lang;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Controller;
 
 class LogoutController extends Controller
 {

@@ -76,18 +76,6 @@ class Tag extends Model implements HasMedia, Auditable
     }
     # </editor-fold>
 
-    #-------------------------------------##   <editor-fold desc="The Scopes">   ##----------------------------------------------------#
-    public function scopeActive(Builder $query)
-    {
-        return $query->where('tags.active', true);
-    }
-
-    public function scopeNotActive(Builder $query)
-    {
-        return $query->where('tags.active', false);
-    }
-    # </editor-fold>
-
     #------------------------------------##   <editor-fold desc="The methods">   ##------------------------------------#
     public function isLiked(): bool
     {
