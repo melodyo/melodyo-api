@@ -10,12 +10,12 @@ Route::get('/{music}', [
     'as'   => 'show',
 ]);
 
-Route::patch('/{music}', [
+Route::patch('/{any_music}', [
     'uses' => 'MusicUpdateController',
     'as'   => 'update',
 ]);
 
-Route::delete('/{music}', [
+Route::delete('/{any_music}', [
     'uses' => 'MusicDeleteController',
     'as'   => 'delete',
 ]);

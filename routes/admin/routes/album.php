@@ -15,31 +15,31 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::patch('/{album}', [
+Route::patch('/{any_album}', [
     'uses' => 'AlbumUpdateController',
     'as'   => 'update',
 ]);
 
-Route::post('/{album}/image', [
+Route::post('/{any_album}/image', [
     'uses' => 'AlbumImageController',
     'as'   => 'image',
 ]);
 
-Route::group(['prefix' => '/{album}/tags', 'as' => 'tags', 'namespace' => 'Tag'], function () {
+Route::group(['prefix' => '/{any_album}/tags', 'as' => 'tags', 'namespace' => 'Tag'], function () {
     Route::get('', 'TagIndexController')->name('index');
     Route::post('', 'TagStoreController')->name('store');
 });
 
-Route::group(['prefix' => '/{album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {
+Route::group(['prefix' => '/{any_album}/musics', 'as' => 'musics', 'namespace' => 'Music'], function () {
     Route::get('', 'MusicIndexController')->name('index');
     Route::post('', 'MusicStoreController')->name('store');
 });
 
-Route::group(['prefix' => '/{album}/artists', 'as' => 'artists', 'namespace' => 'Artist'], function () {
+Route::group(['prefix' => '/{any_album}/artists', 'as' => 'artists', 'namespace' => 'Artist'], function () {
     Route::get('', 'ArtistIndexController')->name('index');
     Route::post('', 'ArtistStoreController')->name('store');
 });
 
-Route::group(['prefix' => '/{album}/scrappers', 'as' => 'scrappers', 'namespace' => 'Scrapper'], function () {
+Route::group(['prefix' => '/{any_album}/scrappers', 'as' => 'scrappers', 'namespace' => 'Scrapper'], function () {
     Route::post('', 'ScrapperStoreController')->name('store');
 });
