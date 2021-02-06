@@ -13,9 +13,9 @@ deploy_development:
   environment: development
   script:
     - docker-compose -f docker-compose.dev.yml --project-name dev up --build -d
-    - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-    - docker-compose exec -T app php artisan key:generate
-    - docker-compose exec -T app supervisord || true
+    - docker-compose --project-name dev exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
+    - docker-compose --project-name dev exec -T app php artisan key:generate
+    - docker-compose --project-name dev exec -T app supervisord || true
   only:
     - develop
   tags:
