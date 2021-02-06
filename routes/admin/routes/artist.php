@@ -15,12 +15,12 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
-Route::patch('/{artist}', [
+Route::patch('/{any_artist}', [
     'uses' => 'ArtistUpdateController',
     'as'   => 'update',
 ]);
 
-Route::post('/{artist}/image', [
+Route::post('/{any_artist}/image', [
     'uses' => 'ArtistImageController',
     'as'   => 'image',
 ]);

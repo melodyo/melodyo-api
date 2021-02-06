@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Album;
+use App\Models\Artist;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
@@ -35,6 +36,9 @@ class RouteServiceProvider extends ServiceProvider
 
         Route::bind('any_album', function($id) {
             return Album::withoutGlobalScopes()->findOrFail($id);
+        });
+        Route::bind('any_artist', function($id) {
+            return Artist::withoutGlobalScopes()->findOrFail($id);
         });
     }
 
