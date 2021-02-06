@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Artist;
 
 use App\Models\Artist;
+use App\Scopes\ActiveScope;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,7 +21,7 @@ class ArtistShowController extends Controller
      */
     public function __construct()
     {
-        $this->query = Artist::query();
+        $this->query = Artist::query()->withoutGlobalScope(ActiveScope::class);
     }
 
     /**

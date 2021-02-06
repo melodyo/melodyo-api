@@ -18,6 +18,6 @@ class TagIndexController extends Controller
      */
     public function __invoke(Request $request, Album $album)
     {
-        return TagIndexResource::collection($album->tags);
+        return TagIndexResource::collection($album->tags()->withoutGlobalScopes()->get());
     }
 }

@@ -24,9 +24,9 @@ class AlbumUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'name_en'      => 'sometimes|max:191',
+            'name_en'      => 'sometimes|string|max:191',
             'name_fa'      => 'sometimes|string|max:191',
-            'subtitle'     => 'sometimes|max:191',
+            'subtitle'     => 'sometimes|string|max:191',
             'star'         => 'sometimes|numeric|min:1|max:5',
             'active'       => 'sometimes|boolean',
             'description'  => 'sometimes|string',

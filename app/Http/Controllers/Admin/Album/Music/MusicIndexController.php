@@ -19,7 +19,7 @@ class MusicIndexController extends Controller
      */
     public function __invoke(MusicIndexRequest $request, Album $album)
     {
-        $albums = QueryBuilder::for($album->musics()->getQuery())
+        $albums = QueryBuilder::for($album->musics()->getQuery()->withoutGlobalScopes())
             ->allowedSorts('id', 'title', 'number')
             ->allowedIncludes('sources')
             ->paginate();
