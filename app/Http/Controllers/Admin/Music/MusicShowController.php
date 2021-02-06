@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Music;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\Music\MusicShowResource;
 use App\Models\Music;
+use App\Scopes\ActiveScope;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\QueryBuilder;
 
@@ -19,7 +20,7 @@ class MusicShowController extends Controller
      */
     public function __invoke(Request $request, int $music)
     {
-        $music = QueryBuilder::for( Music::query())
+        $music = QueryBuilder::for( Music::query()->withoutGlobalScope(ActiveScope::class))
             ->allowedIncludes('album.artists')
             ->findOrFail($music);
 

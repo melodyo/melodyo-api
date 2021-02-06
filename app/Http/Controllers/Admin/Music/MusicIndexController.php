@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin\Music;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Admin\Music\MusicIndexResource;
 use App\Models\Music;
+use App\Scopes\ActiveScope;
 use Illuminate\Http\Request;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -19,7 +20,7 @@ class MusicIndexController extends Controller
      */
     public function __invoke(Request $request)
     {
-        $musics = QueryBuilder::for(Music::query())
+        $musics = QueryBuilder::for(Music::query()->withoutGlobalScope(ActiveScope::class))
             ->allowedIncludes('album.artists')
             ->allowedFilters([
                 AllowedFilter::exact('id'),
