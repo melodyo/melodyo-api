@@ -106,9 +106,8 @@ class Music extends Model implements Auditable
      */
     protected function pathUploadFilePath($file)
     {
-        $albumId = $this->album_id;
         $fileName = md5_file($file->getRealPath());
-        return "{$albumId}/{$fileName}.{$file->getClientOriginalExtension()}";
+        return "{$fileName}.{$file->getClientOriginalExtension()}";
     }
     # </editor-fold>
 
