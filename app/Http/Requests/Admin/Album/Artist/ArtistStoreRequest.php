@@ -24,8 +24,8 @@ class ArtistStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'artist'  => 'required_without:artists|string',
-            'artists' => 'required_without:artist|array',
+            'artists'   => 'required|array',
+            'artists.*' => 'required|string',
         ];
     }
 }

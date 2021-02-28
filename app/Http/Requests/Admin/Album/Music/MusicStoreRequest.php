@@ -29,7 +29,7 @@ class MusicStoreRequest extends FormRequest
                 'required',
                 'string',
                 Rule::unique('musics')->where(function ($query) {
-                    return $query->where('album_id', request()->album->id)
+                    return $query->where('album_id', request()->any_album->id)
                         ->where('title', request()->title);
                 })
             ],
@@ -38,7 +38,7 @@ class MusicStoreRequest extends FormRequest
                 'integer',
                 'min:1',
                 Rule::unique('musics')->where(function ($query) {
-                    return $query->where('album_id', request()->album->id)
+                    return $query->where('album_id', request()->any_album->id)
                         ->where('number', request()->number);
                 })
             ],
