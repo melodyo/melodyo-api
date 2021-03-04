@@ -79,8 +79,8 @@ class PrepareMusicJob implements ShouldQueue
         foreach ($bitrateList as $bitrate) {
             if ($base_bitrate <= $bitrate * 1000) continue;
 
-            $path = str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path);
-            $path = "{$this->music->album_id}/{$path}";
+            $filename = basename(str_replace('.mp3', "-{$bitrate}.mp3", $this->music->path));
+            $path = "/musics/{$this->music->album_id}/{$filename}";
 
             if (Storage::disk($this->externalDisk)->exists($path))
                 Storage::disk($this->externalDisk)->delete($path);
@@ -109,7 +109,8 @@ class PrepareMusicJob implements ShouldQueue
      */
     private function generateCurrentBitrate(int $bit_rate): void
     {
-        $path = "{$this->music->album_id}/{$this->music->path}";
+        $filename = basename($this->music->path);
+        $path = "/musics/{$this->music->album_id}/{$filename}";
         $size = Storage::disk($this->internalDisk)->getSize($this->music->path);
         Storage::disk($this->externalDisk)->put(
             $path,
