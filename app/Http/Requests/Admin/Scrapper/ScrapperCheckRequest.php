@@ -4,6 +4,9 @@ namespace App\Http\Requests\Admin\Scrapper;
 
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * @property string url
+ */
 class ScrapperCheckRequest extends FormRequest
 {
     /**
