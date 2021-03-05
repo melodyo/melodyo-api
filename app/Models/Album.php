@@ -3,10 +3,10 @@
 namespace App\Models;
 
 use App;
-use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
 use Spatie\MediaLibrary\HasMedia;
+use App\Scopes\Album\StatusScope;
 use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,11 +24,10 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property string $name_en
  * @property string $name_fa
  * @property string $subtitle
- * @property string $type
+ * @property string $status
  * @property integer $star
  * @property string $length
  * @property string $description
- * @property boolean $status
  * @property Carbon $released_at
  * @property Carbon $deleted_at
  * @property Carbon $created_at
@@ -47,7 +46,7 @@ class Album extends Model implements HasMedia, Auditable
     use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $guarded = ['id'];
-    protected $fillable = ['name_en', 'name_fa', 'released_at', 'star', 'subtitle', 'description'];
+    protected $fillable = ['name_en', 'name_fa', 'released_at', 'status', 'star', 'subtitle', 'description'];
 
     protected $dates = [
         'released_at',
@@ -68,7 +67,7 @@ class Album extends Model implements HasMedia, Auditable
     {
         parent::boot();
 
-        static::addGlobalScope(new ActiveScope);
+        static::addGlobalScope(new StatusScope);
     }
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
