@@ -134,6 +134,7 @@ class PrepareMusicJob implements ShouldQueue
 
     private function activeMusic()
     {
-        $this->music->update(['active' => true]);
+        $this->music->active = true;
+        $this->music->save();
     }
 }
