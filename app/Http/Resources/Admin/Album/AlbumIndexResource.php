@@ -32,7 +32,7 @@ class AlbumIndexResource extends JsonResource
             'name_fa'      => $this->name_fa,
             'musics_count' => $this->musics_count,
             'star'         => $this->star,
-            'active'       => $this->active,
+            'status'       => $this->status,
         ];
     }
 
