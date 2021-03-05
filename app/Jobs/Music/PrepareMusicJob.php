@@ -51,6 +51,7 @@ class PrepareMusicJob implements ShouldQueue
         $file = FFMpeg::fromDisk($this->internalDisk)->open($this->music->path);
         $this->getMusicInfo($file);
         $this->generateOtherBitrate($file);
+        $this->deleteSourceMusic();
     }
 
     /**
@@ -123,5 +124,10 @@ class PrepareMusicJob implements ShouldQueue
             'bitrate' => $bit_rate / 1000,
             'format'  => MusicSourceFormatEnum::MP3,
         ]);
+    }
+
+    private function deleteSourceMusic(): void
+    {
+        Storage::disk($this->internalDisk)->delete($this->music->path);
     }
 }
