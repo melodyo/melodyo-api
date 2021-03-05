@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin\Album;
 
 use App\Models\Album;
-use App\Scopes\ActiveScope;
+use App\Scopes\Album\StatusScope;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,7 +21,7 @@ class AlbumIndexController extends Controller
      */
     public function __construct()
     {
-        $this->query = Album::query()->withoutGlobalScope(ActiveScope::class);
+        $this->query = Album::query()->withoutGlobalScope(StatusScope::class);
     }
 
     /**

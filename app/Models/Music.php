@@ -24,7 +24,7 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property integer $track_number
  * @property integer $length
  * @property integer $size
- * @property boolean $status
+ * @property bool active
  * @property Carbon $deleted_at
  * @property Carbon $created_at
  * @property Carbon $updated_at

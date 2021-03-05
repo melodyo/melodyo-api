@@ -32,7 +32,7 @@ class AlbumShowResource extends JsonResource
             'subtitle'     => $this->subtitle,
             'musics_count' => $this->musics_count,
             'star'         => $this->star,
-            'active'       => $this->active,
+            'status'       => $this->status,
             'description'  => $this->description,
             'released_at'  => $this->released_at ? $this->released_at->format('Y-m-d') : null,
             "tags_id"      => $this->tags->pluck('id'),
