@@ -52,6 +52,7 @@ class PrepareMusicJob implements ShouldQueue
         $this->getMusicInfo($file);
         $this->generateOtherBitrate($file);
         $this->deleteSourceMusic();
+        $this->activeMusic();
     }
 
     /**
@@ -129,5 +130,10 @@ class PrepareMusicJob implements ShouldQueue
     private function deleteSourceMusic(): void
     {
         Storage::disk($this->internalDisk)->delete($this->music->path);
+    }
+
+    private function activeMusic()
+    {
+        $this->music->update(['active' => true]);
     }
 }
