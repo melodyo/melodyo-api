@@ -39,7 +39,8 @@ class RemoveUnscrappedAlbumJob implements ShouldQueue
             ->get();
 
         foreach ($albums as $album) {
-            Storage::disk('musics')->deleteDir("musics/{$album->id}");
+            if (Storage::disk('musics')->exists("musics/{$album->id}"))
+                Storage::disk('musics')->deleteDir("musics/{$album->id}");
             $album->forceDelete();
         }
     }

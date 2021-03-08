@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     libxml2-dev \
     zip \
+    cron \
     unzip \
     supervisor
 
@@ -20,13 +21,17 @@ RUN apt-get install -y libmagickwand-dev --no-install-recommends
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath
 
-# Install FFMPEG:
+###########################################################################
+# FFMpeg:
+###########################################################################
 ARG INSTALL_FFMPEG=true
 RUN if [ ${INSTALL_FFMPEG} = true ]; then \
     apt-get install -y ffmpeg \
 ;fi
 
-#Install ImageMagick:
+###########################################################################
+# ImageMagick:
+###########################################################################
 ARG INSTALL_IMAGEMAGICK=true
 RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
   apt-get install -y imagemagick-dev imagemagick; \
@@ -49,7 +54,9 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 # Copy Uplaod configs
 COPY docker/php/upload.ini /usr/local/etc/php/conf.d/upload.ini
 
-# Copy Supervisord configs
+###########################################################################
+# SUPERVISOR:
+###########################################################################
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 
 # Create system user to run Composer and Artisan Commands
@@ -59,5 +66,15 @@ RUN mkdir -p /home/$user/.composer && \
 
 # Set working directory
 WORKDIR /var/www
+
+###########################################################################
+# Crontab
+###########################################################################
+
+USER root
+
+COPY ./docker/crontab /etc/cron.d
+
+RUN chmod -R 644 /etc/cron.d
 
 USER $user
