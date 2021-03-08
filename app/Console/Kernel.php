@@ -26,8 +26,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->job(new CheckGeneratedAlbumJob)->dailyAt('03:00');
-        $schedule->job(new RemoveUnscrappedAlbumJob)->dailyAt('03:00');
+        $schedule->job(new CheckGeneratedAlbumJob)->hourly();
+        $schedule->job(new RemoveUnscrappedAlbumJob)->daily();
     }
 
     /**
