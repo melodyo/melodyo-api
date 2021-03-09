@@ -76,5 +76,6 @@ USER root
 COPY ./docker/crontab /etc/cron.d
 
 RUN chmod -R 644 /etc/cron.d
+RUN crontab /etc/cron.d/*
 
 USER $user
