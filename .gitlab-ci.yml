@@ -16,6 +16,7 @@ deploy_development:
     - docker-compose --project-name dev exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose --project-name dev exec -T app php artisan key:generate
     - docker-compose --project-name dev exec -T app supervisord || true
+    - docker-compose --project-name dev exec -uroot -T app service cron restart
   only:
     - develop
   tags:
