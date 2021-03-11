@@ -73,8 +73,8 @@ WORKDIR /var/www
 
 USER root
 
-ADD docker/crontab/laravel /etc/cron.d/cron
-RUN chmod 0644 /etc/cron.d/cron
+COPY docker/crontab /etc/cron.d
+RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 
 USER $user
