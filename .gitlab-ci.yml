@@ -20,6 +20,7 @@ deploy_development:
   only:
     - develop
   tags:
+    - docker
     - gitlab-org-docker
 
 deploy_production:
