@@ -2,8 +2,16 @@
 
 namespace App\Http\Resources\Music\Source;
 
+use Storage;
+use App\Models\MusicSource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class MusicSourceIndexResource
+ * @package App\Http\Resources\Music\Source
+ *
+ * @mixin MusicSource
+ */
 class MusicSourceIndexResource extends JsonResource
 {
     /**
@@ -15,10 +23,10 @@ class MusicSourceIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'bitrate'    => $this->bitrate,
-            'size'       => $this->size,
-            'format'     => $this->format,
-            'path'       => env('STORAGE_URL') . $this->path,
+            'bitrate' => $this->bitrate,
+            'size'    => $this->size,
+            'format'  => $this->format,
+            'path'    => Storage::disk('musics')->url($this->path),
         ];
     }
 }

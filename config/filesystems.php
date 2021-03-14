@@ -76,7 +76,7 @@ return [
             'port'     => env('FTP_PORT', 21),
             'passive'  => env('FTP_PASSIVE', true),
             'root'     => env('MUSICS_DISK_ROOT'),
-            'url'      => env('STORAGE_URL') . '/musics',
+            'url'      => env('STORAGE_URL'),
         ],
 
         'versions' => [
