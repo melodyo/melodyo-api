@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Version;
 
 use Lang;
+use Storage;
 use App\Models\Version;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Version\VersionStoreRequest;
@@ -19,6 +20,8 @@ class VersionStoreController extends Controller
     public function __invoke(VersionStoreRequest $request)
     {
         $version = Version::create($request->validated());
+
+        Storage::disk('versions')->putFileAs('./', $request->file, "melodyo-{$request->name}.apk");
 
         return response()->json([
             'data'    => VersionShowResource::make($version),

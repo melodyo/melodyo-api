@@ -7,6 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 /**
  * Class MusicSource
  * @package App\Models
+ *
+ * @property integer size
+ * @property string format
+ * @property integer bitrate
+ * @property string path
  */
 class MusicSource extends Model
 {
