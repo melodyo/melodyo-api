@@ -20,7 +20,7 @@ deploy_development:
   only:
     - develop
   tags:
-    - melodyo-dev
+    - gitlab-org-docker
 
 deploy_production:
   stage: deploy
