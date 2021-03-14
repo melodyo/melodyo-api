@@ -5,6 +5,15 @@ namespace App\Http\Requests\Admin\Version;
 use App\Enums\Version\VersionTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
+/**
+ * Class VersionStoreRequest
+ * @package App\Http\Requests\Admin\Version
+ *
+ * @property string name
+ * @property string code
+ * @property string type
+ * @property mixed file
+ */
 class VersionStoreRequest extends FormRequest
 {
     /**
@@ -28,6 +37,7 @@ class VersionStoreRequest extends FormRequest
             'name' => 'required|regex:/^\d+\.\d+\.\d+$/|unique:versions,name',
             'code' => 'required|integer|unique:versions,code',
             'type' => 'required|in:' . VersionTypeEnum::implode(),
+            'file' => 'required|file',
         ];
     }
 }
