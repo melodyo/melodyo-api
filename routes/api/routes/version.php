@@ -9,5 +9,5 @@ Route::post('', [
 
 Route::get('last', [
     'uses' => 'VersionLastController',
-    'as'   => 'index',
+    'as'   => 'last',
 ]);
