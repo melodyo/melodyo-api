@@ -21,7 +21,6 @@ deploy_development:
     - develop
   tags:
     - docker
-    - gitlab-org-docker
 
 deploy_production:
   stage: deploy
