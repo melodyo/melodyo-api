@@ -5,9 +5,6 @@ before_script:
   - echo "Build .env file"
   - echo '#START' > .env && sed -e 's/#.*$//' -e '/^$/d' .env.example | while read p; do echo $(cut -d'=' -f1 <<<"$p")=\'$( printenv $(cut -d'=' -f1 <<< "$p") )\' >> .env; done
 
-after_script:
-  - yes | docker system prune
-
 deploy_development:
   stage: deploy
   environment: development
