@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Admin\Artist;
 
+use Lang;
 use App\Models\Artist;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Lang;
 use App\Http\Requests\Admin\Artist\ArtistImageRequest;
 
 class ArtistImageController extends Controller
@@ -24,7 +24,7 @@ class ArtistImageController extends Controller
             ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => $artist->imageUrl('image'),
+            'data'    => $artist->getImage(),
             'message' => Lang::get('messages.artist.photo')
         ], 200);
     }
