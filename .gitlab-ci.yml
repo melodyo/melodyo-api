@@ -29,6 +29,8 @@ deploy_development:
   tags:
     - melodyo-dev
 
+
+
 deploy_production:
   stage: deploy
   environment: production

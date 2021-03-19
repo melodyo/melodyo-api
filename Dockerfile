@@ -1,5 +1,8 @@
 FROM php:7.4-fpm
 
+# Set working directory
+WORKDIR /var/www
+
 # Arguments defined in docker-compose.yml
 ARG user
 ARG uid
@@ -14,6 +17,9 @@ RUN apt-get update && apt-get install -y \
     zip \
     cron \
     unzip \
+    ffmpeg \
+    imagemagick \
+    imagemagick-dev \
     supervisor
 
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
@@ -22,19 +28,10 @@ RUN apt-get install -y libmagickwand-dev --no-install-recommends
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath
 
 ###########################################################################
-# FFMpeg:
-###########################################################################
-ARG INSTALL_FFMPEG=true
-RUN if [ ${INSTALL_FFMPEG} = true ]; then \
-    apt-get install -y ffmpeg \
-;fi
-
-###########################################################################
 # ImageMagick:
 ###########################################################################
 ARG INSTALL_IMAGEMAGICK=true
 RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
-  apt-get install -y imagemagick-dev imagemagick; \
   pecl install imagick; \
   docker-php-ext-enable imagick \
 ;fi
@@ -64,9 +61,7 @@ RUN useradd -G www-data,root -u $uid -d /home/$user $user
 RUN mkdir -p /home/$user/.composer && \
     chown -R $user:$user /home/$user
 
-# Set working directory
-WORKDIR /var/www
-RUN chown -R $user:$user -R /var/www
+RUN chown -R $user:$user /var/www
 
 ###########################################################################
 # Crontab
