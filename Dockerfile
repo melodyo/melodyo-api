@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y \
     cron \
     unzip \
     ffmpeg \
+    mariadb-client \
     supervisor
 
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
