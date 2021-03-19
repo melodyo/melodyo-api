@@ -99,7 +99,7 @@ return [
             'ssl'      => env('FTP_BACKUP_SSL', true),
             'port'     => env('FTP_BACKUP_PORT', 21),
             'passive'  => env('FTP_BACKUP_PASSIVE', true),
-            'root'     => env('FTP_BACKUP_ROOT'),
+            'root'     => env('FTP_BACKUP_ROOT', '/'),
         ],
 
     ],
