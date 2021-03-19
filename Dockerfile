@@ -1,8 +1,5 @@
 FROM php:7.4-fpm
 
-# Set working directory
-WORKDIR /var/www
-
 # Arguments defined in docker-compose.yml
 ARG user
 ARG uid
@@ -18,17 +15,25 @@ RUN apt-get update && apt-get install -y \
     cron \
     unzip \
     ffmpeg \
-    imagemagick-dev \
-    imagemagick \
     supervisor
 
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
 
 # Install PHP extensions
 RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
+
+###########################################################################
+# ImageMagick:
+###########################################################################
+ARG INSTALL_IMAGEMAGICK=true
+RUN if [ ${INSTALL_IMAGEMAGICK} = true ]; then \
+  apt-get install -y imagemagick-dev imagemagick; \
+  pecl install imagick; \
+  docker-php-ext-enable imagick \
+;fi
+
+# Install the PHP gd library
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg
-RUN pecl install imagick
-RUN docker-php-ext-enable imagick
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -50,6 +55,8 @@ RUN useradd -G www-data,root -u $uid -d /home/$user $user
 RUN mkdir -p /home/$user/.composer && \
     chown -R $user:$user /home/$user
 
+# Set working directory
+WORKDIR /var/www
 RUN chown -R $user:$user /var/www
 
 ###########################################################################
