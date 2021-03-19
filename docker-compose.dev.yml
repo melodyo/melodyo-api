@@ -13,7 +13,6 @@ services:
     working_dir: /var/www
     volumes:
       - ./:/var/www
-      - melodyo-dev-storage:/var/www/storage
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-dev-backend
@@ -74,4 +73,3 @@ networks:
 volumes:
   melodyo-dev-db:
   melodyo-dev-redis:
-  melodyo-dev-storage:
