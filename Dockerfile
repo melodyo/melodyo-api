@@ -18,8 +18,8 @@ RUN apt-get update && apt-get install -y \
     cron \
     unzip \
     ffmpeg \
-    imagemagick \
     imagemagick-dev \
+    imagemagick \
     supervisor
 
 RUN apt-get install -y libmagickwand-dev --no-install-recommends
