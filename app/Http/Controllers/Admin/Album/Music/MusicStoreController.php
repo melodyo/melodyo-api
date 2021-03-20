@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Album\Music;
 
 use Lang;
+use Storage;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
 use App\Jobs\Music\GenerateMusicSourcesJob;
@@ -22,15 +23,7 @@ class MusicStoreController extends Controller
     {
         $music = $album->musics()->create($request->validated());
 
-        $fileName = md5_file($request->file('file')->getRealPath());
-        $baseName = $fileName . '.' . $request->file('file')->getClientOriginalExtension();
-        $path = Storage::disk('local')->putFileAs(
-            "musics/{$album->id}",
-            $request->file('file'),
-            $baseName
-        );
-
-        logger($path);
+        $path = $this->storeMusicFile($request, $album);
 
         GenerateMusicSourcesJob::dispatch($music, $path);
 
@@ -38,5 +31,22 @@ class MusicStoreController extends Controller
             'data'    => MusicShowResource::make($music),
             'message' => Lang::get('messages.music.created')
         ]);
+    }
+
+    /**
+     * @param MusicStoreRequest $request
+     * @param Album $album
+     * @return bool|string
+     */
+    private function storeMusicFile(MusicStoreRequest $request, Album $album)
+    {
+        $fileName = md5_file($request->file('file')->getRealPath());
+        $baseName = "{$fileName}.{$request->file('file')->getClientOriginalExtension()}";
+
+        return Storage::disk('local')->putFileAs(
+            "musics/{$album->id}",
+            $request->file('file'),
+            $baseName
+        );
     }
 }
