@@ -42,7 +42,7 @@ class MusicStoreRequest extends FormRequest
                         ->where('number', request()->number);
                 })
             ],
-            'path'   => 'required|file'
+            'file'   => 'required|file'
         ];
     }
 }

@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Jobs\Music;
+
+use Storage;
+use App\Models\Music;
+use Illuminate\Bus\Queueable;
+use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
+
+class CheckMusicSourceAreGeneratedJob implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Create a new job instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+        $musics = Music::query()->withoutGlobalScopes()->where('active', 0)->with('sources')->get();
+
+        foreach ($musics as $music) {
+            foreach ($music->sources as $source) {
+                if (!Storage::disk('local')->exists($source->path)) continue 2;
+                $size = Storage::disk('local')->size($source->path);
+                $source->update(['size' => $size]);
+            }
+            $music->update(['active' => 1]);
+        }
+    }
+}
