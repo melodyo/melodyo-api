@@ -41,14 +41,7 @@ class Music extends Model implements Auditable
     use SoftDeletes, HasImageUploads, AuditableTrait;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'number', 'size', 'path', 'duration'];
-
-    public static $fileFields = [
-        'path' => [
-            'disk' => 'public',
-            'path' => '/musics',
-        ],
-    ];
+    protected $fillable = ['title', 'number', 'size', 'duration'];
 
     /**
      * The "booted" method of the model.
