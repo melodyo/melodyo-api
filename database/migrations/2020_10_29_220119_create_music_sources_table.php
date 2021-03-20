@@ -18,7 +18,7 @@ class CreateMusicSourcesTable extends Migration
             $table->id();
             $table->foreignId('music_id');
             $table->unsignedInteger('bitrate');
-            $table->unsignedInteger('size');
+            $table->unsignedInteger('size')->default(0);
             $table->enum('format', MusicSourceFormatEnum::values());
             $table->string('path')->nullable();
             $table->timestamps();
