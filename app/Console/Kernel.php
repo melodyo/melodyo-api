@@ -28,6 +28,8 @@ class Kernel extends ConsoleKernel
     {
         $schedule->job(new CheckGeneratedAlbumJob)->hourly();
         $schedule->job(new RemoveUnscrappedAlbumJob)->daily();
+        $schedule->command('backup:run')->everyThreeHours();
+        $schedule->command('backup:clean')->daily()->at('03:00');
     }
 
     /**

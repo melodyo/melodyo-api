@@ -1,15 +1,25 @@
 stages:
+  - build
   - deploy
 
 before_script:
   - echo "Build .env file"
   - echo '#START' > .env && sed -e 's/#.*$//' -e '/^$/d' .env.example | while read p; do echo $(cut -d'=' -f1 <<<"$p")=\'$( printenv $(cut -d'=' -f1 <<< "$p") )\' >> .env; done
 
+build_development:
+  stage: build
+  environment: development
+  script:
+    - docker-compose -f docker-compose.dev.yml --project-name dev build
+  only:
+    - develop
+  tags:
+    - melodyo-dev
 deploy_development:
   stage: deploy
   environment: development
   script:
-    - docker-compose -f docker-compose.dev.yml --project-name dev up --build -d
+    - docker-compose -f docker-compose.dev.yml --project-name dev up -d
     - docker-compose --project-name dev exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
     - docker-compose --project-name dev exec -T app php artisan key:generate
     - docker-compose --project-name dev exec -T app supervisord || true
@@ -18,6 +28,8 @@ deploy_development:
     - develop
   tags:
     - melodyo-dev
+
+
 
 deploy_production:
   stage: deploy
