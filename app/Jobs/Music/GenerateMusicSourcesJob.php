@@ -2,20 +2,22 @@
 
 namespace App\Jobs\Music;
 
-use App\Enums\MusicSource\MusicSourceFormatEnum;
-use File;
-use Illuminate\Http\UploadedFile;
 use Storage;
 use App\Models\Music;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Foundation\Bus\Dispatchable;
-use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use ProtoneMedia\LaravelFFMpeg\MediaOpener;
 use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
+use App\Enums\MusicSource\MusicSourceFormatEnum;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 
+/**
+ * Class GenerateMusicSourcesJob
+ * @package App\Jobs\Music
+ */
 class GenerateMusicSourcesJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -24,42 +26,48 @@ class GenerateMusicSourcesJob implements ShouldQueue
      * @var Music
      */
     private Music $music;
-    private UploadedFile $musicFile;
+    private string $musicPath;
 
     /**
      * Create a new job instance.
      *
      * @param Music $music
-     * @param $musicFile
+     * @param string $musicPath
      */
-    public function __construct(Music $music, UploadedFile $musicFile)
+    public function __construct(Music $music, string $musicPath)
     {
         $this->music = $music;
-        $this->musicFile = $musicFile;
+        $this->musicPath = $musicPath;
     }
 
     /**
      * Execute the job.
      *
      * @return void
+     * @throws \League\Flysystem\FileNotFoundException
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
      */
     public function handle()
     {
         $path = $this->saveMusic();
-        $file = FFMpeg::fromFilesystem($this->musicFile);
-        $this->getMusicInfo(getMusicInfo);
+        $file = FFMpeg::fromDisk('local')->open($this->musicPath);
+        $this->getMusicInfo($file);
         $this->generateOtherBitrate($file);
     }
 
+    /**
+     * @return bool|false|string
+     * @throws \Illuminate\Contracts\Filesystem\FileNotFoundException
+     */
     private function saveMusic()
     {
         $fileName = md5_file($this->musicFile->getRealPath()) . $this->musicFile->getClientOriginalExtension();
-        return Storage::disk('musics')->put("musics/{$this->music->album_id}/{$fileName}", $this->musicFile);
+        $path = "musics/{$this->music->album_id}/{$fileName}";
+        return Storage::disk('local')->put($path, Storage::disk('local')->get($this->musicPath));
     }
 
     /**
      * @param MediaOpener $file
-     * @throws \League\Flysystem\FileNotFoundException
      */
     private function getMusicInfo(MediaOpener $file): void
     {

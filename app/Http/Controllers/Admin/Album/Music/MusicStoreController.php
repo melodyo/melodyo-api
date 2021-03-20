@@ -22,7 +22,17 @@ class MusicStoreController extends Controller
     {
         $music = $album->musics()->create($request->validated());
 
-        GenerateMusicSourcesJob::dispatch($music, $request->file('path'));
+        $fileName = md5_file($request->file('file')->getRealPath());
+        $baseName = $fileName . '.' . $request->file('file')->getClientOriginalExtension();
+        $path = Storage::disk('local')->putFileAs(
+            "musics/{$album->id}",
+            $request->file('file'),
+            $baseName
+        );
+
+        logger($path);
+
+        GenerateMusicSourcesJob::dispatch($music, $path);
 
         return response()->json([
             'data'    => MusicShowResource::make($music),
