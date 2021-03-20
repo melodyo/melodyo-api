@@ -20,8 +20,7 @@ deploy_development:
   environment: development
   script:
     - docker-compose -f docker-compose.dev.yml --project-name dev up -d
-    - docker-compose --project-name dev exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-    - docker-compose --project-name dev exec -T app php artisan key:generate
+    - docker-compose --project-name dev exec -T app composer deploy
     - docker-compose --project-name dev exec -T app supervisord || true
     - docker-compose --project-name dev exec -uroot -T app service cron restart
   only:
@@ -31,13 +30,21 @@ deploy_development:
 
 
 
+build_development:
+  stage: build
+  environment: production
+  script:
+    - docker-compose -f docker-compose.yml build
+  only:
+    - master
+  tags:
+    - melodyo
 deploy_production:
   stage: deploy
   environment: production
   script:
-    - docker-compose -f docker-compose.yml up --build -d
-    - docker-compose exec -T app composer install --prefer-dist --no-ansi --no-interaction --no-progress --no-scripts
-    - docker-compose exec -T app php artisan key:generate
+    - docker-compose -f docker-compose.yml up -d
+    - docker-compose exec -T app composer deploy
     - docker-compose exec -T app supervisord || true
     - docker-compose exec -uroot -T app service cron restart
   only:
