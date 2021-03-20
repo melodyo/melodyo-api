@@ -30,7 +30,7 @@ deploy_development:
 
 
 
-build_development:
+build_production:
   stage: build
   environment: production
   script:
