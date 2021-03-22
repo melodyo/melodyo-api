@@ -36,7 +36,7 @@ class GenerateMusicSourcesJob implements ShouldQueue
         $this->music = $music;
         $this->musicPath = $musicPath;
         $this->internalDisk = 'local';
-        $this->externalDisk = 'local';
+        $this->externalDisk = 'musics';
     }
 
     /**
