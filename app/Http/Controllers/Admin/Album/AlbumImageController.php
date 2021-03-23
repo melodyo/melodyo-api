@@ -15,7 +15,8 @@ class AlbumImageController extends Controller
      * @param AlbumImageRequest $request
      * @param Album $album
      * @return \Illuminate\Http\JsonResponse
-     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig
      */
     public function __invoke(AlbumImageRequest $request, Album $album)
     {
