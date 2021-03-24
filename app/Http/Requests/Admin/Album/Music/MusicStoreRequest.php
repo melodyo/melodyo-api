@@ -28,6 +28,7 @@ class MusicStoreRequest extends FormRequest
             'title'  => [
                 'required',
                 'string',
+                'max:255',
                 Rule::unique('musics')->where(function ($query) {
                     return $query->where('album_id', request()->any_album->id)
                         ->where('title', request()->title);
@@ -37,6 +38,7 @@ class MusicStoreRequest extends FormRequest
                 'required',
                 'integer',
                 'min:1',
+                'max:255',
                 Rule::unique('musics')->where(function ($query) {
                     return $query->where('album_id', request()->any_album->id)
                         ->where('number', request()->number);
