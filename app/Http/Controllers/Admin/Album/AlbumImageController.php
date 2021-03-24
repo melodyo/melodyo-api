@@ -20,9 +20,12 @@ class AlbumImageController extends Controller
      */
     public function __invoke(AlbumImageRequest $request, Album $album)
     {
-        $album
-            ->addMediaFromRequest('image')
-            ->toMediaCollection('image');
+        try {
+            $album
+                ->addMediaFromRequest('image')
+                ->toMediaCollection('image');
+        } catch (\RuntimeException $e) {
+        }
 
         return response()->json([
             'data'    => $album->getFirstMediaUrl('image'),

@@ -16,15 +16,21 @@ class SlideUpdateController extends Controller
      * @param SlideUpdateRequest $request
      * @param Slide $slide
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig
      */
     public function __invoke(SlideUpdateRequest $request, Slide $slide)
     {
         $slide->update($request->validated());
 
-        if ($request->has('image'))
-            $slide
-                ->addMediaFromRequest('image')
-                ->toMediaCollection('image');
+        if ($request->has('image')) {
+            try {
+                $slide
+                    ->addMediaFromRequest('image')
+                    ->toMediaCollection('image');
+            } catch (\RuntimeException $e) {
+            }
+        }
 
         return response()->json([
             'data'    => SlideShowResource::make($slide),
