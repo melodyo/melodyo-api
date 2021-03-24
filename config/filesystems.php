@@ -92,8 +92,12 @@ return [
         ],
 
         'backup' => [
-            'driver' => 'local',
-            'root'   => storage_path('app/backup'),
+            'driver' => 's3',
+            'key' => env('BACKUP_ACCESS_KEY_ID'),
+            'secret' => env('BACKUP_SECRET_ACCESS_KEY'),
+            'region' => env('BACKUP_DEFAULT_REGION'),
+            'bucket' => env('BACKUP_BUCKET'),
+            'endpoint' => env('BACKUP_ENDPOINT'),
         ],
 
     ],
