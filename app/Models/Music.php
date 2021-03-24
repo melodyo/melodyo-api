@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
-use QCod\ImageUp\HasImageUploads;
+use App\Scopes\ActiveScope;
 use Illuminate\Database\Eloquent\Model;
 use OwenIt\Auditing\Contracts\Auditable;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,8 +20,8 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property integer $album_id
  * @property string $title
  * @property string $path
- * @property integer $track_number
- * @property integer $length
+ * @property integer $number
+ * @property integer $duration
  * @property integer $size
  * @property bool active
  * @property Carbon $deleted_at
@@ -38,17 +37,10 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  */
 class Music extends Model implements Auditable
 {
-    use SoftDeletes, HasImageUploads, AuditableTrait;
+    use SoftDeletes, AuditableTrait;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'number', 'size', 'path', 'duration'];
-
-    public static $fileFields = [
-        'path' => [
-            'disk' => 'public',
-            'path' => '/musics',
-        ],
-    ];
+    protected $fillable = ['title', 'number', 'size', 'duration'];
 
     /**
      * The "booted" method of the model.
@@ -98,16 +90,6 @@ class Music extends Model implements Auditable
         return $this->likes->contains(function ($value) {
             return $value->user_id === Auth::id();
         });
-    }
-
-    /**
-     * @param $file
-     * @return string
-     */
-    protected function pathUploadFilePath($file)
-    {
-        $fileName = md5_file($file->getRealPath());
-        return "{$fileName}.{$file->getClientOriginalExtension()}";
     }
     # </editor-fold>
 

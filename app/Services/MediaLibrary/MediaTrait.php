@@ -21,8 +21,6 @@ trait MediaTrait
 
     public function registerMediaCollections(): void
     {
-        $this
-            ->addMediaCollection('image')
-            ->singleFile();
+        $this->addMediaCollection('image');
     }
 }

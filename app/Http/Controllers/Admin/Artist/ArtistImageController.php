@@ -15,7 +15,8 @@ class ArtistImageController extends Controller
      * @param ArtistImageRequest $request
      * @param Artist $artist
      * @return \Illuminate\Http\JsonResponse
-     * @throws \QCod\ImageUp\Exceptions\InvalidUploadFieldException
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig
      */
     public function __invoke(ArtistImageRequest $request, Artist $artist)
     {

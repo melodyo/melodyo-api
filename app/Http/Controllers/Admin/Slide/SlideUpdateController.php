@@ -16,6 +16,8 @@ class SlideUpdateController extends Controller
      * @param SlideUpdateRequest $request
      * @param Slide $slide
      * @return \Illuminate\Http\JsonResponse
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileDoesNotExist
+     * @throws \Spatie\MediaLibrary\MediaCollections\Exceptions\FileIsTooBig
      */
     public function __invoke(SlideUpdateRequest $request, Slide $slide)
     {

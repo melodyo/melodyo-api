@@ -17,6 +17,7 @@ class GenerateBlurHashListener
      */
     public function handle($event)
     {
+        if (!Storage::disk($event->media->disk)->exists($event->media->getPath())) return;
         $image = Storage::disk($event->media->disk)->get($event->media->getPath());
         $blurhash = BlurHash::encode($image);
         $event->media->update(['blurhash' => $blurhash]);

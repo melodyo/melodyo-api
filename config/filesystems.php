@@ -92,14 +92,12 @@ return [
         ],
 
         'backup' => [
-            'driver'   => 'ftp',
-            'host'     => env('FTP_BACKUP_HOST'),
-            'username' => env('FTP_BACKUP_USERNAME'),
-            'password' => env('FTP_BACKUP_PASSWORD'),
-            'ssl'      => env('FTP_BACKUP_SSL', true),
-            'port'     => env('FTP_BACKUP_PORT', 21),
-            'passive'  => env('FTP_BACKUP_PASSIVE', true),
-            'root'     => env('FTP_BACKUP_ROOT', '/'),
+            'driver' => 's3',
+            'key' => env('BACKUP_ACCESS_KEY_ID'),
+            'secret' => env('BACKUP_SECRET_ACCESS_KEY'),
+            'region' => env('BACKUP_DEFAULT_REGION'),
+            'bucket' => env('BACKUP_BUCKET'),
+            'endpoint' => env('BACKUP_ENDPOINT'),
         ],
 
     ],

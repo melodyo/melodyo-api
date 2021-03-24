@@ -2,8 +2,15 @@
 
 namespace App\Http\Resources\Admin\Music;
 
+use App\Models\Music;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Class MusicIndexResource
+ * @package App\Http\Resources\Admin\Music
+ *
+ * @mixin Music
+ */
 class MusicIndexResource extends JsonResource
 {
     /**
@@ -16,7 +23,6 @@ class MusicIndexResource extends JsonResource
     {
         return [
             "id"       => $this->id,
-            'path'     => $this->fileUrl('path'),
             'title'    => $this->title,
             'number'   => $this->number,
             'duration' => $this->duration,

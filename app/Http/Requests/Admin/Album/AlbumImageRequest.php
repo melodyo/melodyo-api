@@ -24,7 +24,7 @@ class AlbumImageRequest extends FormRequest
     public function rules()
     {
         return [
-            'image' => 'required|image|max:1024'
+            'image' => 'required|image|max:2048'
         ];
     }
 }
