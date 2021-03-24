@@ -20,12 +20,9 @@ class ArtistImageController extends Controller
      */
     public function __invoke(ArtistImageRequest $request, Artist $artist)
     {
-        try {
-            $artist
-                ->addMediaFromRequest('image')
-                ->toMediaCollection('image');
-        } catch (\RuntimeException $e) {
-        }
+        $artist
+            ->addMediaFromRequest('image')
+            ->toMediaCollection('image');
 
         return response()->json([
             'data'    => $artist->getImage(),

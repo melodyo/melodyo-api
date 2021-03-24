@@ -23,14 +23,10 @@ class SlideUpdateController extends Controller
     {
         $slide->update($request->validated());
 
-        if ($request->has('image')) {
-            try {
-                $slide
-                    ->addMediaFromRequest('image')
-                    ->toMediaCollection('image');
-            } catch (\RuntimeException $e) {
-            }
-        }
+        if ($request->has('image'))
+            $slide
+                ->addMediaFromRequest('image')
+                ->toMediaCollection('image');
 
         return response()->json([
             'data'    => SlideShowResource::make($slide),
