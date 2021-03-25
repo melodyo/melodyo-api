@@ -45,8 +45,11 @@ RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 
-# Copy Uplaod configs
-COPY docker/php/upload.ini /usr/local/etc/php/conf.d/upload.ini
+# Copy PHP config
+COPY docker/php/laravel.ini /usr/local/etc/php/conf.d
+
+# Copy PHP-FPM Config
+COPY docker/php-fpm/laravel.conf /usr/local/etc/php-fpm.d
 
 ###########################################################################
 # SUPERVISOR:
