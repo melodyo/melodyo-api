@@ -49,7 +49,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 COPY docker/php/laravel.ini /usr/local/etc/php/conf.d
 
 # Copy PHP-FPM Config
-COPY docker/php-fpm/laravel.conf /usr/local/etc/php-fpm.d
+COPY docker/php-fpm/xlaravel.pool.conf /usr/local/etc/php-fpm.d
 
 ###########################################################################
 # SUPERVISOR:
