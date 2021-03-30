@@ -53,7 +53,10 @@ services:
     container_name: melodyo-dev-phpmyadmin
     environment:
       PMA_HOST: db
-      MYSQL_DATABASE: ${DB_DATABASE}
+      PMA_USER: ${DB_USERNAME}
+      PMA_PASSWORD: ${DB_PASSWORD}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
     ports:
       - "${PMA_PORT}:80"
