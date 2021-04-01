@@ -31,10 +31,18 @@ class CheckMusicSourceAreGeneratedJob implements ShouldQueue
      */
     public function handle()
     {
-        $musics = Music::query()->withoutGlobalScopes()->where('active', 0)->with('sources')->get();
+        $musics = Music::query()->withoutGlobalScopes()
+            ->where('active', 0)
+            ->get('id')
+            ->pluck('id');
 
-        foreach ($musics as $music) {
+        foreach ($musics as $musicId) {
+            $music = Music::query()->withoutGlobalScopes()
+                ->with('sources')
+                ->find($musicId);
+
             foreach ($music->sources as $source) {
+                if ($source->size !== 0) continue;
                 if (!Storage::disk('musics')->exists($source->path)) continue 2;
                 $size = Storage::disk('musics')->size($source->path);
                 $source->update(['size' => $size]);
