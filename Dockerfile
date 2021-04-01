@@ -1,5 +1,9 @@
 FROM php:7.4-fpm
 
+# Arguments defined in docker-compose.yml
+ARG user
+ARG uid
+
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
@@ -52,6 +56,11 @@ COPY docker/php-fpm/xlaravel.pool.conf /usr/local/etc/php-fpm.d
 ###########################################################################
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 
+# Create system user to run Composer and Artisan Commands
+RUN useradd -G www-data,root -u $uid -d /home/$user $user
+RUN mkdir -p /home/$user/.composer && \
+    chown -R $user:$user /home/$user
+
 # Set working directory
 WORKDIR /var/www
 
@@ -67,4 +76,4 @@ RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
 
-USER www-data
+USER $user

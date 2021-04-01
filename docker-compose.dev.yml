@@ -3,6 +3,9 @@ version: "3.7"
 services:
   app:
     build:
+      args:
+        user: ${APP_USER}
+        uid: ${APP_USER_ID}
       context: .
     image: melodyo/melodyo-dev-api
     container_name: melodyo-dev-api
