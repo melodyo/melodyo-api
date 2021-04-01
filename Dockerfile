@@ -55,11 +55,12 @@ COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 # Set working directory
 WORKDIR /var/www
 
+RUN mkdir -p /home/www-data/.composer && \
+    chown -R www-data:www-data /home/www-data
+
 ###########################################################################
 # Crontab
 ###########################################################################
-
-USER root
 
 COPY docker/crontab /etc/cron.d
 RUN chmod -R 644 /etc/cron.d/*
