@@ -38,6 +38,11 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('scrapper.')
         ->group(admin_route_path('scrapper'));
 
+    Route::namespace('Validation')
+        ->prefix('validation')
+        ->as('validation.')
+        ->group(admin_route_path('validation'));
+
     Route::namespace('Version')
         ->prefix('versions')
         ->as('versions.')
