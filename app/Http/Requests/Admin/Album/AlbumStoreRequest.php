@@ -30,7 +30,7 @@ class AlbumStoreRequest extends FormRequest
             'star'         => 'required|numeric|min:1|max:5',
             'active'       => 'boolean',
             'description'  => 'sometimes',
-            'released_at'  => 'required|date',
+            'released_at'  => 'nullable|date',
             'tags_id'      => 'array',
             'tags_id.*'    => 'integer|exists:tags,id',
             'artists_id'   => 'array',
