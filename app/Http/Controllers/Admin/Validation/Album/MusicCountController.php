@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Enums\Album\AlbumStatusEnum;
 
-class MusicCountValidation extends Controller
+class MusicCountController extends Controller
 {
     /**
      * Handle the incoming request.
