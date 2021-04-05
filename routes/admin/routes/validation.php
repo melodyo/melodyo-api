@@ -6,5 +6,9 @@ Route::group(['prefix' => 'albums', 'as' => 'albums', 'namespace' => 'Album'], f
 });
 
 Route::group(['prefix' => 'artists', 'as' => 'artists', 'namespace' => 'Artist'], function () {
-    Route::post('has-album', 'ArtistHasAlbumController')->name('music-count');
+    Route::post('has-album', 'ArtistHasAlbumController')->name('has-album');
+});
+
+Route::group(['prefix' => 'tags', 'as' => 'tags', 'namespace' => 'Tag'], function () {
+    Route::post('has-album', 'TagHasAlbumController')->name('has-album');
 });
