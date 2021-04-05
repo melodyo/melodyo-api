@@ -137,6 +137,9 @@ return [
     'validation' => [
         'albums' => [
             'musicCount' => 'تعداد :number آلبوم به علت نداشتن آهنگ غیر فعال شدند.'
+        ],
+        'artists' => [
+            'hasAlbum' => 'تعداد :number هنرمند به علت داشتن آلبوم بررسی شده فعال شدند.'
         ]
     ],
 
