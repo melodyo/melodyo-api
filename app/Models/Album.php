@@ -86,6 +86,11 @@ class Album extends Model implements HasMedia, Auditable
         return $this->hasMany(Music::class);
     }
 
+    public function musicSources()
+    {
+        return $this->hasManyThrough(MusicSource::class, Music::class);
+    }
+
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
