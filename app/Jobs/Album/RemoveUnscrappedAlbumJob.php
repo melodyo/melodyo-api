@@ -2,10 +2,10 @@
 
 namespace App\Jobs\Album;
 
-use Storage;
 use Carbon\Carbon;
 use App\Models\Album;
 use Illuminate\Bus\Queueable;
+use App\Scopes\Album\StatusScope;
 use App\Enums\Album\AlbumStatusEnum;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
@@ -33,9 +33,10 @@ class RemoveUnscrappedAlbumJob implements ShouldQueue
      */
     public function handle()
     {
-        $albums = Album::query()->withoutGlobalScopes()
+        $albums = Album::query()
+            ->withoutGlobalScope(StatusScope::class)
             ->where('status', AlbumStatusEnum::NEW)
-            ->where('created_at', '<=', Carbon::now()->subDay())
+            ->where('created_at', '<=', Carbon::now()->subHours(3))
             ->get();
 
         foreach ($albums as $album) {

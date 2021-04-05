@@ -28,7 +28,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->job(new CheckGeneratedAlbumJob)->hourly();
-        $schedule->job(new RemoveUnscrappedAlbumJob)->daily();
+        $schedule->job(new RemoveUnscrappedAlbumJob)->everyThreeHours();
         $schedule->job(new CheckMusicSourceAreGeneratedJob())->hourly();
         $schedule->command('backup:run')->everyThreeHours();
         $schedule->command('backup:clean')->daily()->at('03:00');
