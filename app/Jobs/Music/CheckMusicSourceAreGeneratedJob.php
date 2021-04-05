@@ -48,15 +48,8 @@ class CheckMusicSourceAreGeneratedJob implements ShouldQueue
                 ->with('sources')
                 ->find($musicId);
 
-            foreach ($music->sources as $source) {
-                if ($source->size !== 0) continue;
-                if (!Storage::disk('musics')->exists($source->path)) continue 2;
-                $size = Storage::disk('musics')->size($source->path);
-                $source->update(['size' => $size]);
-            }
-
-            $music->active = 1;
-            $music->save();
+            if ($music->source->where('size', 0)->count() > 0) continue;
+            $music->update(['active' => 1]);
         }
     }
 }

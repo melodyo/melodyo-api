@@ -40,7 +40,7 @@ class Music extends Model implements Auditable
     use SoftDeletes, AuditableTrait;
 
     protected $table = 'musics';
-    protected $fillable = ['title', 'number', 'size', 'duration'];
+    protected $fillable = ['title', 'number', 'size', 'active', 'duration'];
 
     /**
      * The "booted" method of the model.
