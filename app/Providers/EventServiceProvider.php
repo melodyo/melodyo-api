@@ -2,11 +2,12 @@
 
 namespace App\Providers;
 
-use App\Listeners\Media\GenerateBlurHashListener;
+use App\Models\Album;
+use App\Observers\AlbumObserver;
 use Illuminate\Auth\Events\Registered;
+use App\Listeners\Media\GenerateBlurHashListener;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Event;
 use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAdded;
 
 class EventServiceProvider extends ServiceProvider
@@ -34,6 +35,6 @@ class EventServiceProvider extends ServiceProvider
     {
         parent::boot();
 
-        //
+        Album::observe(AlbumObserver::class);
     }
 }

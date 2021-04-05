@@ -5,7 +5,6 @@ namespace App\Jobs\Album;
 use App\Enums\Album\AlbumStatusEnum;
 use App\Models\Album;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -32,7 +31,10 @@ class CheckGeneratedAlbumJob implements ShouldQueue
      */
     public function handle()
     {
-        $albums = Album::query()->withoutGlobalScopes()->where('status', AlbumStatusEnum::SCRAPPED)->get();
+        $albums = Album::query()->withoutGlobalScopes()
+            ->where('status', AlbumStatusEnum::SCRAPPED)
+            ->get();
+
         foreach ($albums as $album) {
             $musics = $album->musics()->withoutGlobalScopes()->get();
             if ($musics->where('active', 1)->count() === $musics->count()) {

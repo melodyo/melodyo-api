@@ -2,8 +2,8 @@
 
 namespace App\Jobs\Music;
 
-use Storage;
 use App\Models\Music;
+use App\Scopes\ActiveScope;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
@@ -38,25 +38,20 @@ class CheckMusicSourceAreGeneratedJob implements ShouldQueue
      */
     public function handle()
     {
-        $musics = Music::query()->withoutGlobalScopes()
+        $musics = Music::query()
+            ->withoutGlobalScope(ActiveScope::class)
             ->where('active', 0)
             ->get('id')
             ->pluck('id');
 
         foreach ($musics as $musicId) {
-            $music = Music::query()->withoutGlobalScopes()
+            $music = Music::query()
+                ->withoutGlobalScope(ActiveScope::class)
                 ->with('sources')
                 ->find($musicId);
 
-            foreach ($music->sources as $source) {
-                if ($source->size !== 0) continue;
-                if (!Storage::disk('musics')->exists($source->path)) continue 2;
-                $size = Storage::disk('musics')->size($source->path);
-                $source->update(['size' => $size]);
-            }
-
-            $music->active = 1;
-            $music->save();
+            if ($music->source->where('size', 0)->exists()) continue;
+            $music->update(['active' => 1]);
         }
     }
 }
