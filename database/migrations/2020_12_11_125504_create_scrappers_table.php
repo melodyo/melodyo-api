@@ -17,7 +17,7 @@ class CreateScrappersTable extends Migration
     {
         Schema::create('scrappers', function (Blueprint $table) {
             $table->id();
-            $table->morphs('scrapperable');
+            $table->nullableMorphs('scrapperable');
             $table->string('url');
             $table->enum('status', ScrapperStatusEnum::values());
             $table->timestamps();
