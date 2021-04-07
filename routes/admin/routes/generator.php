@@ -5,4 +5,9 @@ Route::group(['namespace' => 'Album', 'prefix' => 'albums', 'as' => 'albums.'], 
         'uses' => 'AlbumIndexController',
         'as'   => 'index',
     ]);
+
+    Route::post('{any_album}', [
+        'uses' => 'AlbumStoreController',
+        'as'   => 'store',
+    ]);
 });
