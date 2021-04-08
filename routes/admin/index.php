@@ -43,6 +43,11 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('validation.')
         ->group(admin_route_path('validation'));
 
+    Route::namespace('Generator')
+        ->prefix('generator')
+        ->as('generator.')
+        ->group(admin_route_path('generator'));
+
     Route::namespace('Version')
         ->prefix('versions')
         ->as('versions.')
