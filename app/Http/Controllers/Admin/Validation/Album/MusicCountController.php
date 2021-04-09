@@ -19,7 +19,7 @@ class MusicCountController extends Controller
     public function __invoke(Request $request)
     {
         $albumIds = Album::query()->withoutGlobalScopes()
-            ->withCount('musics')
+            ->withCount(['musics' => function($query) { $query->withoutGlobalScopes(); }])
             ->get()
             ->where('musics_count', 0)
             ->where('status', '<>', AlbumStatusEnum::NEW)

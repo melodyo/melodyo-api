@@ -61,6 +61,8 @@ class CheckAlbumGeneratedJob implements ShouldQueue
             ->with('sources')
             ->get();
 
+        if ($musics->count() === 0) return;
+
         foreach ($musics as $music) {
             if (!$music->sources()->where('size', 0)->exists())
                 $music->update(['active' => 1]);
