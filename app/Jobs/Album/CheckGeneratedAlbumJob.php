@@ -37,7 +37,7 @@ class CheckGeneratedAlbumJob implements ShouldQueue
 
         foreach ($albums as $album) {
             $musics = $album->musics()->withoutGlobalScopes()->get();
-            if ($musics->where('active', 1)->count() === $musics->count()) {
+            if ($musics->count() && $musics->where('active', 1)->count() === $musics->count()) {
                 $album->update(['status' => AlbumStatusEnum::GENERATED]);
             }
         }
