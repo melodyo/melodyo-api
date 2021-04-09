@@ -25,12 +25,13 @@ class ArtistHasAlbumController extends Controller
                 return $query->where('albums.status', AlbumStatusEnum::REVIEWED);
             });
 
+        $count = $artists->count();
         $artists->update(['active' => 1]);
 
         return response()->json([
             'message' => Lang::get(
                 'messages.validation.artists.hasAlbum',
-                ['number' => $artists->count()]
+                ['number' => $count]
             )
         ]);
     }
