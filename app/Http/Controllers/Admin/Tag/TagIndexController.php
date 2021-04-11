@@ -2,15 +2,14 @@
 
 namespace App\Http\Controllers\Admin\Tag;
 
-use App\Http\Requests\Admin\Tag\TagIndexRequest;
-use App\Http\Resources\Admin\Tag\TagIndexResource;
 use App\Models\Tag;
 use App\Scopes\ActiveScope;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
 use Illuminate\Database\Eloquent\Builder;
-use App\Http\Resources\Admin\Album\AlbumIndexResource;
+use App\Http\Requests\Admin\Tag\TagIndexRequest;
+use App\Http\Resources\Admin\Tag\TagIndexResource;
+
 
 class TagIndexController extends Controller
 {

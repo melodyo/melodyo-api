@@ -10,11 +10,11 @@ Route::get('/', [
 //    'as'   => 'store',
 //]);
 //
-//Route::get('/{slide}', [
-//    'uses' => 'TagShowController',
-//    'as'   => 'show',
-//]);
-//
+Route::get('/{tag}', [
+    'uses' => 'TagShowController',
+    'as'   => 'show',
+]);
+
 //Route::patch('/{slide}', [
 //    'uses' => 'TagUpdateController',
 //    'as'   => 'update',
