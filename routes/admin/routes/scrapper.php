@@ -8,4 +8,4 @@ Route::post('check', [
 Route::post('failed', [
     'uses' => 'ScrapperFailedController',
     'as'   => 'failed',
-]);
+])->middleware(['throttle:3000']);

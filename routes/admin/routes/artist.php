@@ -24,3 +24,8 @@ Route::post('/{any_artist}/image', [
     'uses' => 'ArtistImageController',
     'as'   => 'image',
 ]);
+
+Route::post('/{any_artist}/explode', [
+    'uses' => 'ArtistExplodeController',
+    'as'   => 'explode',
+]);
