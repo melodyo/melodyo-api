@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\Artist;
 
+use Lang;
 use App\Models\Artist;
 use App\Scopes\ActiveScope;
 use Illuminate\Support\Str;
@@ -41,7 +42,7 @@ class ArtistExplodeController extends Controller
 
         return response()->json([
             'data'    => $artistsId,
-            'message' => '',
+            'message' => Lang::get('messages.artist.explode'),
         ]);
     }
 

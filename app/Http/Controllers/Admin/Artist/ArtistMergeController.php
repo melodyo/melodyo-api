@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin\Artist;
 
 use DB;
+use Lang;
 use App\Models\Artist;
 use App\Scopes\ActiveScope;
 use App\Http\Controllers\Controller;
@@ -14,7 +15,7 @@ class ArtistMergeController extends Controller
      * Handle the incoming request.
      *
      * @param ArtistMergeRequest $request
-     * @return \Illuminate\Support\Collection
+     * @return \Illuminate\Http\JsonResponse
      */
     public function __invoke(ArtistMergeRequest $request)
     {
@@ -39,6 +40,9 @@ class ArtistMergeController extends Controller
                 ->forceDelete();
         }
 
-        return $albums;
+        return response()->json([
+            'data'    => $albums,
+            'message' => Lang::get('messages.artist.merge'),
+        ]);
     }
 }
