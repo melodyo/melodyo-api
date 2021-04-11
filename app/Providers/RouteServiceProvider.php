@@ -6,6 +6,8 @@ use App\Models\Album;
 use App\Models\Artist;
 use App\Models\Music;
 use App\Models\Tag;
+use App\Scopes\ActiveScope;
+use App\Scopes\Album\StatusScope;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
@@ -37,16 +39,16 @@ class RouteServiceProvider extends ServiceProvider
         parent::boot();
 
         Route::bind('any_tag', function($id) {
-            return Tag::withoutGlobalScopes()->findOrFail($id);
+            return Tag::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
         });
         Route::bind('any_album', function($id) {
-            return Album::withoutGlobalScopes()->findOrFail($id);
+            return Album::withoutGlobalScope(StatusScope::class)->findOrFail($id);
         });
         Route::bind('any_music', function($id) {
-            return Music::withoutGlobalScopes()->findOrFail($id);
+            return Music::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
         });
         Route::bind('any_artist', function($id) {
-            return Artist::withoutGlobalScopes()->findOrFail($id);
+            return Artist::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
         });
     }
 
