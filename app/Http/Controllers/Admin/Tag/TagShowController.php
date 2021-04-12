@@ -24,14 +24,14 @@ class TagShowController extends Controller
     /**
      * Handle the incoming request.
      * @param TagShowRequest $request
-     * @param int $tag
+     * @param int $tagId
      * @return TagShowResource
      */
-    public function __invoke(TagShowRequest $request, int $tag)
+    public function __invoke(TagShowRequest $request, int $tagId)
     {
-        $album = QueryBuilder::for($this->query)
-            ->findOrFail($tag);
+        $tag = QueryBuilder::for($this->query)
+            ->findOrFail($tagId);
 
-        return TagShowResource::make($album);
+        return TagShowResource::make($tag);
     }
 }
