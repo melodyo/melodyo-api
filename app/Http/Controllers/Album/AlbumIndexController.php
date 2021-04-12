@@ -42,7 +42,7 @@ class AlbumIndexController extends Controller
         if ($request->has('popular'))
             $this->query->withCount('likes')->orderBy('likes_count', 'desc');
 
-        if ($request->has('random'))
+        if ($request->has('random') || $request->has('suggested'))
             $this->query->inRandomOrder();
     }
 

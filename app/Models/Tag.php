@@ -27,8 +27,10 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property string $name_en
  * @property string $slug
  * @property string $description
- * @property boolean $status
+ * @property boolean $active
+ * @property Carbon $deleted_at
  * @property Carbon $created_at
+ * @property Carbon $updated_at
  *
  * @property Music[] $musics
  * @property Album[] $albums

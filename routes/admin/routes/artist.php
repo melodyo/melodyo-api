@@ -24,3 +24,13 @@ Route::post('/{any_artist}/image', [
     'uses' => 'ArtistImageController',
     'as'   => 'image',
 ]);
+
+Route::post('merge', [
+    'uses' => 'ArtistMergeController',
+    'as'   => 'merge',
+]);
+
+Route::post('/{any_artist}/explode', [
+    'uses' => 'ArtistExplodeController',
+    'as'   => 'explode',
+]);
