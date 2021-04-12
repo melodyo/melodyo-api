@@ -10,17 +10,17 @@ Route::get('/', [
 //    'as'   => 'store',
 //]);
 //
-Route::get('/{tag}', [
+Route::get('/{any_tag}', [
     'uses' => 'TagShowController',
     'as'   => 'show',
 ]);
 
-//Route::patch('/{slide}', [
+//Route::patch('/{tag}', [
 //    'uses' => 'TagUpdateController',
 //    'as'   => 'update',
 //]);
-//
-//Route::delete('/{slide}', [
-//    'uses' => 'TagDeleteController',
-//    'as'   => 'delete',
-//]);
+
+Route::delete('/{any_tag}', [
+    'uses' => 'TagDeleteController',
+    'as'   => 'delete',
+]);
