@@ -27,7 +27,7 @@ class TagUpdateRequest extends FormRequest
             'slug'        => 'string|max:255|unique:tags,slug,' . request('any_tag')->id,
             'name_en'     => 'string|max:255',
             'name_fa'     => 'string|max:255',
-            'active'      => 'string|max:255',
+            'active'      => 'boolean|max:255',
             'description' => 'string|max:1023',
         ];
     }

@@ -5,11 +5,11 @@ Route::get('/', [
     'as'   => 'index',
 ]);
 
-//Route::post('/', [
-//    'uses' => 'TagStoreController',
-//    'as'   => 'store',
-//]);
-//
+Route::post('/', [
+    'uses' => 'TagStoreController',
+    'as'   => 'store',
+]);
+
 Route::get('/{any_tag}', [
     'uses' => 'TagShowController',
     'as'   => 'show',
