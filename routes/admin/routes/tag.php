@@ -15,10 +15,10 @@ Route::get('/{any_tag}', [
     'as'   => 'show',
 ]);
 
-//Route::patch('/{tag}', [
-//    'uses' => 'TagUpdateController',
-//    'as'   => 'update',
-//]);
+Route::patch('/{any_tag}', [
+    'uses' => 'TagUpdateController',
+    'as'   => 'update',
+]);
 
 Route::delete('/{any_tag}', [
     'uses' => 'TagDeleteController',
