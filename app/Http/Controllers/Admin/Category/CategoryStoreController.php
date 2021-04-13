@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Admin\Category;
 
+use Lang;
+use App\Models\Category;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Category\CategoryStoreRequest;
 use App\Http\Resources\Admin\Category\CategoryShowResource;
-use App\Models\Category;
-use Illuminate\Http\Request;
-use Lang;
 
 class CategoryStoreController extends Controller
 {
@@ -24,6 +23,6 @@ class CategoryStoreController extends Controller
         return response()->json([
             'data' => CategoryShowResource::make($category),
             'message' => Lang::get('messages.category.created')
-        ], 202);
+        ], 201);
     }
 }
