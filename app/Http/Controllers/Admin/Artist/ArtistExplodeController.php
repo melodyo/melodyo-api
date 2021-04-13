@@ -38,7 +38,7 @@ class ArtistExplodeController extends Controller
             $query->artists()->syncWithoutDetaching($artistsId);
         });
 
-        $artist->delete();
+        $artist->forceDelete();
 
         return response()->json([
             'data'    => $artistsId,
