@@ -28,6 +28,11 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('tags.')
         ->group(admin_route_path('tag'));
 
+    Route::namespace('Category')
+        ->prefix('categories')
+        ->as('categories.')
+        ->group(admin_route_path('category'));
+
     Route::namespace('Slide')
         ->prefix('slides')
         ->as('slides.')
