@@ -28,6 +28,8 @@ class Category extends Model implements HasMedia, Auditable
 
     protected $with = ['media'];
 
+    protected $guarded = ['id'];
+
     /**
      * The "booted" method of the model.
      *
