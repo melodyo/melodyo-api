@@ -34,8 +34,8 @@ class TagIndexController extends Controller
      */
     public function __invoke(TagIndexRequest $request)
     {
-        $albums = QueryBuilder::for($this->query)->paginate();
+        $tags = QueryBuilder::for($this->query)->paginate();
 
-        return TagIndexResource::collection($albums);
+        return TagIndexResource::collection($tags);
     }
 }

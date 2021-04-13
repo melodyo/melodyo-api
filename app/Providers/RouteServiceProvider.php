@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\Album;
 use App\Models\Artist;
+use App\Models\Category;
 use App\Models\Music;
 use App\Models\Tag;
 use App\Scopes\ActiveScope;
@@ -49,6 +50,9 @@ class RouteServiceProvider extends ServiceProvider
         });
         Route::bind('any_artist', function($id) {
             return Artist::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
+        });
+        Route::bind('any_category', function($id) {
+            return Category::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
         });
     }
 
