@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin\Album\Tag;
 
 use App\Models\Tag;
 use App\Models\Album;
+use App\Scopes\ActiveScope;
 use Illuminate\Support\Str;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Album\Tag\TagStoreRequest;
@@ -30,7 +31,7 @@ class TagStoreController extends Controller
 
         $album->tags()->sync(array_unique($tagIds));
 
-        return response()->json(['message' => '']);
+        return response()->json(['message' => '', 'data' => $tagIds]);
     }
 
     /**
@@ -44,7 +45,9 @@ class TagStoreController extends Controller
         foreach ($items as $item) {
             if (!$item) continue;
             $name = Str::of($item)->title()->replace('-', ' ');
-            $tag = Tag::withoutGlobalScopes()->firstOrCreate(['slug' => $item, 'category_id' => $categoryId], ['name_en' => $name]);
+            $tag = Tag::query()
+                ->withoutGlobalScope(ActiveScope::class)
+                ->firstOrCreate(['slug' => $item, 'category_id' => $categoryId], ['name_en' => $name]);
             $tagIds[] = $tag->id;
         }
         return $tagIds;
