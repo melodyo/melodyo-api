@@ -19,7 +19,7 @@ class AlbumShowController extends Controller
      */
     public function __invoke(AlbumShowRequest $request, int $album)
     {
-        $album = QueryBuilder::for(Album::query())
+        $album = QueryBuilder::for(Album::query()->withCount('likes'))
             ->allowedIncludes('artists', 'musics.sources', 'comments', 'albums')
             ->findOrFail($album);
 
