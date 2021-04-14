@@ -17,13 +17,18 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  *
  * @property integer $id
  * @property string $name
+ * @property string $name_en
+ * @property string $name_fa
  * @property string $slug
+ * @property boolean $active
  */
 class Category extends Model implements HasMedia, Auditable
 {
     use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $with = ['media'];
+
+    protected $guarded = ['id'];
 
     /**
      * The "booted" method of the model.
