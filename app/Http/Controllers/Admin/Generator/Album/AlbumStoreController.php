@@ -19,7 +19,7 @@ class AlbumStoreController extends Controller
      */
     public function __invoke(AlbumStoreRequest $request, Album $album)
     {
-        CheckAlbumGeneratedJob::dispatch($album);
+        CheckAlbumGeneratedJob::dispatch($album)->onQueue('mid');
 
         return response()->json([
             'message' => Lang::get('messages.validation.albums.musicSource')
