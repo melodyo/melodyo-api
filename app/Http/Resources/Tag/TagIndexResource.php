@@ -25,8 +25,9 @@ class TagIndexResource extends JsonResource
         return [
             'id'          => $this->id,
             'category_id' => $this->category_id,
-            'is_liked'    => $this->isLiked(),
             'name'        => $this->name,
+            'popular'     => $this->popular,
+            'is_liked'    => $this->isLiked(),
         ];
     }
 }
