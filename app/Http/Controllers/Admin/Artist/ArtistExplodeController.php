@@ -27,7 +27,7 @@ class ArtistExplodeController extends Controller
 
         foreach ($artists as $item) {
             $slug = Str::slug($item);
-            $name = Str::of($item)->title()->replace('-', ' ');
+            $name = Str::of($item)->title()->replace('-', ' ')->trim();
             $newArtist = Artist::withoutGlobalScope(ActiveScope::class)
                 ->firstOrCreate(['slug' => $slug], ['name_en' => $name]);
             $artistsId[] = $newArtist->id;
