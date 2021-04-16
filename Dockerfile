@@ -73,8 +73,10 @@ RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
 
-VOLUME /var/www/storage
+COPY . .
 
-RUN chown -R $user:$user /var/www/storage
+RUN chown -R $user:$user /var/www
+
+VOLUME /var/www/storage
 
 USER $user
