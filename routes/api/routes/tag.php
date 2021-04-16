@@ -11,13 +11,14 @@ Route::get('{tag}', [
 ]);
 
 Route::get('{tag}/albums', [
-    'uses' => 'TagAlbumsIndexController',
+    'uses' => 'Album\AlbumIndexController',
     'as'   => 'albums.index',
 ]);
 
-Route::group(['prefix' => '{tag}/artists', 'as' => 'artists.', 'namespace' => 'Artist'], function () {
-    Route::get('', 'ArtistIndexController')->name('index');
-});
+Route::get('{tag}/artists', [
+    'uses' => 'Artist\ArtistIndexController',
+    'as'   => 'artists.index',
+]);
 
 Route::post('{tag}/like', [
     'uses' => 'TagLikeController',
