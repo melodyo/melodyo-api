@@ -64,9 +64,6 @@ RUN mkdir -p /home/$user/.composer && \
 # Set working directory
 WORKDIR /var/www
 
-RUN mkdir -p /home/www-data/.composer && \
-    chown -R www-data:www-data /home/www-data
-
 ###########################################################################
 # Crontab
 ###########################################################################
@@ -76,6 +73,8 @@ RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
 
-USER $user
-
 VOLUME /var/www/storage
+
+RUN chown -R $user:$user /var/www/storage
+
+USER $user
