@@ -74,6 +74,11 @@ class Artist extends Model implements HasMedia, Auditable
         return $this->morphMany(Like::class, 'likeable');
     }
 
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');

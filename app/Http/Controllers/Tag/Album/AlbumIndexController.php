@@ -1,14 +1,15 @@
 <?php
 
-namespace App\Http\Controllers\Tag;
+namespace App\Http\Controllers\Tag\Album;
 
 use App\Models\Tag;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
+use Spatie\QueryBuilder\AllowedFilter;
 use App\Http\Requests\Tag\TagAlbumsIndexRequest;
 use App\Http\Resources\Album\AlbumIndexResource;
 
-class TagAlbumsIndexController extends Controller
+class AlbumIndexController extends Controller
 {
     /**
      * Handle the incoming request.
@@ -22,7 +23,7 @@ class TagAlbumsIndexController extends Controller
         $albums = QueryBuilder::for($tag->albums()->getQuery())
             ->allowedSorts('name_en', 'name_fa', 'star', 'released_at')
             ->defaultSort('-released_at')
-            ->allowedFilters('id')
+            ->allowedFilters([AllowedFilter::exact('id')])
             ->paginate();
 
         return AlbumIndexResource::collection($albums);

@@ -68,6 +68,11 @@ class Tag extends Model implements HasMedia, Auditable
         return $this->belongsToMany(Album::class);
     }
 
+    public function artists()
+    {
+        return $this->belongsToMany(Artist::class);
+    }
+
     public function reports()
     {
         return $this->morphMany(Report::class, 'reportable');
