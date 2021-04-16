@@ -76,6 +76,6 @@ RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
 
-VOLUME /var/www/storage
-
 USER $user
+
+VOLUME /var/www/storage
