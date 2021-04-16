@@ -21,7 +21,7 @@ class CheckAlbumGeneratedJob implements ShouldQueue
      *
      * @var int
      */
-    public $timeout = 180;
+    public $timeout = 360;
 
     /**
      * @var Album
