@@ -25,6 +25,7 @@ class ArtistIndexResource extends JsonResource
     {
         return [
             "id"      => $this->id,
+            'slug'    => $this->slug,
             "image"   => $this->getImage(),
             'active'  => $this->active,
             'name_fa' => $this->name_fa,

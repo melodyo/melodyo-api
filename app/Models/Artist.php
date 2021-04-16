@@ -21,13 +21,13 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @package App\Models\Artist
  *
  * @property integer $id
- * @property integer $user_id
+ * @property string $slug
  * @property string $name
  * @property string $name_fa
  * @property string $name_en
  * @property string $bio
  * @property string $image
- * @property boolean $status
+ * @property boolean $active
  * @property Carbon $deleted_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
