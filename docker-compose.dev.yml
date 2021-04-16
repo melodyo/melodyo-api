@@ -12,8 +12,8 @@ services:
     restart: always
     working_dir: /var/www
     volumes:
-      - ./docker/php-worker/supervisord.d:/etc/supervisord.d
       - melodyo-dev-storage:/var/www/storage
+      - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-dev-backend
   db:
