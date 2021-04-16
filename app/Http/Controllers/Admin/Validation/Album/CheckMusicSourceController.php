@@ -19,7 +19,7 @@ class CheckMusicSourceController extends Controller
      */
     public function __invoke(Request $request, Album $album)
     {
-        CheckMusicSourceExistJob::dispatch($album);
+        CheckMusicSourceExistJob::dispatch($album)->onQueue('mid');
 
         return response()->json([
             'message' => Lang::get('messages.validation.albums.musicSource')

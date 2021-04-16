@@ -25,7 +25,7 @@ class MusicStoreController extends Controller
 
         $path = $this->storeMusicFile($request, $album);
 
-        GenerateMusicSourcesJob::dispatch($music, $path);
+        GenerateMusicSourcesJob::dispatch($music, $path)->onQueue('high');
 
         return response()->json([
             'data'    => MusicShowResource::make($music),

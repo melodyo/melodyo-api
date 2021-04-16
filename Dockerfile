@@ -64,9 +64,6 @@ RUN mkdir -p /home/$user/.composer && \
 # Set working directory
 WORKDIR /var/www
 
-RUN mkdir -p /home/www-data/.composer && \
-    chown -R www-data:www-data /home/www-data
-
 ###########################################################################
 # Crontab
 ###########################################################################
@@ -75,5 +72,11 @@ COPY docker/crontab /etc/cron.d
 RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
+
+COPY . .
+
+RUN chown -R $user:$user /var/www
+
+VOLUME /var/www/storage
 
 USER $user
