@@ -28,7 +28,7 @@ class TagShowResource extends JsonResource
             "name_fa"     => $this->name_fa,
             "name_en"     => $this->name_en,
             "active"      => $this->active,
-            "popular"     => $this->popular,
+            "famous"      => $this->famous,
             "description" => $this->description,
             "created_at"  => $this->created_at,
             "updated_at"  => $this->updated_at,

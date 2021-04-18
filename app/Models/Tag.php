@@ -28,7 +28,7 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property string $slug
  * @property string $description
  * @property boolean $active
- * @property boolean $popular
+ * @property boolean $famous
  * @property Carbon $deleted_at
  * @property Carbon $created_at
  * @property Carbon $updated_at
