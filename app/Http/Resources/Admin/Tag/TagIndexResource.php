@@ -29,6 +29,7 @@ class TagIndexResource extends JsonResource
             "name_en"     => $this->name_en,
             "active"      => $this->active,
             "famous"      => $this->famous,
+            "image"       => $this->getImage(),
             "created_at"  => $this->created_at,
             "updated_at"  => $this->updated_at,
         ];

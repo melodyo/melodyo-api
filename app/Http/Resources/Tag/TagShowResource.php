@@ -29,6 +29,7 @@ class TagShowResource extends JsonResource
             "name"        => $this->name,
             'famous'      => $this->famous,
             'is_liked'    => $this->isLiked(),
+            'image'       => $this->getImage(),
             "albums"      => AlbumIndexResource::collection($this->whenLoaded('albums')),
         ];
     }

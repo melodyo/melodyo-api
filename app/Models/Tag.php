@@ -43,6 +43,8 @@ class Tag extends Model implements HasMedia, Auditable
 {
     protected $guarded = ['id'];
 
+    protected $casts = ['famous' => 'boolean'];
+
     use HasImageUploads, SoftDeletes, MediaTrait, AuditableTrait;
 
     /**
