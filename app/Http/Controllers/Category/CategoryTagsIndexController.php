@@ -20,8 +20,8 @@ class CategoryTagsIndexController extends Controller
     public function __invoke(CategoryTagsIndexRequest $request, Category $category)
     {
         $tags = QueryBuilder::for($category->tags()->with('likes'))
-            ->allowedSorts('name_en', 'name_fa', 'popular')
-            ->allowedFilters('popular')
+            ->allowedSorts('name_en', 'name_fa', 'famous')
+            ->allowedFilters('famous')
             ->defaultSort('name_en')
             ->paginate();
 
