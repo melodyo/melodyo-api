@@ -43,8 +43,8 @@ class TagIndexController extends Controller
         $this->handleQueryParam($request);
 
         $tags = QueryBuilder::for($this->query)
-            ->allowedSorts('name_en', 'name_fa', 'popular')
-            ->allowedFilters('popular')
+            ->allowedSorts('name_en', 'name_fa', 'famous')
+            ->allowedFilters('famous')
             ->defaultSort('name_en')
             ->paginate();
 

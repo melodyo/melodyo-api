@@ -16,7 +16,7 @@ class TagIndexResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return array
      */
     public function toArray($request)
@@ -28,7 +28,8 @@ class TagIndexResource extends JsonResource
             "name_fa"     => $this->name_fa,
             "name_en"     => $this->name_en,
             "active"      => $this->active,
-            "popular"     => $this->popular,
+            "famous"      => $this->famous,
+            "image"       => $this->getImage(),
             "created_at"  => $this->created_at,
             "updated_at"  => $this->updated_at,
         ];
