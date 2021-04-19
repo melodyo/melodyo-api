@@ -42,8 +42,19 @@ class AlbumIndexController extends Controller
         if ($request->has('popular'))
             $this->query->withCount('likes')->orderBy('likes_count', 'desc');
 
-        if ($request->has('random') || $request->has('suggested'))
+        if ($request->has('suggested'))
             $this->query->inRandomOrder();
+
+        if ($request->has('filter'))
+        {
+            if (array_key_exists('id', $request->get('filter')))
+                $this->query->whereIn('id', explode(',', $request->get('filter')['id']));
+            if (array_key_exists('group', $request->get('filter')))
+                $this->query->whereHas('tags', function ($search) use($request) {
+                    return $search->where('slug', $request->get('filter')['group']);
+                });
+        }
+
     }
 
     /**
@@ -58,7 +69,6 @@ class AlbumIndexController extends Controller
             ->allowedIncludes('artists')
             ->allowedSorts('name_en', 'name_fa', 'released_at', 'created_at')
             ->defaultSort('-created_at')
-            ->allowedFilters('id')
             ->paginate();
 
         return AlbumIndexResource::collection($albums);
