@@ -19,6 +19,7 @@ class CreateCategoriesTable extends Migration
             $table->string('name_fa')->unique()->nullable();
             $table->string('name_en')->unique();
             $table->boolean('active')->default(false);
+            $table->string('color', 6);
             $table->softDeletes();
             $table->timestamps();
         });

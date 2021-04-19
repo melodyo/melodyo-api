@@ -28,6 +28,7 @@ class CategoryIndexResource extends JsonResource
             'name_en'    => $this->name_en,
             'name_fa'    => $this->name_fa,
             'active'     => $this->active,
+            'color'      => $this->color,
             'image'      => $this->getImage(),
             'tags'       => TagIndexResource::collection($this->whenLoaded('tags')),
             'updated_at' => $this->updated_at,

@@ -20,6 +20,7 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property string $name_en
  * @property string $name_fa
  * @property string $slug
+ * @property string color
  * @property boolean $active
  */
 class Category extends Model implements HasMedia, Auditable

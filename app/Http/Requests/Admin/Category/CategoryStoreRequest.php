@@ -27,6 +27,7 @@ class CategoryStoreRequest extends FormRequest
             'slug'    => 'required|max:255|regex:/^[a-z0-9-]+$/|unique:categories,slug',
             'name_en' => 'required|max:255|unique:categories,name_en',
             'name_fa' => 'string|max:255|unique:categories,name_fa',
+            'color'   => 'required|string|regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/',
             'active'  => 'boolean',
         ];
     }

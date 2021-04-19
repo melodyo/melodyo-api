@@ -28,6 +28,7 @@ class CategoryUpdateRequest extends FormRequest
             'slug'    => 'max:255|regex:/^[a-z0-9-]+$/|unique:categories,slug,' . $categoryId,
             'name_en' => 'max:255|unique:categories,name_en,' . $categoryId,
             'name_fa' => 'string|max:255|unique:categories,name_fa,' . $categoryId,
+            'color'   => 'string|regex:/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/',
             'active'  => 'boolean',
         ];
     }

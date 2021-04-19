@@ -25,6 +25,7 @@ class CategoryShowResource extends JsonResource
         return [
             'id'    => $this->id,
             'name'  => $this->name,
+            'color' => $this->color,
             'image' => $this->getImage(),
             'tags'  => TagIndexResource::collection($this->whenLoaded('tags'))
         ];
