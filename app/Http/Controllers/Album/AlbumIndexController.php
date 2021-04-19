@@ -56,8 +56,8 @@ class AlbumIndexController extends Controller
         $this->handleQueryParam($request);
         $albums = QueryBuilder::for($this->query)
             ->allowedIncludes('artists')
-            ->allowedSorts('name_en', 'name_fa', 'released_at')
-            ->defaultSort('-released_at')
+            ->allowedSorts('name_en', 'name_fa', 'released_at', 'created_at')
+            ->defaultSort('-created_at')
             ->allowedFilters('id')
             ->paginate();
 
