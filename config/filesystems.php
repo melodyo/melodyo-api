@@ -64,7 +64,7 @@ return [
             'port'     => env('FTP_PORT', 21),
             'passive'  => env('FTP_PASSIVE', true),
             'root'     => env('IMAGES_DISK_ROOT'),
-            'url'      => env('STORAGE_URL') . '/images',
+            'url'      => env('MEDIA_URL') . '/images',
         ],
 
         'musics' => [
