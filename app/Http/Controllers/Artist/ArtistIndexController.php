@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Artist;
 use App\Models\Artist;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
-use Spatie\QueryBuilder\AllowedFilter;
 use Illuminate\Database\Eloquent\Builder;
 use App\Http\Requests\Artist\ArtistIndexRequest;
 use App\Http\Resources\Artist\ArtistIndexResource;
@@ -43,8 +42,18 @@ class ArtistIndexController extends Controller
         if ($request->has('popular'))
             $this->query->withCount('likes')->orderBy('likes_count', 'desc');
 
-        if ($request->has('random'))
+        if ($request->has('suggested'))
             $this->query->inRandomOrder();
+
+        if ($request->has('filter'))
+        {
+            if (array_key_exists('id', $request->get('filter')))
+                $this->query->whereIn('id', explode(',', $request->get('filter')['id']));
+            if (array_key_exists('group', $request->get('filter')))
+                $this->query->whereHas('tags', function ($search) use($request) {
+                    return $search->where('slug', $request->get('filter')['group']);
+                });
+        }
     }
 
     /**
@@ -56,9 +65,6 @@ class ArtistIndexController extends Controller
     {
         $this->handleQueryParam($request);
         $artists = QueryBuilder::for($this->query)
-            ->allowedFilters([
-                AllowedFilter::exact('id'),
-            ])
             ->allowedSorts('name_en', 'name_fa')
             ->defaultSort('id')
             ->paginate();
