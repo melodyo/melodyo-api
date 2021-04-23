@@ -31,7 +31,7 @@ class AlbumIndexResource extends JsonResource
             'name'         => $this->name,
             'musics_count' => $this->musics_count,
             'star'         => 5,
-            'is_liked'     => $this->isLiked(),
+            'is_liked'     => false,
             "artists"      => ArtistIndexResource::collection($this->whenLoaded('artists')),
             "musics"       => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];
