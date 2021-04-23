@@ -10,7 +10,7 @@
     "require": {
         "php": "^7.4",
         "bepsvpt/blurhash": "^1.0.0",
-        "fideloper/proxy": "^4.2",
+        "fideloper/proxy": "^4.4.1",
         "fruitcake/laravel-cors": "^2.0",
         "guzzlehttp/guzzle": "^7.0",
         "hamidne/laravel-media-library-temp": "dev-master",
