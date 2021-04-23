@@ -21,7 +21,7 @@ class AlbumIndexController extends Controller
     public function __invoke(TagAlbumsIndexRequest $request, Tag $tag)
     {
         $albums = QueryBuilder::for($tag->albums()->getQuery())
-            ->allowedSorts('name_en', 'name_fa', 'star', 'released_at')
+            ->allowedSorts('name_en', 'name_fa', 'released_at')
             ->defaultSort('-released_at')
             ->allowedFilters([AllowedFilter::exact('id')])
             ->paginate();

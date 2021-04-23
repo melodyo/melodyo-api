@@ -43,7 +43,7 @@ class AlbumIndexController extends Controller
     {
         $this->handleQueryParam($request);
         $albums = QueryBuilder::for($this->query)
-            ->allowedSorts('id', 'name_en', 'name_fa', 'star', 'released_at')
+            ->allowedSorts('id', 'name_en', 'name_fa', 'released_at')
             ->paginate();
 
         return AlbumIndexResource::collection($albums);
