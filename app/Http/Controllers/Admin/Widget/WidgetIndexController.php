@@ -2,11 +2,10 @@
 
 namespace App\Http\Controllers\Admin\Widget;
 
+use App\Models\Widget;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Widget\WidgetIndexRequest;
 use App\Http\Resources\Admin\Widget\WidgetIndexResource;
-use App\Models\Widget;
-use Illuminate\Http\Request;
 
 class WidgetIndexController extends Controller
 {
