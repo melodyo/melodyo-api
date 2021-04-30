@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Widget\WidgetTypeEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,10 +18,12 @@ class CreateWidgetsTable extends Migration
             $table->id();
             $table->foreignId('page_id');
             $table->string('title');
-            $table->enum('type', []);
+            $table->enum('type', WidgetTypeEnum::values());
             $table->string('style');
             $table->string('query');
+            $table->string('link');
             $table->tinyInteger('order');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
