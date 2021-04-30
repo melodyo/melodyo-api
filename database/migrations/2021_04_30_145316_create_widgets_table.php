@@ -1,9 +1,9 @@
 <?php
 
 use App\Enums\Widget\WidgetTypeEnum;
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
 
 class CreateWidgetsTable extends Migration
 {
@@ -25,6 +25,14 @@ class CreateWidgetsTable extends Migration
             $table->tinyInteger('order');
             $table->softDeletes();
             $table->timestamps();
+
+            $table->unique(['page_id', 'order']);
+
+            $table->foreign('page_id')
+                ->references('id')
+                ->on('pages')
+                ->onUpdate('cascade')
+                ->onDelete('cascade');
         });
     }
 
