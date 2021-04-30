@@ -19,9 +19,8 @@ class CreateWidgetsTable extends Migration
             $table->foreignId('page_id');
             $table->string('title');
             $table->enum('type', WidgetTypeEnum::values());
-            $table->string('style');
+            $table->string('style')->nullable();
             $table->string('query');
-            $table->string('link');
             $table->tinyInteger('order');
             $table->softDeletes();
             $table->timestamps();
