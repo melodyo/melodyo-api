@@ -18,7 +18,7 @@ class WidgetIndexController extends Controller
      */
     public function __invoke(Request $request, Page $page)
     {
-        $widgets = $page->widgets()->orderBy('order')->get();
+        $widgets = $page->widgets()->orderBy('order')->paginate();
         return WidgetIndexResource::collection($widgets);
     }
 }
