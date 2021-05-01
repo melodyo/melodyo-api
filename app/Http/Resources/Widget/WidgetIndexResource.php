@@ -25,6 +25,7 @@ class WidgetIndexResource extends JsonResource
             'id'         => $this->id,
             'title'      => $this->title,
             'page_id'    => $this->page_id,
+            'order'      => $this->order,
             'type'       => $this->type,
             'style'      => $this->style,
             'query'      => $this->query,
