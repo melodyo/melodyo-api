@@ -26,11 +26,11 @@ class WidgetStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'title'   => 'required|string|max:255',
+            'title'   => 'string|max:255',
             'page_id' => 'required|integer|exists:pages,id',
             'type'    => 'required|string|in:' . WidgetTypeEnum::implode(),
             'style'   => 'string|max:255',
-            'query'   => 'required|string|max:255',
+            'query'   => 'string|max:255',
             'order'   => [
                 'required',
                 'integer',

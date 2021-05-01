@@ -17,12 +17,11 @@ class CreateWidgetsTable extends Migration
         Schema::create('widgets', function (Blueprint $table) {
             $table->id();
             $table->foreignId('page_id');
-            $table->string('title');
+            $table->string('title')->nullable();
             $table->enum('type', WidgetTypeEnum::values());
             $table->string('style')->nullable();
-            $table->string('query');
+            $table->string('query')->nullable();
             $table->tinyInteger('order');
-            $table->softDeletes();
             $table->timestamps();
 
             $table->unique(['page_id', 'order']);
