@@ -4,6 +4,7 @@ namespace App\Http\Resources\Page;
 
 use App\Models\Page;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Widget\WidgetIndexResource;
 
 /**
  * Class PageShowResource
@@ -28,6 +29,7 @@ class PageShowResource extends JsonResource
             "content"    => $this->content,
             "created_at" => $this->created_at,
             "updated_at" => $this->updated_at,
+            'widgets'    => WidgetIndexResource::collection($this->whenLoaded('widgets')),
         ];
     }
 }

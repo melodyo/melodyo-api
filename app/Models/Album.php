@@ -25,7 +25,6 @@ use OwenIt\Auditing\Auditable as AuditableTrait;
  * @property string $name_fa
  * @property string $subtitle
  * @property string $status
- * @property integer $star
  * @property string $length
  * @property string $description
  * @property Carbon $released_at
@@ -46,7 +45,7 @@ class Album extends Model implements HasMedia, Auditable
     use SoftDeletes, MediaTrait, AuditableTrait;
 
     protected $guarded = ['id'];
-    protected $fillable = ['name_en', 'name_fa', 'released_at', 'status', 'star', 'subtitle', 'description'];
+    protected $fillable = ['name_en', 'name_fa', 'released_at', 'status', 'subtitle', 'description'];
 
     protected $dates = [
         'released_at',
@@ -147,28 +146,11 @@ class Album extends Model implements HasMedia, Auditable
 
     #-------------------------------------##   <editor-fold desc="The Mutator">   ##----------------------------------------------------#
     /**
-     * @param $value
-     * @return float|int
-     */
-    public function getStarAttribute($value)
-    {
-        return $value / 10;
-    }
-
-    /**
      * @return string
      */
     public function getNameAttribute()
     {
         return App::isLocale('fa') ? ($this->name_fa ?? $this->name_en) : $this->name_en;
-    }
-
-    /**
-     * @param $value
-     */
-    public function setStarAttribute($value)
-    {
-        $this->attributes['star'] = $value * 10;
     }
     # </editor-fold>
 }

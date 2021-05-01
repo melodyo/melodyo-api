@@ -63,4 +63,9 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('versions.')
         ->group(admin_route_path('versions'));
 
+    Route::namespace('Widget')
+        ->prefix('widgets')
+        ->as('widgets.')
+        ->group(admin_route_path('widgets'));
+
 });

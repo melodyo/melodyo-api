@@ -19,7 +19,6 @@ class CreateAlbumsTable extends Migration
             $table->string('name_en');
             $table->string('name_fa')->nullable();
             $table->string('subtitle')->nullable();
-            $table->unsignedSmallInteger('star')->default(0);
             $table->text('description')->nullable();
             $table->enum('status', AlbumStatusEnum::values())->default(AlbumStatusEnum::NEW);
             $table->date('released_at')->nullable();

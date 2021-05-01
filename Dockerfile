@@ -72,6 +72,7 @@ COPY docker/crontab /etc/cron.d
 RUN chmod -R 644 /etc/cron.d/*
 RUN touch /var/log/cron.log
 RUN service cron restart
+RUN crontab /etc/cron.d/*
 
 COPY . .
 

@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Admin\Artist;
 
-use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Str;
 use Lang;
+use Illuminate\Support\Str;
+use Illuminate\Foundation\Http\FormRequest;
 
 class ArtistUpdateRequest extends FormRequest
 {
@@ -26,9 +26,10 @@ class ArtistUpdateRequest extends FormRequest
      */
     protected function prepareForValidation()
     {
-        $this->merge([
-            'slug' => Str::slug($this->name_en),
-        ]);
+        if ($this->name_en)
+            $this->merge([
+                'slug' => Str::slug($this->name_en),
+            ]);
     }
 
     /**

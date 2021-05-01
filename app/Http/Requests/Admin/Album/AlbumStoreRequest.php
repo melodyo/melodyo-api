@@ -27,7 +27,6 @@ class AlbumStoreRequest extends FormRequest
             'name_en'      => 'required|max:191',
             'name_fa'      => 'string|max:191',
             'subtitle'     => 'required|max:191',
-            'star'         => 'required|numeric|min:1|max:5',
             'active'       => 'boolean',
             'description'  => 'sometimes',
             'released_at'  => 'nullable|date',

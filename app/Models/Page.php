@@ -19,4 +19,11 @@ class Page extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+
+    #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
+    public function widgets()
+    {
+        return $this->hasMany(Widget::class);
+    }
+    # </editor-fold>
 }
