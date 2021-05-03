@@ -34,7 +34,7 @@ class SlideIndexController extends Controller
         $slides = QueryBuilder::for($this->query)
             ->allowedFilters('group')
             ->defaultSort('order')
-            ->get();
+            ->paginate();
 
         return SlideIndexResource::collection($slides);
     }
