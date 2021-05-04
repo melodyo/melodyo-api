@@ -24,3 +24,8 @@ Route::delete('/{any_category}', [
     'uses' => 'CategoryDeleteController',
     'as'   => 'delete',
 ]);
+
+Route::post('/{any_category}/image', [
+    'uses' => 'CategoryImageController',
+    'as'   => 'image',
+]);
