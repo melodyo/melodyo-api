@@ -26,7 +26,7 @@ class CategoryImageController extends Controller
 
         return response()->json([
             'data'    => $category->getFirstMediaUrl('image'),
-            'message' => Lang::get('messages.album.image')
+            'message' => Lang::get('messages.category.image')
         ], 200);
     }
 }
