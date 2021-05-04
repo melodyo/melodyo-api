@@ -25,6 +25,7 @@ class CategoryIndexResource extends JsonResource
     {
         return [
             'id'         => $this->id,
+            'slug'       => $this->slug,
             'name_en'    => $this->name_en,
             'name_fa'    => $this->name_fa,
             'active'     => $this->active,

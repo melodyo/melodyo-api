@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use App;
-use App\Scopes\ActiveScope;
 use Auth;
 use Carbon\Carbon;
+use App\Scopes\ActiveScope;
 use QCod\ImageUp\HasImageUploads;
 use Spatie\MediaLibrary\HasMedia;
 use Illuminate\Database\Eloquent\Model;
@@ -83,6 +83,11 @@ class Tag extends Model implements HasMedia, Auditable
     public function likes()
     {
         return $this->morphMany(Like::class, 'likeable');
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
     }
     # </editor-fold>
 

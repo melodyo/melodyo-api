@@ -34,7 +34,9 @@ class TagIndexController extends Controller
      */
     public function __invoke(TagIndexRequest $request)
     {
-        $tags = QueryBuilder::for($this->query)->paginate();
+        $tags = QueryBuilder::for($this->query)
+            ->allowedIncludes('category')
+            ->paginate();
 
         return TagIndexResource::collection($tags);
     }

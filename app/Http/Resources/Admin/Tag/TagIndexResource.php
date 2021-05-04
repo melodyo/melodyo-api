@@ -4,6 +4,7 @@ namespace App\Http\Resources\Admin\Tag;
 
 use App\Models\Tag;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Admin\Category\CategoryIndexResource;
 
 /**
  * Class TagIndexResource
@@ -32,6 +33,7 @@ class TagIndexResource extends JsonResource
             "image"       => $this->getImage(),
             "created_at"  => $this->created_at,
             "updated_at"  => $this->updated_at,
+            "category"    => CategoryIndexResource::make($this->whenLoaded('category')),
         ];
     }
 }
