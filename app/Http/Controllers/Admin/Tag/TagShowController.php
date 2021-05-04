@@ -11,27 +11,14 @@ use App\Http\Resources\Admin\Tag\TagShowResource;
 
 class TagShowController extends Controller
 {
-    private \Illuminate\Database\Eloquent\Builder $query;
-
-    /**
-     * TagShowController constructor.
-     */
-    public function __construct()
-    {
-        $this->query = Tag::query()->withoutGlobalScope(ActiveScope::class);
-    }
-
     /**
      * Handle the incoming request.
      * @param TagShowRequest $request
-     * @param int $tagId
+     * @param Tag $tag
      * @return TagShowResource
      */
-    public function __invoke(TagShowRequest $request, int $tagId)
+    public function __invoke(TagShowRequest $request, Tag $tag)
     {
-        $tag = QueryBuilder::for($this->query)
-            ->findOrFail($tagId);
-
         return TagShowResource::make($tag);
     }
 }
