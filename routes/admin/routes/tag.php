@@ -25,7 +25,7 @@ Route::delete('/{any_tag}', [
     'as'   => 'delete',
 ]);
 
-Route::post('/{any_category}/image', [
+Route::post('/{any_tag}/image', [
     'uses' => 'TagImageController',
     'as'   => 'image',
 ]);
