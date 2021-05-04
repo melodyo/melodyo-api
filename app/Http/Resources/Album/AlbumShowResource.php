@@ -3,6 +3,7 @@
 namespace App\Http\Resources\Album;
 
 use App\Models\Album;
+use App\Http\Resources\Tag\TagIndexResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 use App\Http\Resources\Music\MusicIndexResource;
 use App\Http\Resources\Artist\ArtistIndexResource;
@@ -37,8 +38,9 @@ class AlbumShowResource extends JsonResource
             'released_at'  => $this->released_at ? $this->released_at->format('Y-m-d') : null,
             'is_liked'     => $this->isLiked(),
             'likes_count'  => $this->likes_count ?? 0,
-            "artists"      => ArtistIndexResource::collection($this->whenLoaded('artists')),
+            "tags"         => TagIndexResource::collection($this->whenLoaded('tags')),
             "musics"       => MusicIndexResource::collection($this->whenLoaded('musics')),
+            "artists"      => ArtistIndexResource::collection($this->whenLoaded('artists')),
         ];
     }
 }
