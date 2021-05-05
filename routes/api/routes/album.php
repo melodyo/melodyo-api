@@ -20,7 +20,7 @@ Route::post('/{album}/report', [
     'as'   => 'report',
 ]);
 
-Route::post('/{album}/similar', [
+Route::get('/{album}/similar', [
     'uses' => 'AlbumSimilarController',
     'as'   => 'similar',
 ]);

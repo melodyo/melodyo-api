@@ -18,7 +18,8 @@ class AlbumSimilarController extends Controller
      */
     public function __invoke(Request $request, Album $album)
     {
-        $albums = $album->tags()->first()->albums()->orderBy('created_at', 'desc')->limit(8)->get();
+        $albumTag = $album->tags()->first();
+        $albums = $albumTag ? $albumTag->albums()->orderBy('created_at', 'desc')->limit(8)->get() : [];
         return AlbumIndexResource::collection($albums);
     }
 }
