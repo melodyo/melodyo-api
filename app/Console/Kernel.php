@@ -27,7 +27,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        $schedule->job(new RemoveUnscrappedAlbumJob)->everyThreeHours();
+        $schedule->job(new RemoveUnscrappedAlbumJob, 'mid')->everyThreeHours();
         $schedule->command('backup:run')->everyTwoHours();
         $schedule->command('backup:clean')->daily()->at('03:00');
     }
