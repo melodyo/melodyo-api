@@ -55,7 +55,6 @@ COPY docker/php-fpm/xlaravel.pool.conf /usr/local/etc/php-fpm.d
 # SUPERVISOR:
 ###########################################################################
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
-COPY docker/php-worker/supervisord.d /etc/supervisord.d
 
 # Create system user to run Composer and Artisan Commands
 RUN useradd -G www-data,root -u $uid -d /home/$user $user
