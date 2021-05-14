@@ -53,9 +53,9 @@ RUN crontab /etc/cron.d/*
 # Copy existing application directory contents to the working directory
 COPY . .
 
+VOLUME /app/storage
+
 # Create system user to run Composer and Artisan Commands
 RUN chown -R www-data:www-data /app
-
-VOLUME /app/storage
 
 USER www-data
