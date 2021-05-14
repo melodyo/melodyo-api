@@ -24,7 +24,7 @@ class VersionIndexController extends Controller
         return response()->json([
             'data'    => [
                 'status' => $version->type,
-                'link'   => 'https://melodyo.org'
+                'link'   => 'https://myket.ir/app/com.melodyo'
             ],
             'message' => Lang::get('messages.version.type.' . $version->type),
         ]);

@@ -13,9 +13,12 @@ RUN apt-get update && apt-get install -y \
     unzip \
     ffmpeg \
     libpng-dev \
+    libzip-dev \
     libonig-dev \
     libxml2-dev \
-    libzip-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    libjpeg62-turbo-dev \
     mariadb-client \
     supervisor
 
