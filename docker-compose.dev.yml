@@ -3,16 +3,12 @@ version: "3.7"
 services:
   app:
     build:
-      args:
-        user: ${APP_USER}
-        uid: ${APP_USER_ID}
       context: .
     image: melodyo/melodyo-dev-api
     container_name: melodyo-dev-api
     restart: always
-    working_dir: /var/www
     volumes:
-      - melodyo-dev-storage:/var/www/storage
+      - melodyo-dev-storage:/app/storage
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-dev-backend
@@ -36,7 +32,7 @@ services:
     container_name: melodyo-dev-api-nginx
     restart: unless-stopped
     volumes:
-      - ./:/var/www
+      - ./:/app
       - ./nginx:/etc/nginx/conf.d
     networks:
       - melodyo-dev-backend

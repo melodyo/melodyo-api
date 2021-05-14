@@ -10,9 +10,8 @@ services:
     image: melodyo/melodyo-api
     container_name: melodyo-api
     restart: always
-    working_dir: /var/www
     volumes:
-      - melodyo-storage:/var/www/storage
+      - melodyo-storage:/app/storage
       - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-backend
@@ -36,7 +35,7 @@ services:
     container_name: melodyo-api-nginx
     restart: unless-stopped
     volumes:
-      - ./:/var/www
+      - ./:/app
       - ./nginx:/etc/nginx/conf.d
     networks:
       - melodyo-backend
