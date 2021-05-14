@@ -13,14 +13,13 @@ RUN apt-get update && apt-get install -y \
     unzip \
     ffmpeg \
     libpng-dev \
+    libzip-dev \
     libonig-dev \
     libxml2-dev \
     libjpeg-dev \
-    libzip-dev \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
     mariadb-client \
-    jpegoptim optipng pngquant gifsicle \
     supervisor
 
 # Clear cache
