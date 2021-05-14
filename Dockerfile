@@ -5,6 +5,7 @@ WORKDIR /app
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
+    build-essential \
     git \
     zip \
     vim \
@@ -17,7 +18,10 @@ RUN apt-get update && apt-get install -y \
     libxml2-dev \
     libjpeg-dev \
     libzip-dev \
+    libfreetype6-dev \
+    libjpeg62-turbo-dev \
     mariadb-client \
+    jpegoptim optipng pngquant gifsicle \
     supervisor
 
 # Clear cache
