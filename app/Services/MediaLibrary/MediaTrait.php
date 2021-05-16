@@ -2,12 +2,19 @@
 
 namespace App\Services\MediaLibrary;
 
+use Spatie\Image\Manipulations;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 trait MediaTrait
 {
     use InteractsWithMedia;
+
+    protected $mediaConversionSizes = [
+        'sm' => 100,
+        'md' => 250,
+        'lg' => 500,
+    ];
 
     public function getImage()
     {
@@ -27,8 +34,14 @@ trait MediaTrait
 
     public function registerMediaConversions(Media $media = null): void
     {
-        $this->addMediaConversion('sm')->width(100)->queued();
-        $this->addMediaConversion('md')->width(250)->queued();
-        $this->addMediaConversion('lg')->width(500)->queued();
+        $this->addMediaConversion('sm')
+            ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['sm'], $this->mediaConversionSizes['sm'])
+            ->queued();
+        $this->addMediaConversion('md')
+            ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['md'], $this->mediaConversionSizes['md'])
+            ->queued();
+        $this->addMediaConversion('lg')
+            ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['lg'], $this->mediaConversionSizes['lg'])
+            ->queued();
     }
 }

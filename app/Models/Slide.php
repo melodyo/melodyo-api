@@ -23,4 +23,14 @@ class Slide extends Model implements HasMedia
     protected $guarded = ['id'];
 
     protected $with = ['media'];
+
+    public function __construct(array $attributes = [])
+    {
+        parent::__construct($attributes);
+        $this->mediaConversionSizes = [
+            'sm' => 250,
+            'md' => 500,
+            'lg' => 1000,
+        ];
+    }
 }
