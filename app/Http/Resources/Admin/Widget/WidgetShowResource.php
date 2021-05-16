@@ -29,6 +29,7 @@ class WidgetShowResource extends JsonResource
             'style'      => $this->style,
             'query'      => $this->query,
             'order'      => $this->order,
+            'lang'       => $this->lang,
             'updated_at' => $this->updated_at,
             'created_at' => $this->created_at,
         ];
