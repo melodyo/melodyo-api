@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  * @property string type
  * @property string style
  * @property string query
+ * @property string lang
  * @property integer order
  */
 class Widget extends Model

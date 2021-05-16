@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Lang;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 /**
  * Class Page
@@ -22,6 +23,11 @@ class Page extends Model
 
     #-------------------------------------##   <editor-fold desc="The RelationShips">   ##----------------------------------------------------#
     public function widgets()
+    {
+        return $this->hasMany(Widget::class)->where('lang', Lang::locale());
+    }
+
+    public function allWidgets()
     {
         return $this->hasMany(Widget::class);
     }

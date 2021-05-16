@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\Widget;
 
+use App\Enums\Widget\WidgetLangEnum;
 use Illuminate\Validation\Rule;
 use App\Enums\Widget\WidgetTypeEnum;
 use Illuminate\Foundation\Http\FormRequest;
@@ -31,12 +32,14 @@ class WidgetStoreRequest extends FormRequest
             'type'    => 'required|string|in:' . WidgetTypeEnum::implode(),
             'style'   => 'string|max:255',
             'query'   => 'string|max:255',
+            'lang'    => 'string|in:' . WidgetLangEnum::implode(),
             'order'   => [
                 'required',
                 'integer',
                 Rule::unique('widgets')
-                    ->where('page_id', request('page_id'))
+                    ->where('lang', request('lang'))
                     ->where('order', request('order'))
+                    ->where('page_id', request('page_id'))
             ],
         ];
     }

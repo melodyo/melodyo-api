@@ -16,7 +16,7 @@ class WidgetIndexResource extends JsonResource
     /**
      * Transform the resource into an array.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return array
      */
     public function toArray($request)
@@ -29,6 +29,7 @@ class WidgetIndexResource extends JsonResource
             'style'      => $this->style,
             'query'      => $this->query,
             'order'      => $this->order,
+            'lang'       => $this->lang,
             'updated_at' => $this->updated_at,
             'created_at' => $this->created_at,
         ];
