@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\Widget\WidgetTypeEnum;
+use App\Enums\Widget\WidgetLangEnum;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -21,10 +22,11 @@ class CreateWidgetsTable extends Migration
             $table->enum('type', WidgetTypeEnum::values());
             $table->string('style')->nullable();
             $table->string('query')->nullable();
+            $table->enum('lang', WidgetLangEnum::values())->default(WidgetLangEnum::EN);
             $table->tinyInteger('order');
             $table->timestamps();
 
-            $table->unique(['page_id', 'order']);
+            $table->unique(['page_id', 'order', 'lang']);
 
             $table->foreign('page_id')
                 ->references('id')
