@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Page\Widget;
 
+use Lang;
 use App\Models\Page;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -18,7 +19,10 @@ class WidgetIndexController extends Controller
      */
     public function __invoke(Request $request, Page $page)
     {
-        $widgets = $page->widgets()->orderBy('order')->paginate();
+        $widgets = $page->widgets()
+            ->where('lang', Lang::locale())
+            ->orderBy('order')
+            ->paginate();
         return WidgetIndexResource::collection($widgets);
     }
 }
