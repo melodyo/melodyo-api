@@ -25,9 +25,16 @@ Route::get('/{album}/similar', [
     'as'   => 'similar',
 ]);
 
-Route::group(['namespace' => 'Music', 'as' => 'musics.'], function () {
-    Route::get('/{album}/musics', [
+Route::group(['prefix' => '{album}', 'namespace' => 'Music', 'as' => 'musics.'], function () {
+    Route::get('musics', [
         'uses' => 'AlbumMusicController',
         'as'   => 'index',
+    ]);
+});
+
+Route::group(['prefix' => '{album}', 'namespace' => 'Comment', 'as' => 'comments.'], function () {
+    Route::post('comments', [
+        'uses' => 'CommentStoreController',
+        'as'   => 'store',
     ]);
 });

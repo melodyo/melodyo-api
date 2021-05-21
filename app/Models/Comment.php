@@ -17,9 +17,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $album_id
  * @property integer $commentable_id
  * @property string $commentable_type
- * @property string $body
- * @property boolean $like
- * @property boolean $dislike
+ * @property string $description
  * @property boolean $status
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -38,7 +36,7 @@ class Comment extends Model
 {
     use SoftDeletes;
 
-    protected $guarded = ['id', 'user_id'];
+    protected $guarded = ['id'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
