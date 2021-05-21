@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use App\Scopes\Comment\StatusScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -14,6 +15,7 @@ use Illuminate\Database\Eloquent\Builder;
  * @property integer $id
  * @property integer $user_id
  * @property integer $album_id
+ * @property integer $parent_id
  * @property integer $commentable_id
  * @property string $commentable_type
  * @property string $description
@@ -34,6 +36,18 @@ use Illuminate\Database\Eloquent\Builder;
 class Comment extends Model
 {
     protected $guarded = ['id'];
+
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new StatusScope);
+    }
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
