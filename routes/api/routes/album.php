@@ -33,8 +33,6 @@ Route::group(['prefix' => '{album}', 'namespace' => 'Music', 'as' => 'musics.'],
 });
 
 Route::group(['prefix' => '{album}', 'namespace' => 'Comment', 'as' => 'comments.'], function () {
-    Route::post('comments', [
-        'uses' => 'CommentStoreController',
-        'as'   => 'store',
-    ]);
+    Route::get('comments', 'CommentIndexController')->name('index');
+    Route::post('comments', 'CommentStoreController')->name('store');
 });

@@ -5,7 +5,6 @@ namespace App\Models;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class Comment
@@ -34,8 +33,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Comment extends Model
 {
-    use SoftDeletes;
-
     protected $guarded = ['id'];
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
