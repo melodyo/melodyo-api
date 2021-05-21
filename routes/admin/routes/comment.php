@@ -5,22 +5,12 @@ Route::get('', [
     'as'   => 'index',
 ]);
 
-Route::post('/', [
-    'uses' => 'CommentStoreController',
-    'as'   => 'store',
-]);
-
-Route::get('/{comment}', [
+Route::get('/{any_comment}', [
     'uses' => 'CommentShowController',
     'as'   => 'show',
 ]);
 
-Route::patch('/{comment}', [
+Route::patch('/{any_comment}', [
     'uses' => 'CommentUpdateController',
     'as'   => 'update',
-]);
-
-Route::delete('/{comment}', [
-    'uses' => 'CommentDeleteController',
-    'as'   => 'delete',
 ]);

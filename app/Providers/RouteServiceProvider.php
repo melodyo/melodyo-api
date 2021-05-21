@@ -2,13 +2,15 @@
 
 namespace App\Providers;
 
+use App\Models\Comment;
+use App\Models\Tag;
 use App\Models\Album;
+use App\Models\Music;
 use App\Models\Artist;
 use App\Models\Category;
-use App\Models\Music;
-use App\Models\Tag;
 use App\Scopes\ActiveScope;
 use App\Scopes\Album\StatusScope;
+use App\Scopes\Comment\StatusScope as CommentStatusScope;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +55,9 @@ class RouteServiceProvider extends ServiceProvider
         });
         Route::bind('any_category', function($id) {
             return Category::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
+        });
+        Route::bind('any_comment', function($id) {
+            return Comment::withoutGlobalScope(CommentStatusScope::class)->findOrFail($id);
         });
     }
 
