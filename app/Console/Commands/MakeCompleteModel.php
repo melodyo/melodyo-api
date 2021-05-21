@@ -50,8 +50,8 @@ class MakeCompleteModel extends Command
 
 
 
-        if ($this->option('prefix') || $this->option('all')) {
-            Artisan::call("make:model Models/{$model}");
+        if ($this->option('model') || $this->option('all')) {
+            Artisan::call("make:model {$model}");
             $this->info('Model created successfully.');
         }
 

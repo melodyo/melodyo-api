@@ -33,6 +33,11 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('categories.')
         ->group(admin_route_path('category'));
 
+    Route::namespace('Comment')
+        ->prefix('comments')
+        ->as('comments.')
+        ->group(admin_route_path('comment'));
+
     Route::namespace('Slide')
         ->prefix('slides')
         ->as('slides.')

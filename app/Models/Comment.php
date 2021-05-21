@@ -3,9 +3,9 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use App\Scopes\Comment\StatusScope;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
  * Class Comment
@@ -15,11 +15,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property integer $id
  * @property integer $user_id
  * @property integer $album_id
+ * @property integer $parent_id
  * @property integer $commentable_id
  * @property string $commentable_type
- * @property string $body
- * @property boolean $like
- * @property boolean $dislike
+ * @property string $description
  * @property boolean $status
  * @property Carbon $created_at
  * @property Carbon $updated_at
@@ -36,9 +35,19 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Comment extends Model
 {
-    use SoftDeletes;
+    protected $guarded = ['id'];
 
-    protected $guarded = ['id', 'user_id'];
+    /**
+     * The "booted" method of the model.
+     *
+     * @return void
+     */
+    protected static function booted()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new StatusScope);
+    }
 
     #-------------------------------------##   <editor-fold desc="The RelationShip">   ##----------------------------------------------------#
     public function user()
