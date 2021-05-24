@@ -48,12 +48,7 @@ services:
     build: ./docker/phpmyadmin
     container_name: melodyo-dev-phpmyadmin
     environment:
-      PMA_HOST: db
-      PMA_USER: ${DB_USERNAME}
-      PMA_PASSWORD: ${DB_PASSWORD}
-      MYSQL_USER: ${DB_USERNAME}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      PMA_ARBITRARY: 1
     ports:
       - "${PMA_PORT}:80"
     depends_on:
