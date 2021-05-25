@@ -44,17 +44,6 @@ services:
       - melodyo-dev-redis:/data
     networks:
       - melodyo-dev-backend
-  phpmyadmin:
-    build: ./docker/phpmyadmin
-    container_name: melodyo-dev-phpmyadmin
-    environment:
-      PMA_ARBITRARY: 1
-    ports:
-      - "${PMA_PORT}:80"
-    depends_on:
-      - db
-    networks:
-      - melodyo-dev-backend
 
 networks:
   melodyo-dev-backend:
