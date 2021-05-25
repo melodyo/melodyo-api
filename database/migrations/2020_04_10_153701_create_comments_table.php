@@ -17,11 +17,10 @@ class CreateCommentsTable extends Migration
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id');
-            $table->foreignId('parent_id')->nullable();
+            $table->foreignId('parent_id')->index()->nullable();
             $table->morphs('commentable');
-            $table->string('body', 512);
+            $table->string('description', 255);
             $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::NEW);
-            $table->softDeletes();
             $table->timestamps();
 
             $table->foreign('user_id')

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Comment;
+namespace App\Http\Requests\Album\Comment;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -13,7 +13,7 @@ class CommentStoreRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,8 @@ class CommentStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'parent_id'   => 'sometimes|exists:comments,id',
+            'description' => 'required|string|max:255'
         ];
     }
 }

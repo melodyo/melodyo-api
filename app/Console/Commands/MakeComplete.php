@@ -43,19 +43,20 @@ class MakeComplete extends Command
     public function handle()
     {
         $name = Str::ucfirst(Str::camel($this->argument('name')));
+        $prefix = $this->option('prefix') ? $this->option('prefix') . '/' : '';
 
         if ($this->option('controller') || $this->option('all')) {
-            Artisan::call("make:controller {$name}Controller -i");
+            Artisan::call("make:controller {$prefix}{$name}Controller -i");
             $this->info('Controller created successfully.');
         }
 
         if ($this->option('resource') || $this->option('all')) {
-            Artisan::call("make:resource {$name}Resource");
+            Artisan::call("make:resource {$prefix}{$name}Resource");
             $this->info('Resource created successfully.');
         }
 
         if ($this->option('request') || $this->option('all')) {
-            Artisan::call("make:request {$name}Request");
+            Artisan::call("make:request {$prefix}{$name}Request");
             $this->info('Request created successfully.');
         }
     }

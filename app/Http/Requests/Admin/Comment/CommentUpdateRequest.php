@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Requests\Comment;
+namespace App\Http\Requests\Admin\Comment;
 
+use App\Enums\Comment\CommentStatusEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
-class CommentIndexRequest extends FormRequest
+class CommentUpdateRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -13,7 +14,7 @@ class CommentIndexRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +25,7 @@ class CommentIndexRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'status' => 'required|string|in:' . CommentStatusEnum::implode()
         ];
     }
 }
