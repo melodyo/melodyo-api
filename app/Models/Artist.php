@@ -52,6 +52,8 @@ class Artist extends Model implements HasMedia, Auditable
         'active'
     ];
 
+    protected $casts = ['active' => 'boolean'];
+
     protected static function boot()
     {
         parent::boot();

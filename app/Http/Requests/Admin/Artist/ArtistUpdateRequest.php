@@ -44,6 +44,7 @@ class ArtistUpdateRequest extends FormRequest
             'name_en' => 'sometimes|string|max:191',
             'slug'    => 'sometimes|string|unique:artists,slug,' . request()->id,
             'bio'     => 'sometimes|string',
+            'active'  => 'sometimes|boolean',
         ];
     }
 

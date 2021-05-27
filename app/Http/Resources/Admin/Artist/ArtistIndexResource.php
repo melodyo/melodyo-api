@@ -30,6 +30,8 @@ class ArtistIndexResource extends JsonResource
             'active'  => $this->active,
             'name_fa' => $this->name_fa,
             'name_en' => $this->name_en,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
         ];
     }
 }

@@ -46,7 +46,9 @@ class ArtistIndexController extends Controller
         $artist = QueryBuilder::for($this->query)
             ->allowedSorts('name_en', 'name_fa')
             ->allowedFilters([
+                'name_en',
                 AllowedFilter::exact('id'),
+                AllowedFilter::exact('active'),
             ])
             ->paginate();
 
