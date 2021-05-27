@@ -25,7 +25,7 @@ class AlbumImageController extends Controller
             ->toMediaCollection('image');
 
         return response()->json([
-            'data'    => $album->getFirstMediaUrl('image'),
+            'data'    => $album->getImage(),
             'message' => Lang::get('messages.album.image')
         ], 200);
     }
