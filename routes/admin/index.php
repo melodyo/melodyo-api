@@ -3,7 +3,6 @@
 Route::namespace('Auth')
     ->prefix('auth')
     ->as('admin.auth.')
-    ->middleware('throttle:5,1')
     ->group(admin_route_path('auth'));
 
 Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'], function () {
