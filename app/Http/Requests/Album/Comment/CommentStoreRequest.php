@@ -24,8 +24,8 @@ class CommentStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'parent_id'   => 'sometimes|exists:comments,id',
-            'description' => 'required|string|max:255'
+            'parent_id' => 'sometimes|exists:comments,id',
+            'message'   => 'required|string|max:255'
         ];
     }
 }

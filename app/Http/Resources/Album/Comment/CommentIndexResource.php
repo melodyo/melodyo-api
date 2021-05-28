@@ -23,12 +23,12 @@ class CommentIndexResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "user_id"     => $this->user_id,
-            "description" => $this->description,
-            "created_at"  => $this->created_at,
-            "updated_at"  => $this->updated_at,
-            "user"        => UserShowResource::make($this->whenLoaded('user')),
+            "id"         => $this->id,
+            "user_id"    => $this->user_id,
+            "message"    => $this->message,
+            "created_at" => $this->created_at,
+            "updated_at" => $this->updated_at,
+            "user"       => UserShowResource::make($this->whenLoaded('user')),
         ];
     }
 }

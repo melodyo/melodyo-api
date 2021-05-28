@@ -22,10 +22,10 @@ class CommentShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "description" => $this->description,
-            "updated_at"  => $this->updated_at,
-            "created_at"  => $this->created_at,
+            "id"         => $this->id,
+            "message"    => $this->message,
+            "updated_at" => $this->updated_at,
+            "created_at" => $this->created_at,
         ];
     }
 }
