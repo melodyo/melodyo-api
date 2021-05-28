@@ -1,5 +1,10 @@
 <?php
 
+Route::get('', [
+    'uses' => 'ScrapperIndexController',
+    'as'   => 'index',
+]);
+
 Route::post('check', [
     'uses' => 'ScrapperCheckController',
     'as'   => 'check',
