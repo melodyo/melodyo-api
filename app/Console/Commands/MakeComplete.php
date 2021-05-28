@@ -17,7 +17,8 @@ class MakeComplete extends Command
                                 {--a|all : Create new controller, resource and request for the route}
                                 {--c|controller : Create new controller for the route}
                                 {--s|resource : Create new resource for the route}
-                                {--r|request : Create new request for the route}';
+                                {--r|request : Create new request for the route}
+                                {--p|prefix= : prefix path}';
 
     /**
      * The console command description.
