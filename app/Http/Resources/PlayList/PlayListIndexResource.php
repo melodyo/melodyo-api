@@ -3,7 +3,7 @@
 namespace App\Http\Resources\PlayList;
 
 use App\Models\PlayList;
-use App\Http\Resources\User\UserIndexResource;
+use App\Http\Resources\User\UserPublicResource;
 use App\Http\Resources\Music\MusicIndexResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -31,7 +31,7 @@ class PlayListIndexResource extends JsonResource
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
             "is_liked"   => $this->isLiked(),
-            "user"       => UserIndexResource::make($this->whenLoaded('user')),
+            "user"       => UserPublicResource::make($this->whenLoaded('user')),
             "musics"     => MusicIndexResource::collection($this->whenLoaded('musics')),
         ];
     }
