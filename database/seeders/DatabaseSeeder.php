@@ -16,10 +16,12 @@ class DatabaseSeeder extends DBSeeder
     {
         $dumps = [
             'admins',
+            'albums',
             'artists',
             'categories',
             'tags',
             'media',
+            'users',
         ];
 
         $this->start();
