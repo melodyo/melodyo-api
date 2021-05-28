@@ -58,7 +58,7 @@ class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
         return $this->hasMany(Like::class);
     }
 
-    public function info()
+    public function info(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(UserInfo::class);
     }

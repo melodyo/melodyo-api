@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\Comment\CommentStatusEnum;
 use App\Models\User;
 use App\Models\Comment;
 use Illuminate\Auth\Access\HandlesAuthorization;
@@ -30,7 +31,7 @@ class CommentPolicy
      */
     public function view(User $user, Comment $comment)
     {
-        //
+        return $comment->user_id === $user->id || $comment->status === CommentStatusEnum::ACCEPTED;
     }
 
     /**

@@ -28,6 +28,7 @@ class CommentShowResource extends JsonResource
             "message"    => $this->message,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
+            'children' => CommentShowResource::collection($this->whenLoaded('children'))
         ];
     }
 }

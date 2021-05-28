@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Comment;
 
+use Gate;
+use App\Models\Comment;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CommentShowRequest extends FormRequest
@@ -13,7 +15,8 @@ class CommentShowRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        $commentId = request('comment')->id;
+        return Gate::allows('view', Comment::findOrFail($commentId));
     }
 
     /**

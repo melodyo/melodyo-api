@@ -19,6 +19,7 @@ class CommentDeleteController extends Controller
     public function __invoke(CommentDeleteRequest $request, Comment $comment)
     {
         $comment->delete();
+
         return response()->json([
             'message' => Lang::get('messages.comment.delete')
         ], 202);

@@ -3,7 +3,7 @@
 namespace App\Http\Resources\Album\Comment;
 
 use App\Models\Comment;
-use App\Http\Resources\User\UserShowResource;
+use App\Http\Resources\User\UserPublicResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
@@ -28,7 +28,7 @@ class CommentIndexResource extends JsonResource
             "message"    => $this->message,
             "created_at" => $this->created_at,
             "updated_at" => $this->updated_at,
-            "user"       => UserShowResource::make($this->whenLoaded('user')),
+            "user"       => UserPublicResource::make($this->whenLoaded('user')),
         ];
     }
 }
