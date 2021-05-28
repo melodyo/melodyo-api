@@ -14,6 +14,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 /**
  * Class User
  * @package App\Models
+ *
+ * @property int id
  */
 class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
 {
