@@ -19,7 +19,7 @@ class ScrapperIndexController extends Controller
     public function __invoke(Request $request)
     {
         $scrappers = QueryBuilder::for(Scrapper::query())
-            ->allowedFilters(['url', 'status'])
+            ->allowedFilters(['url', 'status', 'commentable_type'])
             ->paginate();
         return ScrapperIndexResource::collection($scrappers);
     }
