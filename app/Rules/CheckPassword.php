@@ -2,20 +2,21 @@
 
 namespace App\Rules;
 
-use Auth;
 use Hash;
 use Illuminate\Contracts\Validation\Rule;
 
 class CheckPassword implements Rule
 {
+    private string $password;
+
     /**
      * Create a new rule instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($password)
     {
-        //
+        $this->password = $password;
     }
 
     /**
@@ -28,7 +29,7 @@ class CheckPassword implements Rule
      */
     public function passes($attribute, $value)
     {
-        return Hash::check($value, Auth::guard('api')->user()->password);
+        return Hash::check($value, $this->password);
     }
 
     /**

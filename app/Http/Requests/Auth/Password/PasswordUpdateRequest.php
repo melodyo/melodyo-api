@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth\Password;
 
+use Auth;
 use App\Rules\CheckPassword;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -29,7 +30,7 @@ class PasswordUpdateRequest extends FormRequest
     {
         return [
             'password'     => 'required|min:8',
-            'old_password' => ['required', 'min:8', new CheckPassword]
+            'old_password' => ['required', 'min:8', new CheckPassword(Auth::guard('api')->user()->password)]
         ];
     }
 }
