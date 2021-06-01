@@ -9,7 +9,6 @@ services:
     restart: always
     volumes:
       - melodyo-storage:/app/storage
-      - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-backend
   db:

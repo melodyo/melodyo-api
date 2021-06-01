@@ -40,6 +40,7 @@ COPY docker/php/laravel.ini /usr/local/etc/php/conf.d
 COPY docker/php-fpm/xlaravel.pool.conf /usr/local/etc/php-fpm.d
 
 # Copy Supervisor Config
+COPY docker/php-worker/supervisord.d /etc/supervisord.d
 COPY docker/php-worker/supervisord.conf /etc/supervisord.conf
 
 # Copy Crontab Config
