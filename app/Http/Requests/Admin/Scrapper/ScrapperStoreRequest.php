@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin\Scrapper;
 
+use App\Enums\Scrapper\ScrapperStatusEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
@@ -10,7 +11,7 @@ use Illuminate\Foundation\Http\FormRequest;
  *
  * @property string url
  */
-class ScrapperFailedRequest extends FormRequest
+class ScrapperStoreRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -30,7 +31,8 @@ class ScrapperFailedRequest extends FormRequest
     public function rules()
     {
         return [
-            'url' => 'required|url|unique:scrappers,url'
+            'url'    => 'required|url|unique:scrappers,url',
+            'status' => 'required|string|in:' . ScrapperStatusEnum::implode()
         ];
     }
 }

@@ -6,9 +6,9 @@ use Lang;
 use App\Models\Scrapper;
 use App\Http\Controllers\Controller;
 use App\Enums\Scrapper\ScrapperStatusEnum;
-use App\Http\Requests\Admin\Scrapper\ScrapperFailedRequest;
+use App\Http\Requests\Admin\Scrapper\ScrapperStoreRequest;
 
-class ScrapperFailedController extends Controller
+class ScrapperStoreController extends Controller
 {
     /**
      * Handle the incoming request.
@@ -16,12 +16,9 @@ class ScrapperFailedController extends Controller
      * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function __invoke(ScrapperFailedRequest $request)
+    public function __invoke(ScrapperStoreRequest $request)
     {
-        $scrapper = Scrapper::create([
-            'url'    => $request->url,
-            'status' => ScrapperStatusEnum::FIELD
-        ]);
+        $scrapper = Scrapper::create($request->validated());
 
         return response()->json([
             'data'    => $scrapper,

@@ -15,7 +15,6 @@ class AlbumObserver
      */
     public function created(Album $album)
     {
-        //
     }
 
     /**
@@ -26,7 +25,6 @@ class AlbumObserver
      */
     public function updated(Album $album)
     {
-        //
     }
 
     /**
@@ -37,8 +35,6 @@ class AlbumObserver
      */
     public function deleted(Album $album)
     {
-        if (Storage::disk('musics')->exists("musics/{$album->id}"))
-            Storage::disk('musics')->deleteDir("musics/{$album->id}");
     }
 
     /**
@@ -49,7 +45,6 @@ class AlbumObserver
      */
     public function restored(Album $album)
     {
-        //
     }
 
     /**
