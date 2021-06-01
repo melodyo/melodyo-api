@@ -20,7 +20,16 @@ class DatabaseSeeder extends DBSeeder
             'artists',
             'categories',
             'tags',
+            'album_tag',
+            'artist_tag',
+            'album_artist',
+            'musics',
+            'music_sources',
             'media',
+            'pages',
+            'slides',
+            'widgets',
+            'versions',
             'users',
         ];
 
