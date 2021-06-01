@@ -6,7 +6,7 @@ use App\Enums\Enum;
 
 final class CommentStatusEnum extends Enum
 {
-    const NEW = 'new';
+    const INITIALIZED = 'initialized';
     const ACCEPTED = 'accepted';
     const REJECTED = 'rejected';
 }

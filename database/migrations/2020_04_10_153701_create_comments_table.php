@@ -19,8 +19,9 @@ class CreateCommentsTable extends Migration
             $table->foreignId('user_id');
             $table->foreignId('parent_id')->index()->nullable();
             $table->morphs('commentable');
-            $table->string('description', 255);
-            $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::NEW);
+            $table->string('message', 255);
+            $table->enum('status', CommentStatusEnum::values())->default(CommentStatusEnum::INITIALIZED);
+            $table->softDeletes();
             $table->timestamps();
 
             $table->foreign('user_id')

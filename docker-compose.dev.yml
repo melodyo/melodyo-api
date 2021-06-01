@@ -9,7 +9,6 @@ services:
     restart: always
     volumes:
       - melodyo-dev-storage:/app/storage
-      - ./docker/php-worker/supervisord.d:/etc/supervisord.d
     networks:
       - melodyo-dev-backend
   db:
@@ -25,6 +24,8 @@ services:
       SERVICE_NAME: mysql
     volumes:
       - melodyo-dev-db:/var/lib/mysql
+    ports:
+    - 3259:3306
     networks:
       - melodyo-dev-backend
   nginx:

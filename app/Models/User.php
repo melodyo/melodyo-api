@@ -14,6 +14,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 /**
  * Class User
  * @package App\Models
+ *
+ * @property int id
  */
 class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
 {
@@ -56,7 +58,7 @@ class User extends Authenticatable implements JWTSubject, HasMedia, Auditable
         return $this->hasMany(Like::class);
     }
 
-    public function info()
+    public function info(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(UserInfo::class);
     }

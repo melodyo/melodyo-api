@@ -28,7 +28,7 @@ class CommentIndexResource extends JsonResource
             "parent_id"        => $this->parent_id,
             "commentable_type" => $this->commentable_type,
             "commentable_id"   => $this->commentable_id,
-            "description"      => $this->description,
+            "message"          => $this->message,
             "status"           => $this->status,
             "created_at"       => $this->created_at,
             "updated_at"       => $this->updated_at,

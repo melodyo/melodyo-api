@@ -20,7 +20,6 @@ class CommentIndexController extends Controller
     public function __invoke(CommentIndexRequest $request)
     {
         $comments = Comment::query()
-            ->withoutGlobalScope(StatusScope::class)
             ->with('user')
             ->paginate();
         return CommentIndexResource::collection($comments);

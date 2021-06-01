@@ -29,6 +29,11 @@ Route::group(['middleware' => ['auth:api', 'throttle:60,1']], function () {
         ->as('categories.')
         ->group(v1_route_path('category'));
 
+    Route::namespace('Comment')
+        ->prefix('comments')
+        ->as('comments.')
+        ->group(v1_route_path('comment'));
+
     Route::namespace('Album')
         ->prefix('albums')
         ->as('albums.')

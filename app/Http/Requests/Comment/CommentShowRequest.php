@@ -1,16 +1,12 @@
 <?php
 
-namespace App\Http\Requests\Admin\Scrapper;
+namespace App\Http\Requests\Comment;
 
+use Gate;
+use App\Models\Comment;
 use Illuminate\Foundation\Http\FormRequest;
 
-/**
- * Class ScrapperFailedRequest
- * @package App\Http\Requests\Admin\Scrapper
- *
- * @property string url
- */
-class ScrapperFailedRequest extends FormRequest
+class CommentShowRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -19,7 +15,8 @@ class ScrapperFailedRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        $commentId = request('comment')->id;
+        return Gate::allows('view', Comment::findOrFail($commentId));
     }
 
     /**
@@ -30,7 +27,7 @@ class ScrapperFailedRequest extends FormRequest
     public function rules()
     {
         return [
-            'url' => 'required|url|unique:scrappers,url'
+            //
         ];
     }
 }

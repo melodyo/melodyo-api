@@ -18,7 +18,11 @@ class CommentIndexController extends Controller
      */
     public function __invoke(CommentIndexRequest $request, Album $album)
     {
-        $comments = $album->comments()->with('user.info')->paginate();
+        $comments = $album
+            ->comments()
+            ->whereNull('parent_id')
+            ->with('user.info')
+            ->paginate();
         return CommentIndexResource::collection($comments);
     }
 }
