@@ -25,6 +25,8 @@ services:
       SERVICE_NAME: mysql
     volumes:
       - melodyo-db:/var/lib/mysql
+    ports:
+    - 3258:3306
     networks:
       - melodyo-backend
   nginx:
