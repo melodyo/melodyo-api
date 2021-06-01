@@ -24,6 +24,7 @@ class CommentShowResource extends JsonResource
         return [
             "id"         => $this->id,
             "message"    => $this->message,
+            "status"     => $this->status,
             "updated_at" => $this->updated_at,
             "created_at" => $this->created_at,
         ];
