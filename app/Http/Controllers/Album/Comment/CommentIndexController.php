@@ -22,7 +22,10 @@ class CommentIndexController extends Controller
             ->comments()
             ->whereNull('parent_id')
             ->with('user.info')
+            ->withCount('likes')
+            ->orderByDesc('id')
             ->paginate();
+
         return CommentIndexResource::collection($comments);
     }
 }

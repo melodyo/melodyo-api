@@ -20,9 +20,14 @@ class CommentShowController extends Controller
      */
     public function __invoke(CommentShowRequest $request, Comment $comment)
     {
-        $comment->load(['children' => function ($query) {
-            $query->where('status', CommentStatusEnum::ACCEPTED)->orWhere('user_id', Auth::id());
-        }]);
+        $comment
+            ->loadCount('likes')
+            ->load(['children' => function ($query) {
+                $query
+                    ->where('status', CommentStatusEnum::ACCEPTED)
+                    ->orWhere('user_id', Auth::id());
+            }]);
+
         return CommentShowResource::make($comment);
     }
 }
