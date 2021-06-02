@@ -22,11 +22,6 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('musics.')
         ->group(admin_route_path('music'));
 
-    Route::namespace('Tag')
-        ->prefix('tags')
-        ->as('tags.')
-        ->group(admin_route_path('tag'));
-
     Route::namespace('Category')
         ->prefix('categories')
         ->as('categories.')
@@ -51,6 +46,16 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->prefix('scrapper')
         ->as('scrapper.')
         ->group(admin_route_path('scrapper'));
+
+    Route::namespace('Tag')
+        ->prefix('tags')
+        ->as('tags.')
+        ->group(admin_route_path('tag'));
+
+    Route::namespace('User')
+        ->prefix('users')
+        ->as('users.')
+        ->group(admin_route_path('user'));
 
     Route::namespace('Validation')
         ->prefix('validation')
