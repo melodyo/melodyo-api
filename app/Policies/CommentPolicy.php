@@ -92,4 +92,16 @@ class CommentPolicy
     {
         //
     }
+
+    /**
+     * Determine whether the user can like the model.
+     *
+     * @param  \App\Models\User  $user
+     * @param  \App\Models\Comment  $comment
+     * @return mixed
+     */
+    public function like(User $user, Comment $comment)
+    {
+        return $comment->status === CommentStatusEnum::ACCEPTED;
+    }
 }
