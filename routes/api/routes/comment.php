@@ -1,16 +1,7 @@
 <?php
 
-Route::get('{comment}', [
-    'uses' => 'CommentShowController',
-    'as'   => 'show',
-]);
+Route::get('{comment}', 'CommentShowController')->name('show');
+Route::patch('{comment}', 'CommentUpdateController')->name('update');
+Route::delete('{comment}', 'CommentDeleteController')->name('delete');
 
-Route::patch('{comment}', [
-    'uses' => 'CommentUpdateController',
-    'as'   => 'update',
-]);
-
-Route::delete('{comment}', [
-    'uses' => 'CommentDeleteController',
-    'as'   => 'delete',
-]);
+Route::post('{comment}/like', 'CommentLikeController')->name('like');
