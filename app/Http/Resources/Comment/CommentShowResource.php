@@ -23,16 +23,16 @@ class CommentShowResource extends JsonResource
     public function toArray($request)
     {
         return [
-            "id"          => $this->id,
-            "user_id"     => $this->user_id,
-            "parent_id"   => $this->parent_id,
-            "status"      => $this->status,
-            "message"     => $this->message,
-            "updated_at"  => $this->updated_at,
-            "created_at"  => $this->created_at,
-            'likes_count' => $this->likes_count ?? 0,
-            "user"        => UserPublicResource::make($this->whenLoaded('user')),
-            'children'    => CommentShowResource::collection($this->whenLoaded('children'))
+            "id"             => $this->id,
+            "user_id"        => $this->user_id,
+            "parent_id"      => $this->parent_id,
+            "status"         => $this->status,
+            "message"        => $this->message,
+            "updated_at"     => $this->updated_at,
+            "created_at"     => $this->created_at,
+            "likes_count"    => $this->likes_count ?? 0,
+            "children_count" => $this->children_count ?? 0,
+            "user"           => UserPublicResource::make($this->whenLoaded('user')),
         ];
     }
 }

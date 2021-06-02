@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers\Comment;
 
-use Auth;
 use App\Models\Comment;
 use App\Http\Controllers\Controller;
-use App\Enums\Comment\CommentStatusEnum;
 use App\Http\Requests\Comment\CommentShowRequest;
 use App\Http\Resources\Comment\CommentShowResource;
 
@@ -20,13 +18,7 @@ class CommentShowController extends Controller
      */
     public function __invoke(CommentShowRequest $request, Comment $comment)
     {
-        $comment
-            ->loadCount('likes')
-            ->load(['children' => function ($query) {
-                $query
-                    ->where('status', CommentStatusEnum::ACCEPTED)
-                    ->orWhere('user_id', Auth::id());
-            }]);
+        $comment->loadCount('likes', 'children');
 
         return CommentShowResource::make($comment);
     }
