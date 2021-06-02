@@ -23,6 +23,7 @@ class UserPublicResource extends JsonResource
     {
         return array_merge(
             [
+                "id"         => $this->id,
                 "image"      => $this->getImage(),
                 "first_name" => null,
                 "last_name"  => null,
