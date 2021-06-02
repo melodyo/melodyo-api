@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Album\Comment;
 
 use App\Models\Album;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Comment\CommentIndexResource;
 use App\Http\Requests\Album\Comment\CommentIndexRequest;
-use App\Http\Resources\Album\Comment\CommentIndexResource;
 
 class CommentIndexController extends Controller
 {
@@ -22,7 +22,7 @@ class CommentIndexController extends Controller
             ->comments()
             ->whereNull('parent_id')
             ->with('user.info')
-            ->withCount('likes')
+            ->withCount('likes', 'children')
             ->orderByDesc('id')
             ->paginate();
 
