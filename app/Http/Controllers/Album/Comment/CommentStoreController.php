@@ -6,8 +6,8 @@ use Auth;
 use Lang;
 use App\Models\Album;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Comment\CommentShowResource;
 use App\Http\Requests\Album\Comment\CommentStoreRequest;
-use App\Http\Resources\Album\Comment\CommentShowResource;
 
 class CommentStoreController extends Controller
 {

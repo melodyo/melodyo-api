@@ -36,12 +36,15 @@ trait MediaTrait
     {
         $this->addMediaConversion('sm')
             ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['sm'], $this->mediaConversionSizes['sm'])
+            ->keepOriginalImageFormat()
             ->queued();
         $this->addMediaConversion('md')
             ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['md'], $this->mediaConversionSizes['md'])
+            ->keepOriginalImageFormat()
             ->queued();
         $this->addMediaConversion('lg')
             ->fit(Manipulations::FIT_MAX, $this->mediaConversionSizes['lg'], $this->mediaConversionSizes['lg'])
+            ->keepOriginalImageFormat()
             ->queued();
     }
 }
