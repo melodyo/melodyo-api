@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Auth;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -83,6 +84,18 @@ class Comment extends Model
     public function scopeIsNotDislike(Builder $query)
     {
         return $query->where('comments.dislike', false);
+    }
+    # </editor-fold>
+
+    #-------------------------------------##   <editor-fold desc="The Methods">   ##----------------------------------------------------#
+    /**
+     * @return bool
+     */
+    public function isLiked(): bool
+    {
+        return $this->likes->contains(function ($value) {
+            return $value->user_id === Auth::id();
+        });
     }
     # </editor-fold>
 }
