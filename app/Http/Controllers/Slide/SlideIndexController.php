@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Slide;
 
+use Lang;
 use App\Models\Slide;
 use App\Http\Controllers\Controller;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -31,7 +32,7 @@ class SlideIndexController extends Controller
      */
     public function __invoke(SlideIndexRequest $request)
     {
-        $slides = QueryBuilder::for($this->query)
+        $slides = QueryBuilder::for($this->query->where('lang', Lang::locale()))
             ->allowedFilters('group')
             ->defaultSort('order')
             ->paginate();
