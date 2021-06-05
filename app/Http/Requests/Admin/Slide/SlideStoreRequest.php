@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Admin\Slide;
 
-use App\Enums\Slide\SlideGroupEnum;
+use App\Enums\Slide\SlideLangEnum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class SlideStoreRequest extends FormRequest
@@ -28,7 +28,8 @@ class SlideStoreRequest extends FormRequest
             'link'  => 'required|url|max:128',
             'image' => 'required|image|max:2048',
             'order' => 'required|integer|min:1|unique:slides,order',
-            'group' => 'required|string|in:' . SlideGroupEnum::implode(),
+            'group' => 'required|string|max:64',
+            'lang'  => 'required|string|in:' . SlideLangEnum::implode(),
         ];
     }
 }

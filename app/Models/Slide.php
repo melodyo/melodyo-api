@@ -13,6 +13,7 @@ use App\Services\MediaLibrary\MediaTrait;
  * @property int id
  * @property string link
  * @property string image
+ * @property string lang
  * @property string group
  * @property int order
  */
