@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Slide\SlideGroupEnum;
+use App\Enums\Slide\SlideLangEnum;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -18,7 +18,8 @@ class CreateSlidesTable extends Migration
             $table->id();
             $table->string('link');
             $table->unsignedSmallInteger('order');
-            $table->enum('group', SlideGroupEnum::values());
+            $table->string('group', 64);
+            $table->enum('lang', SlideLangEnum::values());
             $table->softDeletes();
             $table->timestamps();
         });
