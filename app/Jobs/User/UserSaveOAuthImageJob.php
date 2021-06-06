@@ -43,8 +43,7 @@ class UserSaveOAuthImageJob implements ShouldQueue
      */
     public function handle()
     {
-        logger($this->image);
-        if (!$this->image) return;
+        if (!$this->image || $this->user->hasMedia('image')) return;
 
         $this->user
             ->addMediaFromUrl($this->image)
