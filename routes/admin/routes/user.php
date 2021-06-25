@@ -10,11 +10,6 @@ Route::get('/{user}', [
     'as'   => 'show',
 ]);
 
-Route::patch('/{user}', [
-    'uses' => 'UserUpdateController',
-    'as'   => 'update',
-]);
-
 Route::delete('/{user}', [
     'uses' => 'UserDeleteController',
     'as'   => 'delete',
