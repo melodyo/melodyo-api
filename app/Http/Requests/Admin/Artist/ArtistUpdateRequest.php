@@ -40,10 +40,10 @@ class ArtistUpdateRequest extends FormRequest
     public function rules()
     {
         return [
-            'name_fa' => 'sometimes|string|max:191',
+            'name_fa' => 'nullable|string|max:191',
             'name_en' => 'sometimes|string|max:191',
             'slug'    => 'sometimes|string|unique:artists,slug,' . request()->id,
-            'bio'     => 'sometimes|string',
+            'bio'     => 'nullable|string',
             'active'  => 'sometimes|boolean',
         ];
     }

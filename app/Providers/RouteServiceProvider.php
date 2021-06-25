@@ -8,9 +8,11 @@ use App\Models\Album;
 use App\Models\Music;
 use App\Models\Artist;
 use App\Models\Category;
+use App\Models\User;
 use App\Scopes\ActiveScope;
 use App\Scopes\Album\StatusScope;
 use App\Scopes\Comment\StatusScope as CommentStatusScope;
+use App\Scopes\VerifyScope;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Route;
 
@@ -49,6 +51,9 @@ class RouteServiceProvider extends ServiceProvider
         });
         Route::bind('any_music', function($id) {
             return Music::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
+        });
+        Route::bind('any_user', function($id) {
+            return User::withoutGlobalScope(VerifyScope::class)->findOrFail($id);
         });
         Route::bind('any_artist', function($id) {
             return Artist::withoutGlobalScope(ActiveScope::class)->findOrFail($id);
