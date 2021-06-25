@@ -17,6 +17,21 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('artists.')
         ->group(admin_route_path('artist'));
 
+    Route::namespace('Category')
+        ->prefix('categories')
+        ->as('categories.')
+        ->group(admin_route_path('category'));
+
+    Route::namespace('Comment')
+        ->prefix('comments')
+        ->as('comments.')
+        ->group(admin_route_path('comment'));
+
+    Route::namespace('Generator')
+        ->prefix('generator')
+        ->as('generator.')
+        ->group(admin_route_path('generator'));
+
     Route::namespace('Music')
         ->prefix('musics')
         ->as('musics.')
@@ -27,15 +42,10 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->as('tags.')
         ->group(admin_route_path('tag'));
 
-    Route::namespace('Category')
-        ->prefix('categories')
-        ->as('categories.')
-        ->group(admin_route_path('category'));
-
-    Route::namespace('Comment')
-        ->prefix('comments')
-        ->as('comments.')
-        ->group(admin_route_path('comment'));
+    Route::namespace('User')
+        ->prefix('users')
+        ->as('users.')
+        ->group(admin_route_path('user'));
 
     Route::namespace('Slide')
         ->prefix('slides')
@@ -56,11 +66,6 @@ Route::group(['middleware' => ['auth:admin', 'throttle:300'], 'as' => 'admin.'],
         ->prefix('validation')
         ->as('validation.')
         ->group(admin_route_path('validation'));
-
-    Route::namespace('Generator')
-        ->prefix('generator')
-        ->as('generator.')
-        ->group(admin_route_path('generator'));
 
     Route::namespace('Version')
         ->prefix('versions')
