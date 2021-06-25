@@ -27,10 +27,10 @@ class AlbumUpdateRequest extends FormRequest
         return [
             'name_en'      => 'sometimes|string|max:191',
             'name_fa'      => 'nullable|string|max:191',
-            'subtitle'     => 'sometimes|string|max:191',
+            'subtitle'     => 'nullable|string|max:191',
             'status'       => 'sometimes|in:' . AlbumStatusEnum::implode(),
             'description'  => 'nullable|string',
-            'released_at'  => 'sometimes|date',
+            'released_at'  => 'nullable|date',
             'tags_id'      => 'sometimes|array',
             'tags_id.*'    => 'integer|exists:tags,id',
             'artists_id'   => 'sometimes|array',
