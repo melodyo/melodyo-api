@@ -5,12 +5,12 @@ Route::get('/', [
     'as'   => 'index',
 ]);
 
-Route::get('/{user}', [
+Route::get('/{any_user}', [
     'uses' => 'UserShowController',
     'as'   => 'show',
 ]);
 
-Route::delete('/{user}', [
+Route::delete('/{any_user}', [
     'uses' => 'UserDeleteController',
     'as'   => 'delete',
 ]);
