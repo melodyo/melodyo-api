@@ -10,6 +10,11 @@ Route::post('/', [
     'as'   => 'store',
 ]);
 
+Route::patch('/orders', [
+    'uses' => 'WidgetOrderController',
+    'as'   => 'orders',
+]);
+
 Route::get('/{widget}', [
     'uses' => 'WidgetShowController',
     'as'   => 'show',
