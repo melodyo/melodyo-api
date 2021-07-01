@@ -26,8 +26,6 @@ class CreateWidgetsTable extends Migration
             $table->tinyInteger('order');
             $table->timestamps();
 
-            $table->unique(['page_id', 'order', 'lang']);
-
             $table->foreign('page_id')
                 ->references('id')
                 ->on('pages')
